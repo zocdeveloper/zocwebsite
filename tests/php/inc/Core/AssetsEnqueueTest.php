@@ -3,13 +3,13 @@
  * Test the Assets enqueue paths: block-specific assets, Tailwind and the
  * BrowserSync client.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Assets;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Assets;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class AssetsEnqueueTest
@@ -53,7 +53,7 @@ class AssetsEnqueueTest extends TestCase {
 		$GLOBALS['wp_scripts']  = new WP_Scripts();
 		$GLOBALS['wp_styles']   = new WP_Styles();
 
-		$this->env_file = (string) tempnam( sys_get_temp_dir(), 'imet-assets-env-' );
+		$this->env_file = (string) tempnam( sys_get_temp_dir(), 'zoctech-assets-env-' );
 	}
 
 	/**
@@ -73,7 +73,7 @@ class AssetsEnqueueTest extends TestCase {
 			unlink( $this->env_file );
 		}
 
-		remove_all_filters( 'imet_tailwind_enabled' );
+		remove_all_filters( 'zoctech_tailwind_enabled' );
 
 		parent::tear_down();
 	}
@@ -88,9 +88,9 @@ class AssetsEnqueueTest extends TestCase {
 		$result = $assets->enqueue_block_specific_assets( $markup, [ 'blockName' => 'core/navigation' ] );
 
 		$this->assertSame( $markup, $result );
-		$this->assertTrue( wp_script_is( 'imet-core-navigation', 'enqueued' ) );
-		$this->assertTrue( wp_style_is( 'imet-core-navigation', 'enqueued' ) );
-		$this->assertTrue( wp_script_is( 'imet-header-scroll', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-core-navigation', 'enqueued' ) );
+		$this->assertTrue( wp_style_is( 'zoctech-core-navigation', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-header-scroll', 'enqueued' ) );
 	}
 
 	/**
@@ -106,20 +106,20 @@ class AssetsEnqueueTest extends TestCase {
 				'attrs'     => [ 'className' => 'other' ],
 			] 
 		);
-		$this->assertFalse( wp_script_is( 'imet-footer-accordion', 'enqueued' ) );
+		$this->assertFalse( wp_script_is( 'zoctech-footer-accordion', 'enqueued' ) );
 
 		$assets->enqueue_block_specific_assets(
 			'<details></details>',
 			[
 				'blockName' => 'core/details',
-				'attrs'     => [ 'className' => 'imet-footer-acc' ],
+				'attrs'     => [ 'className' => 'zoctech-footer-acc' ],
 			] 
 		);
-		$this->assertTrue( wp_script_is( 'imet-footer-accordion', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-footer-accordion', 'enqueued' ) );
 	}
 
 	/**
-	 * About Us, "What you gain with IMET": the orbit script loads only for the IMET Section with the ab-gain-intro class.
+	 * About Us, "What you gain with Zoctech": the orbit script loads only for the Zoctech Section with the ab-gain-intro class.
 	 */
 	public function test_gain_orbit_enqueues_only_for_its_section(): void {
 		$assets = $this->registered_assets();
@@ -127,25 +127,25 @@ class AssetsEnqueueTest extends TestCase {
 		$assets->enqueue_block_specific_assets(
 			'<section></section>',
 			[
-				'blockName' => 'imet/section',
+				'blockName' => 'zoctech/section',
 				'attrs'     => [ 'className' => 'ab-map' ],
 			]
 		);
-		$this->assertFalse( wp_script_is( 'imet-gain-orbit', 'enqueued' ) );
+		$this->assertFalse( wp_script_is( 'zoctech-gain-orbit', 'enqueued' ) );
 
 		$markup = $assets->enqueue_block_specific_assets(
 			'<section></section>',
 			[
-				'blockName' => 'imet/section',
+				'blockName' => 'zoctech/section',
 				'attrs'     => [ 'className' => 'ab-gain-intro' ],
 			]
 		);
 		$this->assertSame( '<section></section>', $markup );
-		$this->assertTrue( wp_script_is( 'imet-gain-orbit', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-gain-orbit', 'enqueued' ) );
 	}
 
 	/**
-	 * About Us, "Study from anywhere": the map script loads only for the IMET Section with the ab-map class (not
+	 * About Us, "Study from anywhere": the map script loads only for the Zoctech Section with the ab-map class (not
 	 * ab-map-text and the like).
 	 */
 	public function test_partner_map_enqueues_only_for_its_section(): void {
@@ -154,20 +154,20 @@ class AssetsEnqueueTest extends TestCase {
 		$assets->enqueue_block_specific_assets(
 			'<section></section>',
 			[
-				'blockName' => 'imet/section',
+				'blockName' => 'zoctech/section',
 				'attrs'     => [ 'className' => 'ab-map-text' ],
 			]
 		);
-		$this->assertFalse( wp_script_is( 'imet-partner-map', 'enqueued' ) );
+		$this->assertFalse( wp_script_is( 'zoctech-partner-map', 'enqueued' ) );
 
 		$assets->enqueue_block_specific_assets(
 			'<section></section>',
 			[
-				'blockName' => 'imet/section',
+				'blockName' => 'zoctech/section',
 				'attrs'     => [ 'className' => 'ab-map' ],
 			]
 		);
-		$this->assertTrue( wp_script_is( 'imet-partner-map', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-partner-map', 'enqueued' ) );
 	}
 
 	/**
@@ -180,8 +180,8 @@ class AssetsEnqueueTest extends TestCase {
 		$this->assertSame( 'raw', $assets->enqueue_block_specific_assets( 'raw', [ 'blockName' => null ] ) );
 		$this->assertSame( 'raw', $assets->enqueue_block_specific_assets( 'raw', [] ) );
 
-		$this->assertFalse( wp_script_is( 'imet-core-navigation', 'enqueued' ) );
-		$this->assertFalse( wp_style_is( 'imet-core-navigation', 'enqueued' ) );
+		$this->assertFalse( wp_script_is( 'zoctech-core-navigation', 'enqueued' ) );
+		$this->assertFalse( wp_style_is( 'zoctech-core-navigation', 'enqueued' ) );
 	}
 
 	/**
@@ -191,14 +191,14 @@ class AssetsEnqueueTest extends TestCase {
 		$assets = $this->registered_assets();
 
 		$assets->enqueue_assets();
-		$this->assertTrue( wp_style_is( 'imet-styles', 'enqueued' ) );
-		$this->assertFalse( wp_style_is( 'imet-tailwind', 'registered' ) );
+		$this->assertTrue( wp_style_is( 'zoctech-styles', 'enqueued' ) );
+		$this->assertFalse( wp_style_is( 'zoctech-tailwind', 'registered' ) );
 
-		add_filter( 'imet_tailwind_enabled', '__return_true' );
+		add_filter( 'zoctech_tailwind_enabled', '__return_true' );
 		$assets->register_assets();
 		$assets->enqueue_assets();
 
-		$this->assertTrue( wp_style_is( 'imet-tailwind', 'enqueued' ) );
+		$this->assertTrue( wp_style_is( 'zoctech-tailwind', 'enqueued' ) );
 	}
 
 	/**
@@ -262,7 +262,7 @@ class AssetsEnqueueTest extends TestCase {
 	public function test_browser_sync_client_respects_off_flags( string $env ): void {
 		$this->browser_sync_assets( $env )->enqueue_browser_sync();
 
-		$this->assertFalse( wp_script_is( 'imet-browser-sync', 'enqueued' ) );
+		$this->assertFalse( wp_script_is( 'zoctech-browser-sync', 'enqueued' ) );
 	}
 
 	/**
@@ -278,31 +278,31 @@ class AssetsEnqueueTest extends TestCase {
 	}
 
 	/**
-	 * The IMET block view scripts print in the footer, so their wp-i18n/wp-hooks dependencies leave the head; other
+	 * The Zoctech block view scripts print in the footer, so their wp-i18n/wp-hooks dependencies leave the head; other
 	 * scripts keep their place.
 	 */
 	public function test_view_scripts_move_to_the_footer(): void {
 		// Like the core packages (wp-hooks, wp-i18n): registered for the footer, but printed in the head when a
 		// head script depends on them.
 		wp_register_script( 'wp-hooks-test', 'https://example.org/hooks.js', [], '1', true );
-		wp_register_script( 'imet-hero-view-script', 'https://example.org/hero.js', [ 'wp-hooks-test' ], '1', [ 'strategy' => 'defer' ] );
-		wp_register_script( 'imet-faq-view-script-2', 'https://example.org/faq.js', [], '1', false );
+		wp_register_script( 'zoctech-hero-view-script', 'https://example.org/hero.js', [ 'wp-hooks-test' ], '1', [ 'strategy' => 'defer' ] );
+		wp_register_script( 'zoctech-faq-view-script-2', 'https://example.org/faq.js', [], '1', false );
 		wp_register_script( 'other-view-script', 'https://example.org/other.js', [], '1', false );
 
 		$scripts = wp_scripts();
-		$scripts->all_deps( [ 'imet-hero-view-script' ] );
+		$scripts->all_deps( [ 'zoctech-hero-view-script' ] );
 		$this->assertSame( 0, $scripts->groups['wp-hooks-test'], 'Before: the dependency is pulled into the head.' );
 
 		$scripts->groups = [];
 		$scripts->to_do  = [];
 		( new Assets() )->view_scripts_in_footer();
 
-		$this->assertSame( 1, $scripts->get_data( 'imet-hero-view-script', 'group' ) );
-		$this->assertSame( 1, $scripts->get_data( 'imet-faq-view-script-2', 'group' ) );
+		$this->assertSame( 1, $scripts->get_data( 'zoctech-hero-view-script', 'group' ) );
+		$this->assertSame( 1, $scripts->get_data( 'zoctech-faq-view-script-2', 'group' ) );
 		$this->assertFalse( $scripts->get_data( 'other-view-script', 'group' ) );
 
-		$scripts->all_deps( [ 'imet-hero-view-script' ] );
-		$this->assertSame( 1, $scripts->groups['imet-hero-view-script'] );
+		$scripts->all_deps( [ 'zoctech-hero-view-script' ] );
+		$this->assertSame( 1, $scripts->groups['zoctech-hero-view-script'] );
 		$this->assertSame( 1, $scripts->groups['wp-hooks-test'], 'After: the dependency stays in the footer.' );
 	}
 
@@ -314,7 +314,7 @@ class AssetsEnqueueTest extends TestCase {
 		$method->setAccessible( true );
 
 		$this->assertSame(
-			wp_normalize_path( trailingslashit( IMET_PATH ) . '.env.local' ),
+			wp_normalize_path( trailingslashit( ZOCTECH_PATH ) . '.env.local' ),
 			wp_normalize_path( (string) $method->invoke( new Assets() ) )
 		);
 	}
@@ -329,7 +329,7 @@ class AssetsEnqueueTest extends TestCase {
 	 */
 	private function registered_assets(): Assets {
 		foreach ( [ 'js/frontend/core-navigation.js', 'js/frontend/footer-accordion.js', 'js/frontend/header-scroll.js', 'js/frontend/gain-orbit.js', 'js/frontend/partner-map.js', 'css/frontend/core-navigation.css', 'css/frontend/styles.css', 'css/frontend/tailwind.css' ] as $relative ) {
-			$file = untrailingslashit( IMET_PATH ) . '/assets/build/' . $relative;
+			$file = untrailingslashit( ZOCTECH_PATH ) . '/assets/build/' . $relative;
 
 			if ( ! file_exists( $file ) ) {
 				wp_mkdir_p( dirname( $file ) );
@@ -412,8 +412,8 @@ class AssetsEnqueueTest extends TestCase {
 	 * @return string|null Source URL.
 	 */
 	private function browser_sync_src(): ?string {
-		$this->assertTrue( wp_script_is( 'imet-browser-sync', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-browser-sync', 'enqueued' ) );
 
-		return wp_scripts()->registered['imet-browser-sync']->src ?? null;
+		return wp_scripts()->registered['zoctech-browser-sync']->src ?? null;
 	}
 }

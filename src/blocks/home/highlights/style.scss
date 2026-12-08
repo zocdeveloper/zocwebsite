@@ -1,23 +1,23 @@
-/* IMET Highlights (imet/highlights). Root element: .imet-section.highlights
+/* Zoctech Highlights (zoctech/highlights). Root element: .zoctech-section.highlights
    Figma: left-aligned eyebrow + title, icon list, button | image (472px) on the right. */
-.imet-section.highlights { padding: 44px 0 40px; } /* between the hero's accreditation card and the section menu bar */
-.imet-section .hl-grid {
+.zoctech-section.highlights { padding: 44px 0 40px; } /* between the hero's accreditation card and the section menu bar */
+.zoctech-section .hl-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 472px;
 	gap: 40px;
 	align-items: start; /* text and image share the container's edges, like the sections around it */
 }
 
-.imet-section.highlights .title { margin-bottom: 0; }
+.zoctech-section.highlights .title { margin-bottom: 0; }
 
-.imet-section .hl-list {
+.zoctech-section .hl-list {
 	display: grid;
 	gap: 22px;
 	margin: 26px 0 27px;
 	max-width: 660px;
 }
 
-.imet-section .hl-list li {
+.zoctech-section .hl-list li {
 	position: relative;
 	padding-left: 47px;
 	min-height: 32px;
@@ -26,7 +26,7 @@
 	color: #000;
 }
 
-.imet-section .hl-list li::before {
+.zoctech-section .hl-list li::before {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -38,73 +38,73 @@
 
 /* Icons in order: network, thesis, research, then the tick for the last (career) item; in a five-item list the 4th
    (academic outcome) gets the target */
-.imet-section .hl-list li:nth-child(5n+1)::before { background-image: url(../../../../images/imet/hl-1.png); }
+.zoctech-section .hl-list li:nth-child(5n+1)::before { background-image: url(../../../../images/zoctech/hl-1.png); }
 
-.imet-section .hl-list li:nth-child(5n+2)::before { background-image: url(../../../../images/imet/hl-2.png); }
+.zoctech-section .hl-list li:nth-child(5n+2)::before { background-image: url(../../../../images/zoctech/hl-2.png); }
 
-.imet-section .hl-list li:nth-child(5n+3)::before { background-image: url(../../../../images/imet/hl-3.png); }
+.zoctech-section .hl-list li:nth-child(5n+3)::before { background-image: url(../../../../images/zoctech/hl-3.png); }
 
-.imet-section .hl-list li:nth-child(5n+4)::before { background-image: url(../../../../images/imet/hl-5.png); }
+.zoctech-section .hl-list li:nth-child(5n+4)::before { background-image: url(../../../../images/zoctech/hl-5.png); }
 
-.imet-section .hl-list li:nth-child(4):not(:last-child)::before { background-image: url(../../../../images/imet/hl-4.png); }
+.zoctech-section .hl-list li:nth-child(4):not(:last-child)::before { background-image: url(../../../../images/zoctech/hl-4.png); }
 
-.imet-section .hl-list li:nth-child(5n+5)::before { background-image: url(../../../../images/imet/hl-5.png); }
+.zoctech-section .hl-list li:nth-child(5n+5)::before { background-image: url(../../../../images/zoctech/hl-5.png); }
 
-.imet-section .hl-list strong { color: var(--gold); font-weight: 600; }
+.zoctech-section .hl-list strong { color: var(--gold); font-weight: 600; }
 
-.imet-section .hl-visual { padding-top: 26px; }
+.zoctech-section .hl-visual { padding-top: 26px; }
 
-.imet-section .hl-visual.photo-chips { padding-top: 0; } /* a photo with labels (photo-chips): the labels are placed against the photo's own box */
+.zoctech-section .hl-visual.photo-chips { padding-top: 0; } /* a photo with labels (photo-chips): the labels are placed against the photo's own box */
 
-.imet-section .hl-visual img { width: 100%; max-width: 472px; margin-left: auto; }
+.zoctech-section .hl-visual img { width: 100%; max-width: 472px; margin-left: auto; }
 
 @media (max-width: 1200px) {
 
-	.imet-section .hl-grid { grid-template-columns: minmax(0, 1fr) 400px; }
+	.zoctech-section .hl-grid { grid-template-columns: minmax(0, 1fr) 400px; }
 }
 
 @media (max-width: 900px) {
 
-	.imet-section .hl-grid { grid-template-columns: 1fr; }
+	.zoctech-section .hl-grid { grid-template-columns: 1fr; }
 
-	.imet-section .hl-visual img { margin-inline: auto; }
+	.zoctech-section .hl-visual img { margin-inline: auto; }
 }
 
 /* One column: centred header and button; the list stays left-aligned */
 @media (max-width: 900px) {
 
-	.imet-section .hl-grid { padding-inline: 0; }
+	.zoctech-section .hl-grid { padding-inline: 0; }
 
-	.imet-section .hl-list { margin-inline: auto; }
+	.zoctech-section .hl-list { margin-inline: auto; }
 
-	.imet-section .hl-text .wp-block-buttons { justify-content: center; }
+	.zoctech-section .hl-text .wp-block-buttons { justify-content: center; }
 }
 
 /* ---------- Style "Wide" (block style, e.g. the DBA Course Page): a light grey band; title, a roomy list with 36px gold
    icons and the button on the left, a large photo with its chips (about 544px) on the right. The two columns need the
    container, from 1025px up; narrower screens stack. ---------- */
-.imet-section.highlights.is-style-wide { background: var(--wp--preset--color--card); }
+.zoctech-section.highlights.is-style-wide { background: var(--wp--preset--color--card); }
 
 /* Two columns from tablet-landscape up: the image takes 46% of the row (544px at most), the list the rest, so laptops
    (about 1180px) show the same large image as the design instead of the narrow 400px default. */
 @media (min-width: 1025px) {
 
-	.imet-section.highlights.is-style-wide .hl-grid {
+	.zoctech-section.highlights.is-style-wide .hl-grid {
 		grid-template-columns: minmax(0, 1fr) min(46%, var(--wp--custom--size--544));
 		gap: 0 var(--wp--preset--spacing--40);
 		align-items: center;
 	}
 
-	.imet-section.highlights.is-style-wide .hl-visual img { max-width: none; }
+	.zoctech-section.highlights.is-style-wide .hl-visual img { max-width: none; }
 }
 
-.imet-section.highlights.is-style-wide .title { font-size: var(--wp--preset--font-size--xx-large); }
+.zoctech-section.highlights.is-style-wide .title { font-size: var(--wp--preset--font-size--xx-large); }
 
-.imet-section.highlights.is-style-wide .hl-visual img { mix-blend-mode: multiply; } /* a photo's white edge takes the band's grey */
+.zoctech-section.highlights.is-style-wide .hl-visual img { mix-blend-mode: multiply; } /* a photo's white edge takes the band's grey */
 
 /* Photo with chips (DBA Course Page, like the live site): the chips are real text laid over a plain photo, so they stay
    sharp, translate and can be edited. The box is the photo's width and the chips scale with it (container units). */
-.imet-section .hl-visual.has-chips {
+.zoctech-section .hl-visual.has-chips {
 	position: relative;
 	width: 100%;
 	max-width: var(--wp--custom--size--544);
@@ -112,11 +112,11 @@
 	container-type: inline-size;
 }
 
-.imet-section .hl-visual.has-chips .hl-photo { margin: 0 0 0 6%; }
+.zoctech-section .hl-visual.has-chips .hl-photo { margin: 0 0 0 6%; }
 
-.imet-section .hl-visual.has-chips img { max-width: none; }
+.zoctech-section .hl-visual.has-chips img { max-width: none; }
 
-.imet-section .hl-visual .hl-chip {
+.zoctech-section .hl-visual .hl-chip {
 	position: absolute;
 	display: flex;
 	align-items: center;
@@ -131,10 +131,10 @@
 	box-shadow: var(--wp--preset--shadow--soft);
 }
 
-.imet-section .hl-visual .hl-chip.is-blue { top: 18%; left: 0; border-radius: var(--wp--preset--border-radius--8); background: var(--wp--preset--color--blue); }
+.zoctech-section .hl-visual .hl-chip.is-blue { top: 18%; left: 0; border-radius: var(--wp--preset--border-radius--8); background: var(--wp--preset--color--blue); }
 
 /* Search icon before "AI Ethics & Security", as on the live site */
-.imet-section .hl-visual .hl-chip.is-blue::before {
+.zoctech-section .hl-visual .hl-chip.is-blue::before {
 	content: "";
 	flex: none;
 	width: 1.3lh;
@@ -142,27 +142,27 @@
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.imet-section .hl-visual .hl-chip.is-green { top: 60%; right: 0; max-width: 54%; border-radius: var(--wp--preset--border-radius--pill); background: var(--wp--preset--color--green); }
+.zoctech-section .hl-visual .hl-chip.is-green { top: 60%; right: 0; max-width: 54%; border-radius: var(--wp--preset--border-radius--pill); background: var(--wp--preset--color--green); }
 
-.imet-section .hl-visual .hl-chip.is-green strong { flex: none; font-family: var(--wp--preset--font-family--montserrat); font-size: clamp(var(--wp--preset--font-size--large), 4.8cqi, var(--wp--preset--font-size--29)); font-weight: 700; line-height: 1; }
+.zoctech-section .hl-visual .hl-chip.is-green strong { flex: none; font-family: var(--wp--preset--font-family--montserrat); font-size: clamp(var(--wp--preset--font-size--large), 4.8cqi, var(--wp--preset--font-size--29)); font-weight: 700; line-height: 1; }
 
-.imet-section.highlights.is-style-wide .hl-list { gap: var(--wp--preset--spacing--24); margin: var(--wp--preset--spacing--32) 0; }
+.zoctech-section.highlights.is-style-wide .hl-list { gap: var(--wp--preset--spacing--24); margin: var(--wp--preset--spacing--32) 0; }
 
-.imet-section.highlights.is-style-wide .hl-list li { min-height: var(--wp--preset--spacing--36); padding: var(--wp--preset--spacing--6) 0 0 var(--wp--preset--spacing--54); font-size: var(--wp--preset--font-size--16-5); line-height: 1.5; }
+.zoctech-section.highlights.is-style-wide .hl-list li { min-height: var(--wp--preset--spacing--36); padding: var(--wp--preset--spacing--6) 0 0 var(--wp--preset--spacing--54); font-size: var(--wp--preset--font-size--16-5); line-height: 1.5; }
 
-.imet-section.highlights.is-style-wide .hl-list li::before { top: 0; width: var(--wp--preset--spacing--36); height: var(--wp--preset--spacing--36); mix-blend-mode: multiply; } /* the icons' white corners vanish on the grey band */
+.zoctech-section.highlights.is-style-wide .hl-list li::before { top: 0; width: var(--wp--preset--spacing--36); height: var(--wp--preset--spacing--36); mix-blend-mode: multiply; } /* the icons' white corners vanish on the grey band */
 
-/* ---------- Style "Home" (block style, the Home page, pattern "Home (IMET)"): white band, eyebrow with a short gold line,
+/* ---------- Style "Home" (block style, the Home page, pattern "Home (Zoctech)"): white band, eyebrow with a short gold line,
    title, lead, outlined gold pills and the advisor form in a rounded white card on the right. Tokens only. ---------- */
-.imet-section.highlights.is-style-home {
+.zoctech-section.highlights.is-style-home {
 	--eyebrow-line: var(--wp--preset--spacing--80);
-	--imet-title-size: var(--wp--preset--font-size--xx-large);
+	--zoctech-title-size: var(--wp--preset--font-size--xx-large);
 
 	padding: var(--wp--preset--spacing--54) 0 var(--wp--preset--spacing--24);
 	background: var(--wp--preset--color--white);
 }
 
-.imet-section.highlights.is-style-home .hl-grid {
+.zoctech-section.highlights.is-style-home .hl-grid {
 	grid-template-columns: minmax(0, 1fr) minmax(0, var(--wp--custom--size--334));
 	gap: var(--wp--preset--spacing--70);
 	align-items: start;
@@ -171,22 +171,22 @@
 	padding: 0;
 }
 
-.imet-section.highlights.is-style-home .hl-text { padding: 0; }
+.zoctech-section.highlights.is-style-home .hl-text { padding: 0; }
 
-.imet-section.highlights.is-style-home .title {
+.zoctech-section.highlights.is-style-home .title {
 	margin: var(--wp--custom--eyebrow--gap) 0 0; /* the shared eyebrow → heading gap */
 	font-weight: 700;
 	line-height: 1.25;
 	text-wrap: balance;
 }
 
-.imet-section.highlights.is-style-home .hl-lead {
+.zoctech-section.highlights.is-style-home .hl-lead {
 	margin: var(--wp--preset--spacing--20) 0 0;
 	font-size: var(--wp--preset--font-size--medium); /* 18px body copy (UI review) */
 	line-height: 1.6;
 }
 
-.imet-section.highlights.is-style-home .hl-list {
+.zoctech-section.highlights.is-style-home .hl-list {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--wp--preset--spacing--14);
@@ -194,7 +194,7 @@
 	max-width: none;
 }
 
-.imet-section.highlights.is-style-home .hl-list li {
+.zoctech-section.highlights.is-style-home .hl-list li {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--wp--preset--spacing--10);
@@ -208,12 +208,12 @@
 	line-height: 1.3;
 }
 
-.imet-section.highlights.is-style-home .hl-list li::before { position: static; flex: 0 0 var(--wp--preset--spacing--30); height: var(--wp--preset--spacing--30); }
+.zoctech-section.highlights.is-style-home .hl-list li::before { position: static; flex: 0 0 var(--wp--preset--spacing--30); height: var(--wp--preset--spacing--30); }
 
 /* A pill that starts with a highlighted word ("100%", "1-on-1") has no icon: the gold chip is its mark. */
-.imet-section.highlights.is-style-home .hl-list li:has(> strong)::before { display: none; }
+.zoctech-section.highlights.is-style-home .hl-list li:has(> strong)::before { display: none; }
 
-.imet-section.highlights.is-style-home .hl-list li > strong {
+.zoctech-section.highlights.is-style-home .hl-list li > strong {
 	padding: var(--wp--preset--spacing--3) var(--wp--preset--spacing--6);
 	border-radius: var(--wp--preset--border-radius--4);
 	background: var(--wp--preset--color--gold);
@@ -223,25 +223,25 @@
 }
 
 /* "Up to" over a bold number ("45% Scholarship Available"). */
-.imet-section.highlights.is-style-home .hl-amount { display: inline-flex; flex-direction: column; line-height: 1; }
+.zoctech-section.highlights.is-style-home .hl-amount { display: inline-flex; flex-direction: column; line-height: 1; }
 
-.imet-section.highlights.is-style-home .hl-amount sup { top: 0; font-size: smaller; line-height: 1; vertical-align: baseline; }
+.zoctech-section.highlights.is-style-home .hl-amount sup { top: 0; font-size: smaller; line-height: 1; vertical-align: baseline; }
 
-.imet-section.highlights.is-style-home .hl-amount strong { font-size: var(--wp--preset--font-size--medium); font-weight: 700; }
+.zoctech-section.highlights.is-style-home .hl-amount strong { font-size: var(--wp--preset--font-size--medium); font-weight: 700; }
 
-.imet-section.highlights.is-style-home .hl-text .wp-block-buttons { margin: var(--wp--preset--spacing--26) 0 0; }
+.zoctech-section.highlights.is-style-home .hl-text .wp-block-buttons { margin: var(--wp--preset--spacing--26) 0 0; }
 
 /* Gold icon discs by position for the Home pattern order (scholarship, international, duration, online, cybersecurity, mentoring);
    the "100%" and "1-on-1" pills use a gold chip instead. Inline SVG, so no extra requests. */
-.imet-section .hl-list.hl-pills li:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Ctext x='16' y='22.5' font-size='18' font-weight='700' font-family='Arial,sans-serif' text-anchor='middle' fill='%23fff'%3E$%3C/text%3E%3C/svg%3E"); }
+.zoctech-section .hl-list.hl-pills li:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Ctext x='16' y='22.5' font-size='18' font-weight='700' font-family='Arial,sans-serif' text-anchor='middle' fill='%23fff'%3E$%3C/text%3E%3C/svg%3E"); }
 
-.imet-section .hl-list.hl-pills li:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cellipse cx='16' cy='16' rx='3.6' ry='8.5'/%3E%3Cpath d='M7.5 16h17'/%3E%3C/g%3E%3C/svg%3E"); }
+.zoctech-section .hl-list.hl-pills li:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cellipse cx='16' cy='16' rx='3.6' ry='8.5'/%3E%3Cpath d='M7.5 16h17'/%3E%3C/g%3E%3C/svg%3E"); }
 
-.imet-section .hl-list.hl-pills li:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cpath d='M16 11v5.2l3.4 2'/%3E%3C/g%3E%3C/svg%3E"); }
+.zoctech-section .hl-list.hl-pills li:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='8.5'/%3E%3Cpath d='M16 11v5.2l3.4 2'/%3E%3C/g%3E%3C/svg%3E"); }
 
-.imet-section .hl-list.hl-pills li:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10.5' y='15' width='11' height='8' rx='1.8'/%3E%3Cpath d='M13 15v-2.6a3 3 0 0 1 6 0V15'/%3E%3C/g%3E%3C/svg%3E"); }
+.zoctech-section .hl-list.hl-pills li:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cf9123'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10.5' y='15' width='11' height='8' rx='1.8'/%3E%3Cpath d='M13 15v-2.6a3 3 0 0 1 6 0V15'/%3E%3C/g%3E%3C/svg%3E"); }
 
-.imet-section.highlights.is-style-home .hl-form {
+.zoctech-section.highlights.is-style-home .hl-form {
 	align-self: start;
 	padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--20) var(--wp--preset--spacing--20);
 	border: 1px solid var(--wp--preset--color--grey-300);
@@ -250,7 +250,7 @@
 	box-shadow: var(--wp--preset--shadow--soft);
 }
 
-.imet-section.highlights.is-style-home .hl-form h2 {
+.zoctech-section.highlights.is-style-home .hl-form h2 {
 	margin: 0 0 var(--wp--preset--spacing--10);
 	color: var(--wp--preset--color--navy);
 	font-size: var(--wp--preset--font-size--large);
@@ -261,12 +261,12 @@
 
 @media (max-width: 900px) {
 
-	.imet-section.highlights.is-style-home .hl-grid { grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--32); }
+	.zoctech-section.highlights.is-style-home .hl-grid { grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--32); }
 }
 
 @media (max-width: 640px) {
 
-	.imet-section.highlights.is-style-home { padding: var(--wp--preset--spacing--40) 0 var(--wp--preset--spacing--24); }
+	.zoctech-section.highlights.is-style-home { padding: var(--wp--preset--spacing--40) 0 var(--wp--preset--spacing--24); }
 
-	.imet-section.highlights.is-style-home .hl-list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+	.zoctech-section.highlights.is-style-home .hl-list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 }

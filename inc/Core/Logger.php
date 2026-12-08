@@ -2,12 +2,12 @@
 /**
  * Theme logger service.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
@@ -29,6 +29,6 @@ final class Logger extends FrameworkLogger implements Shareable {
 	 * Constructor.
 	 */
 	public function __construct() {
-		parent::__construct( 'imet-theme' );
+		parent::__construct( 'zoctech' );
 	}
 }

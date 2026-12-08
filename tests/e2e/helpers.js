@@ -27,7 +27,7 @@ const PAGES = [
 	'/resources/',
 	'/assessment/',
 	'/refer-and-earn/',
-	'/why-choose-imet/',
+	'/why-choose-zoctech/',
 ];
 
 /**

@@ -1,19 +1,19 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/section",
-	"title": "IMET Section (blank)",
-	"category": "imet",
+	"name": "zoctech/section",
+	"title": "Zoctech Section (blank)",
+	"category": "zoctech",
 	"icon": "align-wide",
-	"description": "Empty section with the IMET design (fonts, buttons, utilities). Build any new section inside it; add u-bg-navy / u-bg-soft / u-bg-card for a background.",
+	"description": "Empty section with the Zoctech design (fonts, buttons, utilities). Build any new section inside it; add u-bg-navy / u-bg-soft / u-bg-card for a background.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section",
 		"blank",
 		"container"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -27,15 +27,15 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
-		"className": "section imet-blank",
+		"className": "section zoctech-blank",
 		"anchor": ""
 	},
 	"editorScript": "file:./index.js",
 	"viewScript": "file:./view.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"styles": [

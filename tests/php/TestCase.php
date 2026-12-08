@@ -2,12 +2,12 @@
 /**
  * Provide a base class for all unit tests by extending WP_UnitTestCase.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Tests;
+namespace Zoctech\Theme\Tests;
 
 use WP_UnitTestCase;
 

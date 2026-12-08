@@ -1,6 +1,6 @@
 /**
  * Where the site puts the blog article's automatic parts, worked out from the editor's blocks the same way
- * IMET\Theme\Modules\Blog\SinglePost does it on the page:
+ * Zoctech\Theme\Modules\Blog\SinglePost does it on the page:
  * - the TL;DR box: the "Blog: TL;DR box" pattern, or a "TL;DR"/"TLDR" heading with a list right under it;
  * - the program card, the "Build job-ready skills" banner and "Recommended Blog/Reading" before the 2nd, 4th and
  *   6th H2 (the TL;DR heading not counted), at the end when the post has fewer.

@@ -2,12 +2,12 @@
 /**
  * Shortcodes inside Shortcode blocks, wherever the block renders.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Shortcodes;
+namespace Zoctech\Theme\Modules\Shortcodes;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -15,7 +15,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class ShortcodeBlock
  *
  * A template runs its shortcodes before it renders its blocks, so a Shortcode block that only appears once a Pattern
- * block is rendered (the IMET page templates show their page pattern this way) would print `[imet_advisor_form]` as
+ * block is rendered (the Zoctech page templates show their page pattern this way) would print `[zoctech_advisor_form]` as
  * text. Running the shortcode when the block renders fixes that; in post content the later `the_content` pass then
  * finds nothing left to do.
  *

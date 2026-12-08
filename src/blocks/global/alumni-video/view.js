@@ -27,7 +27,7 @@ function load(box, id, title) {
 	const frame = document.createElement('iframe');
 	frame.src =
 		'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-	frame.title = title || __('Video', 'imet-theme');
+	frame.title = title || __('Video', 'zoctech');
 	frame.allow =
 		'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
 	frame.allowFullscreen = true;
@@ -37,7 +37,7 @@ function load(box, id, title) {
 
 const titleOf = (a) => a.querySelector('img')?.alt;
 
-each('.wp-block-imet-alumni-video .video-gallery', (gallery) => {
+each('.wp-block-zoctech-alumni-video .video-gallery', (gallery) => {
 	const main = gallery.querySelector('.video-main');
 	const mainLink = main?.querySelector('a');
 	if (!main || !mainLink) {
@@ -81,7 +81,7 @@ each('.wp-block-imet-alumni-video .video-gallery', (gallery) => {
 });
 
 // Earlier version of the section: a single thumbnail that plays in place.
-each('.wp-block-imet-alumni-video .video-thumb a', (a) => {
+each('.wp-block-zoctech-alumni-video .video-thumb a', (a) => {
 	const id = youtubeId(a.href);
 	if (!id) {
 		return;
@@ -93,7 +93,7 @@ each('.wp-block-imet-alumni-video .video-thumb a', (a) => {
 });
 
 /* Home page: each of the three videos plays in place. */
-each('.wp-block-imet-alumni-video .video-trio .video-tile', (tile) => {
+each('.wp-block-zoctech-alumni-video .video-trio .video-tile', (tile) => {
 	const link = tile.querySelector('a');
 	const id = youtubeId(link?.href);
 	if (!link || !id) {

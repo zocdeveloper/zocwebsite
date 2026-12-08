@@ -21,8 +21,8 @@ parameters:
 	reportWrongPhpDocTypeInVarTag: true
 
 	dynamicConstantNames:
-		- IMET_DISABLE_BROWSER_SYNC
-		- IMET_ENABLE_TAILWIND
+		- ZOCTECH_DISABLE_BROWSER_SYNC
+		- ZOCTECH_ENABLE_TAILWIND
 
 	bootstrapFiles:
 		- phpstan-bootstrap.php

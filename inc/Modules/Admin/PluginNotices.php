@@ -2,12 +2,12 @@
 /**
  * Plugin notices the team doesn't need to see.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Admin;
+namespace Zoctech\Theme\Modules\Admin;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 

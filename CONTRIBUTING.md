@@ -1,6 +1,6 @@
-# Contributing to ImetBlocktheme
+# Contributing to Zoctech
 
-Thanks for your interest in improving ImetBlocktheme, the WordPress block theme for IMET Worldwide.
+Thanks for your interest in improving Zoctech, the WordPress block theme for Zoctech.
 
 ## Development setup
 

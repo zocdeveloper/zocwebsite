@@ -2,13 +2,13 @@
 /**
  * Test ShortcodeBlock class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Shortcodes\ShortcodeBlock;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Shortcodes\ShortcodeBlock;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class ShortcodeBlockTest
@@ -23,14 +23,14 @@ class ShortcodeBlockTest extends TestCase {
 	public function set_up(): void {
 		parent::set_up();
 
-		add_shortcode( 'imet_test_hello', static fn (): string => '<span>hello</span>' );
+		add_shortcode( 'zoctech_test_hello', static fn (): string => '<span>hello</span>' );
 	}
 
 	/**
 	 * Remove the throwaway shortcode.
 	 */
 	public function tear_down(): void {
-		remove_shortcode( 'imet_test_hello' );
+		remove_shortcode( 'zoctech_test_hello' );
 
 		parent::tear_down();
 	}
@@ -56,7 +56,7 @@ class ShortcodeBlockTest extends TestCase {
 	 * Test a shortcode in the block's output is run (a template renders blocks after its own shortcode pass).
 	 */
 	public function test_runs_the_shortcode(): void {
-		$this->assertStringContainsString( '<span>hello</span>', ( new ShortcodeBlock() )->run( "[imet_test_hello]\n" ) );
+		$this->assertStringContainsString( '<span>hello</span>', ( new ShortcodeBlock() )->run( "[zoctech_test_hello]\n" ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ class ShortcodeBlockTest extends TestCase {
 	public function test_shortcode_block_renders_through_do_blocks(): void {
 		( new ShortcodeBlock() )->register_hooks();
 
-		$html = do_blocks( "<!-- wp:shortcode -->\n[imet_test_hello]\n<!-- /wp:shortcode -->" );
+		$html = do_blocks( "<!-- wp:shortcode -->\n[zoctech_test_hello]\n<!-- /wp:shortcode -->" );
 
 		$this->assertStringContainsString( '<span>hello</span>', $html );
 	}

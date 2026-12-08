@@ -2,14 +2,14 @@
 /**
  * Test SplitTestimonials class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Patterns\SplitTestimonials;
-use IMET\Theme\Modules\Patterns\SyncedSections;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Patterns\SplitTestimonials;
+use Zoctech\Theme\Modules\Patterns\SyncedSections;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class SplitTestimonialsTest

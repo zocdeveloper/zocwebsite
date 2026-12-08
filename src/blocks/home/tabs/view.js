@@ -4,7 +4,7 @@ import { each } from '../../../blocks-shared/view-helpers';
 
 let uid = 0;
 
-each('.wp-block-imet-tabs', (section) => {
+each('.wp-block-zoctech-tabs', (section) => {
 	const nav = section.querySelector('.tab-nav');
 	const tabs = nav ? [...nav.querySelectorAll('.tab-label')] : [];
 	const panels = [...section.querySelectorAll('.tab-panel')];
@@ -12,7 +12,7 @@ each('.wp-block-imet-tabs', (section) => {
 	if (count < 2) {
 		return;
 	}
-	const id = 'imet-tabs-' + ++uid;
+	const id = 'zoctech-tabs-' + ++uid;
 	nav.setAttribute('role', 'tablist');
 	const select = (index, focus = false) => {
 		for (let i = 0; i < count; i++) {

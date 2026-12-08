@@ -1,7 +1,7 @@
 /* Contact Form 7 forms (the Contact Us page's form, and any other Contact Form 7 form): the same look as the theme's
    advisor form (_advisor-form.scss). The plugin outputs the markup; the field layout comes from the form template:
-   label.imet-cf7-field > span.imet-cf7-label + field, div.imet-cf7-phone (code + number), div.imet-cf7-consent,
-   div.imet-cf7-actions (submit). Tokens only. */
+   label.zoctech-cf7-field > span.zoctech-cf7-label + field, div.zoctech-cf7-phone (code + number), div.zoctech-cf7-consent,
+   div.zoctech-cf7-actions (submit). Tokens only. */
 .wpcf7 { width: 100%; }
 
 .wpcf7-form {
@@ -12,14 +12,14 @@
 
 /* Contact Form 7 wraps the template's lines in paragraphs and line breaks (unevenly): they step aside so every field is
    one grid item with the same gap. */
-.wpcf7-form :is(p, .imet-cf7-phone > p) { display: contents; }
+.wpcf7-form :is(p, .zoctech-cf7-phone > p) { display: contents; }
 
 .wpcf7-form br { display: none; }
 
-.wpcf7-form :is(.imet-cf7-field, .wpcf7-form-control-wrap) { display: block; }
+.wpcf7-form :is(.zoctech-cf7-field, .wpcf7-form-control-wrap) { display: block; }
 
 /* Labels exist for screen readers; the placeholder is the visible hint (as on the advisor form). */
-.wpcf7-form .imet-cf7-label {
+.wpcf7-form .zoctech-cf7-label {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -60,28 +60,28 @@
 
 /* Country code + number side by side, joined into one rounded field. A message under the number pushes only the
    number's column down. */
-.wpcf7-form .imet-cf7-phone {
+.wpcf7-form .zoctech-cf7-phone {
 	display: flex;
 	align-items: flex-start;
 }
 
-.wpcf7-form .imet-cf7-code { flex: 0 0 auto; }
+.wpcf7-form .zoctech-cf7-code { flex: 0 0 auto; }
 
-.wpcf7-form .imet-cf7-phone .imet-cf7-field { flex: 1 1 auto; min-width: 0; }
+.wpcf7-form .zoctech-cf7-phone .zoctech-cf7-field { flex: 1 1 auto; min-width: 0; }
 
-.wpcf7-form .imet-cf7-code select {
+.wpcf7-form .zoctech-cf7-code select {
 	width: auto;
 	padding-right: var(--wp--preset--spacing--4);
 	border-right: 0;
 	border-radius: var(--wp--preset--border-radius--8) 0 0 var(--wp--preset--border-radius--8);
 }
 
-.wpcf7-form .imet-cf7-phone .imet-cf7-field input { border-radius: 0 var(--wp--preset--border-radius--8) var(--wp--preset--border-radius--8) 0; }
+.wpcf7-form .zoctech-cf7-phone .zoctech-cf7-field input { border-radius: 0 var(--wp--preset--border-radius--8) var(--wp--preset--border-radius--8) 0; }
 
 /* WhatsApp opt-in: box and text side by side. */
 .wpcf7-form .wpcf7-list-item { margin: 0; }
 
-.wpcf7-form .imet-cf7-consent label {
+.wpcf7-form .zoctech-cf7-consent label {
 	display: flex;
 	align-items: flex-start;
 	gap: var(--wp--preset--spacing--6);
@@ -91,10 +91,10 @@
 	cursor: pointer;
 }
 
-.wpcf7-form .imet-cf7-consent input { flex: 0 0 auto; width: var(--wp--custom--size--20); height: var(--wp--custom--size--20); margin: 0; }
+.wpcf7-form .zoctech-cf7-consent input { flex: 0 0 auto; width: var(--wp--custom--size--20); height: var(--wp--custom--size--20); margin: 0; }
 
 /* Submit, with the plugin's spinner beside it. */
-.wpcf7-form .imet-cf7-actions { display: flex; align-items: center; }
+.wpcf7-form .zoctech-cf7-actions { display: flex; align-items: center; }
 
 .wpcf7-form .wpcf7-submit {
 	min-height: var(--wp--custom--size--44);

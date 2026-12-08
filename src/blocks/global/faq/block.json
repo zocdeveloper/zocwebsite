@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/faq",
-	"title": "IMET FAQ",
-	"category": "imet",
+	"name": "zoctech/faq",
+	"title": "Zoctech FAQ",
+	"category": "zoctech",
 	"icon": "editor-help",
 	"description": "Accordion of Details blocks (first 5 shown, See More for the rest); outputs FAQPage structured data.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -25,14 +25,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "section faq",
 		"anchor": "faq"
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"viewScript": "file:./view.js",

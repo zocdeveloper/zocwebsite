@@ -1,13 +1,13 @@
-/* DBA Location Page, USA (imet-theme/dba-location-usa). Every rule is scoped to .is-dba-usa, so no other page changes. */
+/* DBA Location Page, USA (zoctech/dba-location-usa). Every rule is scoped to .is-dba-usa, so no other page changes. */
 
 /* ---------- FAQ card that starts with one question (.faq.is-peek): a "+" at the card's corner shows the rest (view.js) ---------- */
-.imet-section.faq.is-card.is-peek .imet-container { position: relative; }
+.zoctech-section.faq.is-card.is-peek .zoctech-container { position: relative; }
 
-:where(body:not(.editor-styles-wrapper)) .imet-section.faq.is-card.is-peek.is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+2) { display: none; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.faq.is-card.is-peek.is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+2) { display: none; }
 
 /* The "+": a round button at the card's bottom right. It keeps its "See More" text for screen readers. Without
    JavaScript every question shows, so the button only appears once view.js has marked the block .is-enhanced. */
-.imet-section.faq.is-card.is-peek.is-enhanced .faq-more {
+.zoctech-section.faq.is-card.is-peek.is-enhanced .faq-more {
 	display: flex;
 	position: absolute;
 	right: calc((100% - min(var(--wp--custom--size--916), 100%)) / 2 + var(--wp--preset--spacing--16));
@@ -15,9 +15,9 @@
 	margin: 0;
 }
 
-.imet-section.faq.is-card.is-peek.is-enhanced .faq-more.is-hidden { display: none; }
+.zoctech-section.faq.is-card.is-peek.is-enhanced .faq-more.is-hidden { display: none; }
 
-.imet-section.faq.is-card.is-peek .faq-more .wp-block-button__link {
+.zoctech-section.faq.is-card.is-peek .faq-more .wp-block-button__link {
 	width: var(--wp--preset--spacing--34);
 	min-width: 0;
 	height: var(--wp--preset--spacing--34);
@@ -33,4 +33,4 @@
 }
 
 /* Room for the "+" under the open answer */
-.imet-section.faq.is-card.is-peek .faq-acc details p { padding-right: var(--wp--preset--spacing--70); }
+.zoctech-section.faq.is-card.is-peek .faq-acc details p { padding-right: var(--wp--preset--spacing--70); }

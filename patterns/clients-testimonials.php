@@ -1,23 +1,23 @@
 <?php
 /**
  * Title: Testimonials – Global
- * Slug: imet-theme/clients-testimonials
+ * Slug: zoctech/clients-testimonials
  * Description: "What Our Clients Say": three client quotes with name, role and LinkedIn, gliding sideways, and a View More link. The source of the synced pattern "Testimonials – Global" (Patterns > My patterns), which the theme creates once; edit that one and it changes on every page that uses it (Home). The MBA and DBA pages have their own copies (Testimonials – MBA / Testimonials – DBA). Hidden from the inserter so no unsynced copy is added by mistake.
- * Categories: imet-sections
- * Keywords: imet, section, testimonials, clients, reviews, shared
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section, testimonials, clients, reviews, shared
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:imet/testimonials {"align":"full"} -->
-<section class="wp-block-imet-testimonials alignfull imet-section section testimonials"><!-- wp:group {"className":"imet-container testi-head","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container testi-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
+<!-- wp:zoctech/testimonials {"align":"full"} -->
+<section class="wp-block-zoctech-testimonials alignfull zoctech-section section testimonials"><!-- wp:group {"className":"zoctech-container testi-head","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container testi-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Clients Testimonials</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"className":"title"} -->
@@ -27,11 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p class="sub">Our success stories cut across various industries, countries, and levels of career experience – learners have received worldwide recognition, CXO appointments, and huge salary increments during their DBA doctor of business administration online experience.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"testi-grid","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"testi-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-grid"><!-- wp:group {"className":"testi-card","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-card"><!-- wp:paragraph {"className":"testi-quote"} -->
-<p class="testi-quote">“The DBA journey with IMET Worldwide gave me deeper strategic insights to complement my Salesforce and cloud expertise. It empowered me to drive digital innovation with stronger academic and practical grounding.”</p>
+<p class="testi-quote">“The DBA journey with Zoctech gave me deeper strategic insights to complement my Salesforce and cloud expertise. It empowered me to drive digital innovation with stronger academic and practical grounding.”</p>
 <!-- /wp:paragraph -->
 <!-- wp:group {"className":"testi-foot","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-foot"><!-- wp:group {"className":"testi-who","layout":{"type":"default"}} -->
@@ -49,7 +49,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 <!-- wp:group {"className":"testi-card","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-card"><!-- wp:paragraph {"className":"testi-quote"} -->
-<p class="testi-quote">“The DBA program at IMET Worldwide enhanced my ability to align technology with business goals. It provided the right blend of academic rigor and practical application for CTO-level leadership.”</p>
+<p class="testi-quote">“The DBA program at Zoctech enhanced my ability to align technology with business goals. It provided the right blend of academic rigor and practical application for CTO-level leadership.”</p>
 <!-- /wp:paragraph -->
 <!-- wp:group {"className":"testi-foot","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-foot"><!-- wp:group {"className":"testi-who","layout":{"type":"default"}} -->
@@ -67,7 +67,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 <!-- wp:group {"className":"testi-card","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-card"><!-- wp:paragraph {"className":"testi-quote"} -->
-<p class="testi-quote">“The DBA journey at IMET Worldwide enriched my strategic approach to IT operations and management. The mentorship and research exposure helped me align business goals with technology leadership more effectively.”</p>
+<p class="testi-quote">“The DBA journey at Zoctech enriched my strategic approach to IT operations and management. The mentorship and research exposure helped me align business goals with technology leadership more effectively.”</p>
 <!-- /wp:paragraph -->
 <!-- wp:group {"className":"testi-foot","layout":{"type":"default"}} -->
 <div class="wp-block-group testi-foot"><!-- wp:group {"className":"testi-who","layout":{"type":"default"}} -->
@@ -90,4 +90,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/testimonials -->
+<!-- /wp:zoctech/testimonials -->

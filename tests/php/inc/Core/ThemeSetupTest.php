@@ -2,13 +2,13 @@
 /**
  * Test ThemeSetup class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\ThemeSetup;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\ThemeSetup;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class ThemeSetupTest
@@ -78,10 +78,10 @@ class ThemeSetupTest extends TestCase {
 		$this->instance->register_image_sizes();
 
 		$sizes = wp_get_additional_image_sizes();
-		$this->assertArrayHasKey( 'imet-featured', $sizes );
-		$this->assertSame( 1200, $sizes['imet-featured']['width'] );
-		$this->assertSame( 630, $sizes['imet-featured']['height'] );
-		$this->assertTrue( $sizes['imet-featured']['crop'] );
+		$this->assertArrayHasKey( 'zoctech-featured', $sizes );
+		$this->assertSame( 1200, $sizes['zoctech-featured']['width'] );
+		$this->assertSame( 630, $sizes['zoctech-featured']['height'] );
+		$this->assertTrue( $sizes['zoctech-featured']['crop'] );
 	}
 
 	/**
@@ -97,7 +97,7 @@ class ThemeSetupTest extends TestCase {
 		$custom_paths = ( new \ReflectionProperty( $wp_textdomain_registry, 'custom_paths' ) )->getValue( $wp_textdomain_registry );
 
 		$this->assertIsArray( $custom_paths );
-		$this->assertSame( get_template_directory() . '/languages', $custom_paths['imet-theme'] ?? null );
+		$this->assertSame( get_template_directory() . '/languages', $custom_paths['zoctech'] ?? null );
 	}
 
 	/**
@@ -111,12 +111,12 @@ class ThemeSetupTest extends TestCase {
 	}
 
 	/**
-	 * Test the IMET Sections pattern category is registered.
+	 * Test the Zoctech Sections pattern category is registered.
 	 */
 	public function test_register_pattern_categories(): void {
 		$this->instance->register_pattern_categories();
 
-		$this->assertTrue( \WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'imet-sections' ) );
-		$this->assertTrue( \WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'imet-pages' ) );
+		$this->assertTrue( \WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'zoctech-sections' ) );
+		$this->assertTrue( \WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( 'zoctech-pages' ) );
 	}
 }

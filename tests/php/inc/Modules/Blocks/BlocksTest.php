@@ -2,14 +2,14 @@
 /**
  * Test Blocks and Defaults classes.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Blocks\Blocks;
-use IMET\Theme\Modules\Blocks\Defaults;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blocks\Blocks;
+use Zoctech\Theme\Modules\Blocks\Defaults;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class BlocksTest
@@ -101,16 +101,16 @@ class BlocksTest extends TestCase {
 		$this->instance->register_blocks();
 
 		// An unexpected _doing_it_wrong fails the test on its own; this asserts we got here.
-		$this->assertTrue( wp_style_is( 'imet-base', 'registered' ) );
+		$this->assertTrue( wp_style_is( 'zoctech-base', 'registered' ) );
 	}
 
 	/**
-	 * Test the IMET category comes first.
+	 * Test the Zoctech category comes first.
 	 */
 	public function test_add_category_is_first(): void {
 		$categories = $this->instance->add_category( [ [ 'slug' => 'text' ] ] );
 
-		$this->assertSame( 'imet', $categories[0]['slug'] );
+		$this->assertSame( 'zoctech', $categories[0]['slug'] );
 		$this->assertSame( 'text', $categories[1]['slug'] );
 	}
 
@@ -119,9 +119,9 @@ class BlocksTest extends TestCase {
 	 */
 	public function test_add_alignfull_adds_class(): void {
 		$html = $this->instance->add_alignfull(
-			'<section class="wp-block-imet-cta imet-section">x</section>',
+			'<section class="wp-block-zoctech-cta zoctech-section">x</section>',
 			[
-				'blockName' => 'imet/cta',
+				'blockName' => 'zoctech/cta',
 				'attrs'     => [],
 			]
 		);
@@ -154,7 +154,7 @@ class BlocksTest extends TestCase {
 		$html = ( new Defaults() )->resolve_tokens( '<!-- wp:image {"id":{{ID:a.webp}},"x":1} --><img src="{{URL:a.webp}}" class="wp-image-{{ID:a.webp}}"/>' );
 
 		$this->assertStringNotContainsString( '{{', $html );
-		$this->assertStringContainsString( 'assets/images/imet/a.webp', $html );
+		$this->assertStringContainsString( 'assets/images/zoctech/a.webp', $html );
 		$this->assertStringContainsString( '{"x":1}', $html );
 	}
 }

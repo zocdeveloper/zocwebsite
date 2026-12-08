@@ -20,18 +20,18 @@
  * one under `inc/Helpers/`. Keep `Util` for cross-cutting bits that don't
  * earn their own dedicated class.
  *
- * @package IMET\Theme\Helpers
+ * @package Zoctech\Theme\Helpers
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Helpers;
+namespace Zoctech\Theme\Helpers;
 
-use IMET\Theme\Core\Components;
-use IMET\Theme\Core\FeatureRegistry;
-use IMET\Theme\Core\Logger;
-use IMET\Theme\Core\Templates;
-use IMET\Theme\Main;
+use Zoctech\Theme\Core\Components;
+use Zoctech\Theme\Core\FeatureRegistry;
+use Zoctech\Theme\Core\Logger;
+use Zoctech\Theme\Core\Templates;
+use Zoctech\Theme\Main;
 
 /**
  * Class - Util

@@ -2,13 +2,13 @@
 /**
  * Test SyncedSections class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Patterns\SyncedSections;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Patterns\SyncedSections;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class SyncedSectionsTest
@@ -123,7 +123,7 @@ class SyncedSectionsTest extends TestCase {
 	}
 
 	/**
-	 * Test every synced section is filed under the "IMET: Shared Sections" pattern category.
+	 * Test every synced section is filed under the "Zoctech: Shared Sections" pattern category.
 	 */
 	public function test_sections_are_in_the_shared_category(): void {
 		( new SyncedSections() )->seed();
@@ -132,7 +132,7 @@ class SyncedSectionsTest extends TestCase {
 			$this->assertTrue( has_term( SyncedSections::CATEGORY, 'wp_pattern_category', SyncedSections::id( $key ) ), $key );
 		}
 
-		$this->assertSame( 'IMET: Shared Sections (reusable)', get_term_by( 'slug', SyncedSections::CATEGORY, 'wp_pattern_category' )->name );
+		$this->assertSame( 'Zoctech: Shared Sections (reusable)', get_term_by( 'slug', SyncedSections::CATEGORY, 'wp_pattern_category' )->name );
 	}
 
 	/**
@@ -172,7 +172,7 @@ class SyncedSectionsTest extends TestCase {
 		$this->assertNotEmpty( $photo );
 
 		foreach ( $photo as $key ) {
-			$file = IMET_PATH . '/patterns/' . $key . '.php';
+			$file = ZOCTECH_PATH . '/patterns/' . $key . '.php';
 
 			$this->assertFileExists( $file, $key );
 
@@ -189,7 +189,7 @@ class SyncedSectionsTest extends TestCase {
 	 * Test the block markup points at the synced pattern, or at the source pattern until it exists.
 	 */
 	public function test_block_markup(): void {
-		$this->assertSame( '<!-- wp:pattern {"slug":"imet-theme/offer-banner"} /-->', SyncedSections::block( 'offer-banner' ) );
+		$this->assertSame( '<!-- wp:pattern {"slug":"zoctech/offer-banner"} /-->', SyncedSections::block( 'offer-banner' ) );
 
 		( new SyncedSections() )->seed();
 

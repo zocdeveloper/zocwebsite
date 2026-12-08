@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/embassy",
-	"title": "IMET Recognition Logos",
-	"category": "imet",
+	"name": "zoctech/embassy",
+	"title": "Zoctech Recognition Logos",
+	"category": "zoctech",
 	"icon": "awards",
 	"description": "Header and a row of captioned emblems/logos.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -25,14 +25,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "section embassy",
 		"anchor": ""
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"styles": [

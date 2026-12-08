@@ -2,14 +2,14 @@
 /**
  * Test Main class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Components;
-use IMET\Theme\Main;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Components;
+use Zoctech\Theme\Main;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class MainTest
@@ -24,7 +24,7 @@ class MainTest extends TestCase {
 	 * @since 1.0.0
 	 */
 	public function test_class_exists(): void {
-		$this->assertTrue( class_exists( 'IMET\Theme\Main' ) );
+		$this->assertTrue( class_exists( 'Zoctech\Theme\Main' ) );
 	}
 
 	/**

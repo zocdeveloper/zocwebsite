@@ -1,23 +1,23 @@
 <?php
 /**
  * Title: Our Achievements
- * Slug: imet-theme/achievements
+ * Slug: zoctech/achievements
  * Description: The achievements banner. The source of the synced pattern "Our Achievements" (Patterns > My patterns), which the theme creates once; edit that one and it changes on every page. Hidden from the inserter so no unsynced copy is added by mistake.
- * Categories: imet-sections
- * Keywords: imet, section, shared
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section, shared
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:imet/achievements {"anchor":"presence"} -->
-<section id="presence" class="wp-block-imet-achievements imet-section achieve"><!-- wp:group {"className":"imet-container achieve-inner","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container achieve-inner"><!-- wp:heading -->
+<!-- wp:zoctech/achievements {"anchor":"presence"} -->
+<section id="presence" class="wp-block-zoctech-achievements zoctech-section achieve"><!-- wp:group {"className":"zoctech-container achieve-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container achieve-inner"><!-- wp:heading -->
 <h2 class="wp-block-heading">Our Achievement</h2>
 <!-- /wp:heading -->
 <!-- wp:group {"className":"achieve-stats","layout":{"type":"default"}} -->
@@ -61,4 +61,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 </div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/achievements -->
+<!-- /wp:zoctech/achievements -->

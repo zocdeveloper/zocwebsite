@@ -1,21 +1,21 @@
-/* Case Studies page (pattern imet-theme/case-studies-page). The Blog / Success Stories layout (bl-hero, bl-main,
+/* Case Studies page (pattern zoctech/case-studies-page). The Blog / Success Stories layout (bl-hero, bl-main,
    bl-aside, ss-programs, _blog-page.scss, _success-stories.scss) with what the design adds, scoped to cs-* classes: a
    light hero with alumni avatars floating on a dashed arc, person cards, and a Success Stories banner.
-   Design: "IMET Worldwide Main file (16)". Tokens only, except the avatar ring colours from the design. */
+   Design: "Zoctech Main file (16)". Tokens only, except the avatar ring colours from the design. */
 
 /* ---------- Hero: lavender to cream, dashed arc, floating avatars ---------- */
-.imet-section.cs-hero { background: linear-gradient(180deg, var(--wp--preset--color--lavender), var(--wp--preset--color--peach)); }
+.zoctech-section.cs-hero { background: linear-gradient(180deg, var(--wp--preset--color--lavender), var(--wp--preset--color--peach)); }
 
 /* 24px more room under the header than the other pages' heroes, so the breadcrumb and the avatars on the arc breathe
    (design). Same selector as the page rhythm (_page-rhythm.scss), which sets every section's padding. */
-:is(.wp-block-post-content, .imet-page-content):not(:has(> .imet-section.hero.is-style-home)) > .imet-section.cs-hero.section { padding-top: calc(var(--imet-section-y) + var(--wp--preset--spacing--24)); }
+:is(.wp-block-post-content, .zoctech-page-content):not(:has(> .zoctech-section.hero.is-style-home)) > .zoctech-section.cs-hero.section { padding-top: calc(var(--zoctech-section-y) + var(--wp--preset--spacing--24)); }
 
 /* The design's two dashed circles (Figma "Group 1000004326": Ellipse 378 and 379, white, 3px, 20px dashes): only their
    lower halves show, a bowl under the text. Drawn in the design's own 1440-wide frame, which sits over the hero so the
    heading lands where the design has it; narrower screens show its middle. The avatars below
    are placed in the same frame, each centred on one of the two lines. */
-.imet-section.cs-hero::before,
-.imet-section .cs-avatars {
+.zoctech-section.cs-hero::before,
+.zoctech-section .cs-avatars {
 	position: absolute;
 	top: calc(var(--wp--preset--spacing--16) - var(--wp--custom--header--clearance));
 	right: auto;
@@ -33,9 +33,9 @@
    the header), so the hero clips sideways only. The lines' box starts at the hero's top edge and reaches its bottom;
    the drawing (the frame plus 120 above it: a twelfth of 1440, viewBox y -120) is placed inside it so the frame
    lines up with the avatars, and nothing is drawn above the hero. */
-.imet-section.cs-hero { overflow: visible; overflow-x: clip; }
+.zoctech-section.cs-hero { overflow: visible; overflow-x: clip; }
 
-.imet-section.cs-hero::before {
+.zoctech-section.cs-hero::before {
 	top: calc(-1 * var(--wp--custom--header--clearance));
 	bottom: 0;
 	aspect-ratio: auto;
@@ -44,16 +44,16 @@
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -120 1440 520' preserveAspectRatio='none' fill='none' stroke='%23fff' stroke-width='3' stroke-dasharray='20 20'%3E%3Cellipse vector-effect='non-scaling-stroke' cx='709' cy='-77' rx='719' ry='470'/%3E%3Cellipse vector-effect='non-scaling-stroke' cx='709' cy='-105' rx='615' ry='402'/%3E%3C/svg%3E") center calc(var(--wp--preset--spacing--16) - var(--wp--custom--size--1440) / 12) / 100% calc(var(--wp--custom--size--1440) * 13 / 36) no-repeat;
 }
 
-.imet-section .cs-avatars { z-index: -1; }
+.zoctech-section .cs-avatars { z-index: -1; }
 
 /* Each avatar is centred on its point (--x, --y: percent of the design frame). */
-.imet-section .cs-avatar { --size: var(--wp--custom--size--50); position: absolute; top: calc(var(--y) - var(--size) / 2); left: calc(var(--x) - var(--size) / 2); width: var(--size); margin: 0; }
+.zoctech-section .cs-avatar { --size: var(--wp--custom--size--50); position: absolute; top: calc(var(--y) - var(--size) / 2); left: calc(var(--x) - var(--size) / 2); width: var(--size); margin: 0; }
 
-.imet-section .cs-avatar img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.zoctech-section .cs-avatar img { display: block; width: 100%; height: auto; border-radius: 50%; }
 
 /* The circle images breathe: all together, from 90% to full size and back every 2s (the effect the design takes from
    the Brandfluencer template's hero). Stopped for visitors who ask for reduced motion (base-end.scss). */
-.imet-section .cs-avatar { animation: cs-avatar-pulse 2s ease-in-out infinite; }
+.zoctech-section .cs-avatar { animation: cs-avatar-pulse 2s ease-in-out infinite; }
 
 @keyframes cs-avatar-pulse {
 
@@ -64,7 +64,7 @@
 }
 
 /* A small coloured dot beside each avatar, as in the design. */
-.imet-section .cs-avatar::after {
+.zoctech-section .cs-avatar::after {
 	content: "";
 	position: absolute;
 	right: calc(-1 * var(--wp--preset--spacing--10));
@@ -77,20 +77,20 @@
 
 /* Points from the design frame (avatar centre / 1440 x 400). Outer line: gold, pink cap, blue, small; inner line: green,
    magenta. The green one moves up its line a little: the live heading is longer than the design's and would run under it. */
-.imet-section .cs-avatar.is-1 { --x: 19.13%; --y: 45%; --size: var(--wp--custom--size--38); --dot: var(--wp--preset--color--green); }
+.zoctech-section .cs-avatar.is-1 { --x: 19.13%; --y: 45%; --size: var(--wp--custom--size--38); --dot: var(--wp--preset--color--green); }
 
-.imet-section .cs-avatar.is-2 { --x: 14.88%; --y: 67.33%; --dot: var(--wp--preset--color--gold); }
+.zoctech-section .cs-avatar.is-2 { --x: 14.88%; --y: 67.33%; --dot: var(--wp--preset--color--gold); }
 
-.imet-section .cs-avatar.is-3 { --x: 26.88%; --y: 85.5%; --dot: var(--wp--preset--color--pink); }
+.zoctech-section .cs-avatar.is-3 { --x: 26.88%; --y: 85.5%; --dot: var(--wp--preset--color--pink); }
 
-.imet-section .cs-avatar.is-4 { --x: 79.51%; --y: 41.25%; --dot: var(--wp--preset--color--pink); }
+.zoctech-section .cs-avatar.is-4 { --x: 79.51%; --y: 41.25%; --dot: var(--wp--preset--color--pink); }
 
-.imet-section .cs-avatar.is-5 { --x: 89.06%; --y: 52.5%; --size: var(--wp--custom--size--42); --dot: var(--wp--preset--color--green); }
+.zoctech-section .cs-avatar.is-5 { --x: 89.06%; --y: 52.5%; --size: var(--wp--custom--size--42); --dot: var(--wp--preset--color--green); }
 
-.imet-section .cs-avatar.is-6 { --x: 74.69%; --y: 81.9%; --size: var(--wp--custom--size--82); --dot: var(--wp--preset--color--blue); }
+.zoctech-section .cs-avatar.is-6 { --x: 74.69%; --y: 81.9%; --size: var(--wp--custom--size--82); --dot: var(--wp--preset--color--blue); }
 
 /* ---------- Person cards ---------- */
-.imet-section .cs-query .wp-block-post-template.cs-grid {
+.zoctech-section .cs-query .wp-block-post-template.cs-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--wp--preset--spacing--20);
@@ -99,7 +99,7 @@
 	list-style: none;
 }
 
-.imet-section .cs-card {
+.zoctech-section .cs-card {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
@@ -111,11 +111,11 @@
 	background: var(--wp--preset--color--card);
 }
 
-.imet-section .cs-photo { margin: 0; }
+.zoctech-section .cs-photo { margin: 0; }
 
-.imet-section .cs-photo img { display: block; width: 100%; height: auto; object-fit: cover; object-position: center top; }
+.zoctech-section .cs-photo img { display: block; width: 100%; height: auto; object-fit: cover; object-position: center top; }
 
-.imet-section .cs-card .cs-name {
+.zoctech-section .cs-card .cs-name {
 	margin: var(--wp--preset--spacing--12) var(--wp--preset--spacing--14) 0;
 	color: var(--wp--preset--color--ink);
 	font-family: var(--head);
@@ -123,14 +123,14 @@
 	font-weight: 700;
 }
 
-.imet-section .cs-text { margin: var(--wp--preset--spacing--4) var(--wp--preset--spacing--14) 0; }
+.zoctech-section .cs-text { margin: var(--wp--preset--spacing--4) var(--wp--preset--spacing--14) 0; }
 
-.imet-section .cs-text .wp-block-post-excerpt__excerpt { margin: 0; color: var(--wp--preset--color--grey-light); font-size: var(--wp--preset--font-size--small); line-height: 1.55; }
+.zoctech-section .cs-text .wp-block-post-excerpt__excerpt { margin: 0; color: var(--wp--preset--color--grey-light); font-size: var(--wp--preset--font-size--small); line-height: 1.55; }
 
 /* Read More: a Button bound to the case study's PDF (opens in a new tab), drawn as the design's underlined text link. */
-.imet-section .cs-card .cs-read { margin: auto var(--wp--preset--spacing--14) 0; padding-top: var(--wp--preset--spacing--8); }
+.zoctech-section .cs-card .cs-read { margin: auto var(--wp--preset--spacing--14) 0; padding-top: var(--wp--preset--spacing--8); }
 
-.imet-section .cs-card .cs-read .wp-block-button__link {
+.zoctech-section .cs-card .cs-read .wp-block-button__link {
 	min-height: 0;
 	padding: 0;
 	border: 0;
@@ -140,26 +140,26 @@
 	text-decoration: underline;
 }
 
-.imet-section .cs-card .cs-read .wp-block-button__link:is(:hover, :focus-visible) { background: none; color: var(--wp--preset--color--gold); }
+.zoctech-section .cs-card .cs-read .wp-block-button__link:is(:hover, :focus-visible) { background: none; color: var(--wp--preset--color--gold); }
 
-.imet-section .cs-card .cs-read .wp-block-button__link::after { content: none; } /* no glass flash on a text link (as .btn-link) */
+.zoctech-section .cs-card .cs-read .wp-block-button__link::after { content: none; } /* no glass flash on a text link (as .btn-link) */
 
 /* A case study with no PDF yet shows no Read More (its link would go nowhere). */
-.imet-section .cs-card .cs-read:has(.wp-block-button__link:not([href]), .wp-block-button__link[href=""]) { display: none; }
+.zoctech-section .cs-card .cs-read:has(.wp-block-button__link:not([href]), .wp-block-button__link[href=""]) { display: none; }
 
 /* Hero: the latest case study's PDF, centred under the lead, with the Blog hero's gold arrow (in ::before, moved after
    the text: ::after is the buttons' glass flash). */
-.imet-section.cs-hero .bl-latest .wp-block-buttons { justify-content: center; }
+.zoctech-section.cs-hero .bl-latest .wp-block-buttons { justify-content: center; }
 
-.imet-section .cs-latest-btn .wp-block-button__link::before { content: "↗"; order: 1; color: var(--wp--preset--color--gold); }
+.zoctech-section .cs-latest-btn .wp-block-button__link::before { content: "↗"; order: 1; color: var(--wp--preset--color--gold); }
 
-.imet-section .bl-latest:not(:has(.wp-block-button__link[href]:not([href=""]))) { display: none; }
+.zoctech-section .bl-latest:not(:has(.wp-block-button__link[href]:not([href=""]))) { display: none; }
 
-.imet-section .cs-query + .ss-programs,
-.imet-section .ss-programs + .cs-query { margin-top: var(--wp--preset--spacing--20); }
+.zoctech-section .cs-query + .ss-programs,
+.zoctech-section .ss-programs + .cs-query { margin-top: var(--wp--preset--spacing--20); }
 
 /* ---------- Success Stories banner ---------- */
-.imet-section .cs-banner {
+.zoctech-section .cs-banner {
 	margin-top: var(--wp--preset--spacing--40);
 	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--24) var(--wp--preset--spacing--24);
 	border-radius: var(--wp--preset--border-radius--16);
@@ -167,43 +167,43 @@
 	color: var(--wp--preset--color--white);
 }
 
-.imet-section .cs-banner h2 { margin: var(--wp--custom--eyebrow--gap) 0 0; color: var(--wp--preset--color--white); font-size: var(--wp--preset--font-size--xx-large); font-weight: 700; line-height: 1.2; }
+.zoctech-section .cs-banner h2 { margin: var(--wp--custom--eyebrow--gap) 0 0; color: var(--wp--preset--color--white); font-size: var(--wp--preset--font-size--xx-large); font-weight: 700; line-height: 1.2; }
 
-.imet-section .cs-banner-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp--preset--spacing--12) var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--20); }
+.zoctech-section .cs-banner-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp--preset--spacing--12) var(--wp--preset--spacing--30); margin-top: var(--wp--preset--spacing--20); }
 
-.imet-section .cs-banner-foot .wp-block-buttons { margin: 0; }
+.zoctech-section .cs-banner-foot .wp-block-buttons { margin: 0; }
 
-.imet-section .cs-banner-foot p { margin: 0; color: var(--wp--preset--color--white); font-size: var(--wp--preset--font-size--normal); }
+.zoctech-section .cs-banner-foot p { margin: 0; color: var(--wp--preset--color--white); font-size: var(--wp--preset--font-size--normal); }
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1240px) {
 
 	/* The dashed lines stretch to the screen width (same height), so both rise to the top inside the screen instead of
 	   leaving at the sides halfway down; lines stay 3px (non-scaling stroke). */
-	.imet-section.cs-hero::before { width: 100%; }
+	.zoctech-section.cs-hero::before { width: 100%; }
 
 	/* Below the full 1200px column the text spans most of the width: two avatars stay, low in the corners beside the
 	   button (in the text's column). */
-	.imet-section .cs-avatars { top: 0; bottom: 0; width: min(var(--wp--style--global--wide-size), 100% - var(--wp--preset--spacing--40)); aspect-ratio: auto; }
+	.zoctech-section .cs-avatars { top: 0; bottom: 0; width: min(var(--wp--style--global--wide-size), 100% - var(--wp--preset--spacing--40)); aspect-ratio: auto; }
 
-	.imet-section .cs-avatar:not(.is-1, .is-4) { display: none; }
+	.zoctech-section .cs-avatar:not(.is-1, .is-4) { display: none; }
 
-	.imet-section .cs-avatar.is-1 { top: auto; bottom: 10%; left: 2%; }
+	.zoctech-section .cs-avatar.is-1 { top: auto; bottom: 10%; left: 2%; }
 
-	.imet-section .cs-avatar.is-4 { top: auto; right: 2%; bottom: 10%; left: auto; }
+	.zoctech-section .cs-avatar.is-4 { top: auto; right: 2%; bottom: 10%; left: auto; }
 }
 
 @media (max-width: 900px) {
 
-	.imet-section .cs-query .wp-block-post-template.cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.zoctech-section .cs-query .wp-block-post-template.cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
 
 	/* Phones: the text needs the whole width and runs much taller, so the avatars and the dashed lines (which would cross
 	   the lead) go. */
-	.imet-section .cs-avatars,
-	.imet-section.cs-hero::before { display: none; }
+	.zoctech-section .cs-avatars,
+	.zoctech-section.cs-hero::before { display: none; }
 
-	.imet-section .cs-query .wp-block-post-template.cs-grid { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .cs-query .wp-block-post-template.cs-grid { grid-template-columns: minmax(0, 1fr); }
 }

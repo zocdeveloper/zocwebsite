@@ -96,13 +96,13 @@ const CONTROL_GAP = 6;
 
 /**
  * Free space between a box and the nearest content (text, image, link, control) on one side of it, within the
- * IMET section, over the right-hand strip where the pause button sits. Section backgrounds do not count as content.
+ * Zoctech section, over the right-hand strip where the pause button sits. Section backgrounds do not count as content.
  * @param {Element}         anchor The row.
  * @param {'above'|'below'} side   Which side.
  * @return {number} Pixels.
  */
 function freeSpace(anchor, side) {
-	const section = anchor.closest('.imet-section');
+	const section = anchor.closest('.zoctech-section');
 	if (!section) {
 		return 0;
 	}
@@ -114,7 +114,7 @@ function freeSpace(anchor, side) {
 		if (
 			anchor.contains(el) ||
 			el.contains(anchor) ||
-			el.closest('.imet-motion-control')
+			el.closest('.zoctech-motion-control')
 		) {
 			return;
 		}
@@ -161,8 +161,8 @@ function freeSpace(anchor, side) {
 export function pauseButton(anchor, onChange, { rows = [anchor] } = {}) {
 	const button = document.createElement('button');
 	button.type = 'button';
-	button.className = 'imet-motion-toggle';
-	button.setAttribute('aria-label', __('Pause animation', 'imet-theme'));
+	button.className = 'zoctech-motion-toggle';
+	button.setAttribute('aria-label', __('Pause animation', 'zoctech'));
 	button.setAttribute('aria-pressed', 'false');
 	button.addEventListener('click', () => {
 		const stopped = button.getAttribute('aria-pressed') !== 'true';
@@ -170,7 +170,7 @@ export function pauseButton(anchor, onChange, { rows = [anchor] } = {}) {
 		onChange(stopped);
 	});
 	const control = document.createElement('div');
-	control.className = 'imet-motion-control';
+	control.className = 'zoctech-motion-control';
 	control.appendChild(button);
 	anchor.after(control);
 

@@ -2,12 +2,12 @@
 /**
  * Author profile fields for the blog's author box.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blog;
+namespace Zoctech\Theme\Modules\Blog;
 
 use WP_Block;
 use WP_Comment;
@@ -33,7 +33,7 @@ class AuthorProfile implements Registrable {
 	 * @since 1.1.21
 	 * @var string
 	 */
-	public const JOB_TITLE = 'imet_job_title';
+	public const JOB_TITLE = 'zoctech_job_title';
 
 	/**
 	 * User meta: author photo address.
@@ -41,7 +41,7 @@ class AuthorProfile implements Registrable {
 	 * @since 1.1.21
 	 * @var string
 	 */
-	public const PHOTO = 'imet_author_photo';
+	public const PHOTO = 'zoctech_author_photo';
 
 	/**
 	 * Register hooks.
@@ -66,20 +66,20 @@ class AuthorProfile implements Registrable {
 	 */
 	public function fields( WP_User $user ): void {
 		?>
-		<h2><?php esc_html_e( 'Blog author box', 'imet-theme' ); ?></h2>
+		<h2><?php esc_html_e( 'Blog author box', 'zoctech' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th><label for="imet_job_title"><?php esc_html_e( 'Job title', 'imet-theme' ); ?></label></th>
+				<th><label for="zoctech_job_title"><?php esc_html_e( 'Job title', 'zoctech' ); ?></label></th>
 				<td>
-					<input type="text" name="imet_job_title" id="imet_job_title" class="regular-text" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, self::JOB_TITLE, true ) ); ?>" />
-					<p class="description"><?php esc_html_e( 'Shown under your name in the author box of your articles, e.g. "Content Strategist | cSuite Networks".', 'imet-theme' ); ?></p>
+					<input type="text" name="zoctech_job_title" id="zoctech_job_title" class="regular-text" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, self::JOB_TITLE, true ) ); ?>" />
+					<p class="description"><?php esc_html_e( 'Shown under your name in the author box of your articles, e.g. "Content Strategist | cSuite Networks".', 'zoctech' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="imet_author_photo"><?php esc_html_e( 'Author photo', 'imet-theme' ); ?></label></th>
+				<th><label for="zoctech_author_photo"><?php esc_html_e( 'Author photo', 'zoctech' ); ?></label></th>
 				<td>
-					<input type="url" name="imet_author_photo" id="imet_author_photo" class="regular-text code" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, self::PHOTO, true ) ); ?>" />
-					<p class="description"><?php esc_html_e( 'Address of a square image: Media > Library > the image > Copy URL. Used instead of the Gravatar picture. Your LinkedIn link is the Website field above.', 'imet-theme' ); ?></p>
+					<input type="url" name="zoctech_author_photo" id="zoctech_author_photo" class="regular-text code" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, self::PHOTO, true ) ); ?>" />
+					<p class="description"><?php esc_html_e( 'Address of a square image: Media > Library > the image > Copy URL. Used instead of the Gravatar picture. Your LinkedIn link is the Website field above.', 'zoctech' ); ?></p>
 				</td>
 			</tr>
 		</table>
@@ -100,12 +100,12 @@ class AuthorProfile implements Registrable {
 			return;
 		}
 
-		if ( isset( $_POST['imet_job_title'] ) ) {
-			update_user_meta( $user_id, self::JOB_TITLE, sanitize_text_field( wp_unslash( $_POST['imet_job_title'] ) ) );
+		if ( isset( $_POST['zoctech_job_title'] ) ) {
+			update_user_meta( $user_id, self::JOB_TITLE, sanitize_text_field( wp_unslash( $_POST['zoctech_job_title'] ) ) );
 		}
 
-		if ( isset( $_POST['imet_author_photo'] ) ) {
-			update_user_meta( $user_id, self::PHOTO, esc_url_raw( wp_unslash( $_POST['imet_author_photo'] ) ) );
+		if ( isset( $_POST['zoctech_author_photo'] ) ) {
+			update_user_meta( $user_id, self::PHOTO, esc_url_raw( wp_unslash( $_POST['zoctech_author_photo'] ) ) );
 		}
 	}
 

@@ -1,22 +1,22 @@
 <?php
 /**
  * Title: Offer Banner
- * Slug: imet-theme/offer-banner
+ * Slug: zoctech/offer-banner
  * Description: The fee / scholarship offer banner. The source of the synced pattern "Offer Banner" (Patterns > My patterns), which the theme creates once; edit that one and it changes on every page. Hidden from the inserter so no unsynced copy is added by mistake.
- * Categories: imet-sections
- * Keywords: imet, section, shared
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section, shared
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:imet/cost-banner -->
-<section class="wp-block-imet-cost-banner imet-section cost-banner"><!-- wp:group {"className":"cost-left","layout":{"type":"default"}} -->
+<!-- wp:zoctech/cost-banner -->
+<section class="wp-block-zoctech-cost-banner zoctech-section cost-banner"><!-- wp:group {"className":"cost-left","layout":{"type":"default"}} -->
 <div class="wp-block-group cost-left"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Doctorate (DBA)<br>Program Fee</h3>
 <!-- /wp:heading -->
@@ -52,4 +52,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:buttons -->
 </div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/cost-banner -->
+<!-- /wp:zoctech/cost-banner -->

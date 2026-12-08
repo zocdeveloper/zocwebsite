@@ -30,33 +30,33 @@ const copy = (element) => {
 	return clone;
 };
 
-document.querySelectorAll('nav.imet-nav').forEach((nav) => {
+document.querySelectorAll('nav.zoctech-nav').forEach((nav) => {
 	const container = nav.querySelector(CONTAINER);
 	const dialog = nav.querySelector('.wp-block-navigation__responsive-dialog');
 	if (!container || !dialog) {
 		return;
 	}
 
-	const header = nav.closest('.imet-pill') || document;
+	const header = nav.closest('.zoctech-pill') || document;
 
 	// Top row with the logo.
 	const logo = header.querySelector('.wp-block-site-logo');
-	if (logo && !dialog.querySelector('.imet-nav-head')) {
+	if (logo && !dialog.querySelector('.zoctech-nav-head')) {
 		const head = document.createElement('div');
-		head.className = 'imet-nav-head';
+		head.className = 'zoctech-nav-head';
 		const logoCopy = copy(logo);
-		logoCopy.querySelector('img')?.classList.add('imet-nav-logo');
+		logoCopy.querySelector('img')?.classList.add('zoctech-nav-logo');
 		head.append(logoCopy);
 		dialog.prepend(head);
 	}
 
 	// Contact Us under the menu.
-	const cta = header.querySelector('.imet-pill-cta .wp-block-button__link');
-	if (cta && !dialog.querySelector('.imet-nav-foot')) {
+	const cta = header.querySelector('.zoctech-pill-cta .wp-block-button__link');
+	if (cta && !dialog.querySelector('.zoctech-nav-foot')) {
 		const foot = document.createElement('div');
-		foot.className = 'imet-nav-foot';
+		foot.className = 'zoctech-nav-foot';
 		const ctaCopy = copy(cta);
-		ctaCopy.classList.add('imet-nav-cta');
+		ctaCopy.classList.add('zoctech-nav-cta');
 		foot.append(ctaCopy);
 		dialog.append(foot);
 	}
@@ -64,7 +64,7 @@ document.querySelectorAll('nav.imet-nav').forEach((nav) => {
 	// The groups as an accordion. In the overlay core reports every group as open and its arrows do not close them,
 	// so the theme keeps the state: a tap on a group's arrow, or on the label of a group with no page of its own
 	// (Discover, Resources), opens it and closes the others. When the menu opens, the group with the current page
-	// starts open. The styles only fold groups once the container has .imet-accordion (so without this script every
+	// starts open. The styles only fold groups once the container has .zoctech-accordion (so without this script every
 	// link shows).
 	const groups = [
 		...container.querySelectorAll(
@@ -72,14 +72,14 @@ document.querySelectorAll('nav.imet-nav').forEach((nav) => {
 		),
 	];
 	const setOpen = (group, open) => {
-		group.classList.toggle('imet-open', open);
+		group.classList.toggle('zoctech-open', open);
 		group
 			.querySelector(':scope > .wp-block-navigation-submenu__toggle')
 			?.setAttribute('aria-expanded', open ? 'true' : 'false');
 	};
 
 	if (groups.length) {
-		container.classList.add('imet-accordion');
+		container.classList.add('zoctech-accordion');
 
 		// Capture phase: the theme answers these taps before core's own handler sees them.
 		container.addEventListener(
@@ -97,7 +97,7 @@ document.querySelectorAll('nav.imet-nav').forEach((nav) => {
 				}
 				event.preventDefault();
 				event.stopPropagation();
-				const open = !group.classList.contains('imet-open');
+				const open = !group.classList.contains('zoctech-open');
 				groups.forEach((g) => setOpen(g, g === group && open));
 			},
 			true

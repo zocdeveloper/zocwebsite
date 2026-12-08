@@ -2,27 +2,27 @@
 /**
  * Test Tailwind CSS enqueue gating in the Assets class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Assets;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Assets;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class AssetsTailwindTest
  *
- * Tailwind is off by default; the imet_tailwind_enabled filter
- * (wrapping the IMET_ENABLE_TAILWIND constant, resolved at enqueue
+ * Tailwind is off by default; the zoctech_tailwind_enabled filter
+ * (wrapping the ZOCTECH_ENABLE_TAILWIND constant, resolved at enqueue
  * time) turns it on or off. These cover the enqueue gating behaviour.
  *
  * @since 1.0.0
  */
 class AssetsTailwindTest extends TestCase {
 
-	private const TAILWIND_HANDLE = 'imet-tailwind';
-	private const TAILWIND_FILTER = 'imet_tailwind_enabled';
+	private const TAILWIND_HANDLE = 'zoctech-tailwind';
+	private const TAILWIND_FILTER = 'zoctech_tailwind_enabled';
 
 	/**
 	 * Assets instance.

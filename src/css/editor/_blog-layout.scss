@@ -3,14 +3,14 @@
 // parts go before carry a dashed label.
 
 // TL;DR: a heading + list, or the pattern's box.
-.imet-bl-tldr-head,
-.imet-bl-tldr-list,
-.imet-bl-tldr-box {
+.zoctech-bl-tldr-head,
+.zoctech-bl-tldr-list,
+.zoctech-bl-tldr-box {
 	border: 1px solid var(--wp--preset--color--sky);
 	background: color-mix(in srgb, var(--wp--preset--color--lavender) 50%, var(--wp--preset--color--white));
 }
 
-.editor-styles-wrapper .imet-bl-tldr-head {
+.editor-styles-wrapper .zoctech-bl-tldr-head {
 	margin-bottom: 0;
 	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--16) var(--wp--preset--spacing--8);
 	border-bottom: 0;
@@ -19,21 +19,21 @@
 	font-size: var(--wp--preset--font-size--card-title);
 }
 
-.editor-styles-wrapper .imet-bl-tldr-list {
+.editor-styles-wrapper .zoctech-bl-tldr-list {
 	margin-top: 0;
 	padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--16) var(--wp--preset--spacing--16) var(--wp--preset--spacing--36);
 	border-top: 0;
 	border-radius: 0 0 var(--wp--preset--border-radius--8) var(--wp--preset--border-radius--8);
 }
 
-.editor-styles-wrapper .imet-bl-tldr-box {
+.editor-styles-wrapper .zoctech-bl-tldr-box {
 	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--16) var(--wp--preset--spacing--16);
 	border-radius: var(--wp--preset--border-radius--8);
 }
 
 // The note over the TL;DR: where it shows on the site.
-.imet-bl-tldr-head::before,
-.imet-bl-tldr-box::before {
+.zoctech-bl-tldr-head::before,
+.zoctech-bl-tldr-box::before {
 	content: "TL;DR box · shown at the top of the article";
 	display: block;
 	margin-bottom: var(--wp--preset--spacing--4);
@@ -48,8 +48,8 @@
 }
 
 // A heading an automatic part goes before: the part's name in a dashed box above it.
-.imet-bl-part::before {
-	content: attr(data-imet-part);
+.zoctech-bl-part::before {
+	content: attr(data-zoctech-part);
 	display: block;
 	margin-bottom: var(--wp--preset--spacing--12);
 	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--16);

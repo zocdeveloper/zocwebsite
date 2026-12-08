@@ -1,14 +1,14 @@
 <?php
 /**
  * Title: Testimonials – DBA
- * Slug: imet-theme/dba-testimonials
+ * Slug: zoctech/dba-testimonials
  * Description: "What Our Clients Say" for the DBA (doctorate) pages. The source of the synced pattern "Testimonials – DBA" (Patterns > My patterns), which the theme creates once as a copy of the Global one; edit that one and it changes on every DBA page. Hidden from the inserter so no unsynced copy is added by mistake.
- * Categories: imet-sections
- * Keywords: imet, section, testimonials, clients, reviews, linkedin, dba, doctorate, shared
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section, testimonials, clients, reviews, linkedin, dba, doctorate, shared
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

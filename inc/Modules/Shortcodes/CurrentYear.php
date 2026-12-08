@@ -2,19 +2,19 @@
 /**
  * Current year shortcode.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Shortcodes;
+namespace Zoctech\Theme\Modules\Shortcodes;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class CurrentYear
  *
- * `[imet_year]` prints the current year, so the footer's copyright line (editable in the Site Editor) never goes stale.
+ * `[zoctech_year]` prints the current year, so the footer's copyright line (editable in the Site Editor) never goes stale.
  *
  * @since 1.1.0
  */
@@ -26,7 +26,7 @@ class CurrentYear implements Registrable {
 	 * @since 1.1.0
 	 */
 	public function register_hooks(): void {
-		add_shortcode( 'imet_year', [ $this, 'render' ] );
+		add_shortcode( 'zoctech_year', [ $this, 'render' ] );
 	}
 
 	/**

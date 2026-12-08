@@ -2,19 +2,19 @@
 /**
  * Theme bootstrap file.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme;
+namespace Zoctech\Theme;
 
 use rtCamp\WPPrimitives\Contracts\Traits\{Singleton, Loader};
-use IMET\Theme\Core\{Assets, Components, FeatureRegistry, Logger, Menu, Templates, ThemeSetup};
+use Zoctech\Theme\Core\{Assets, Components, FeatureRegistry, Logger, Menu, Templates, ThemeSetup};
 
-use IMET\Theme\Modules\Blocks\{Blocks, PageStyles};
+use Zoctech\Theme\Modules\Blocks\{Blocks, PageStyles};
 
-use IMET\Theme\Modules\Media\{Images, Video};
+use Zoctech\Theme\Modules\Media\{Images, Video};
 
 /**
  * Class Main

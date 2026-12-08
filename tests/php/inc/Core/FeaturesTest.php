@@ -2,15 +2,15 @@
 /**
  * Test Features service.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\FeatureRegistry;
-use IMET\Theme\Helpers\Util;
-use IMET\Theme\Main;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\FeatureRegistry;
+use Zoctech\Theme\Helpers\Util;
+use Zoctech\Theme\Main;
+use Zoctech\Theme\Tests\TestCase;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 use rtCamp\WPPrimitives\Utils\FeatureSelector;
 
@@ -86,8 +86,8 @@ class FeaturesTest extends TestCase {
 	/**
 	 * The instance is namespaced with the theme's context slug.
 	 */
-	public function test_uses_imet_context(): void {
-		$this->assertSame( 'imet', ( new FeatureRegistry() )->get_context() );
+	public function test_uses_zoctech_context(): void {
+		$this->assertSame( 'zoctech', ( new FeatureRegistry() )->get_context() );
 	}
 
 	/**
@@ -96,9 +96,9 @@ class FeaturesTest extends TestCase {
 	public function test_key_derivation(): void {
 		$registry = new FeatureRegistry();
 
-		$this->assertSame( 'imet_features', $registry->shared_option_key() );
+		$this->assertSame( 'zoctech_features', $registry->shared_option_key() );
 		$this->assertSame( self::FLAG, $registry->flag_key( self::FLAG ) );
-		$this->assertSame( 'IMET_FEATURE_SAMPLE_FLAG', $registry->constant_name( self::FLAG ) );
+		$this->assertSame( 'ZOCTECH_FEATURE_SAMPLE_FLAG', $registry->constant_name( self::FLAG ) );
 	}
 
 	/**
@@ -133,10 +133,10 @@ class FeaturesTest extends TestCase {
 		$registry->enable( self::FLAG );
 		$registry->disable( self::OTHER_FLAG );
 
-		$stored = get_option( 'imet_features' );
+		$stored = get_option( 'zoctech_features' );
 		$this->assertTrue( $stored[ self::FLAG ] );
 		$this->assertFalse( $stored[ self::OTHER_FLAG ] );
-		$this->assertFalse( get_option( 'imet_feature_sample_flag', false ) );
+		$this->assertFalse( get_option( 'zoctech_feature_sample_flag', false ) );
 	}
 
 	/**

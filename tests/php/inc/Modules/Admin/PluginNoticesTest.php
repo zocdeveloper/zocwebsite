@@ -2,13 +2,13 @@
 /**
  * Test PluginNotices class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Admin\PluginNotices;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Admin\PluginNotices;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class PluginNoticesTest

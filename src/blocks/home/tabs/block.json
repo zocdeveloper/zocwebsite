@@ -1,18 +1,18 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/tabs",
-	"title": "IMET Tabs",
-	"category": "imet",
+	"name": "zoctech/tabs",
+	"title": "Zoctech Tabs",
+	"category": "zoctech",
 	"icon": "index-card",
 	"description": "Header, a row of tab labels and one panel per label (e.g. Skills / Who should do / Careers / Tools). The first tab is open.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section",
 		"tabs"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -26,14 +26,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "section tabs",
 		"anchor": "learn-more"
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"viewScript": "file:./view.js",

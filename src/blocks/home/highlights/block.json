@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/highlights",
-	"title": "IMET Highlights",
-	"category": "imet",
+	"name": "zoctech/highlights",
+	"title": "Zoctech Highlights",
+	"category": "zoctech",
 	"icon": "yes-alt",
 	"description": "Overview header, icon list (bold label in gold), button and an illustration.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -25,14 +25,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "highlights",
 		"anchor": "overview"
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"styles": [

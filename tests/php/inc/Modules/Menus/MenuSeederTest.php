@@ -2,15 +2,15 @@
 /**
  * Tests for MenuSeeder.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Tests\Modules\Menus;
+namespace Zoctech\Theme\Tests\Modules\Menus;
 
-use IMET\Theme\Modules\Menus\DefaultMenus;
-use IMET\Theme\Modules\Menus\MenuSeeder;
+use Zoctech\Theme\Modules\Menus\DefaultMenus;
+use Zoctech\Theme\Modules\Menus\MenuSeeder;
 use WP_UnitTestCase;
 
 /**

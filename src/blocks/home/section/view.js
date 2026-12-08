@@ -51,7 +51,7 @@ function chipToggle(chips, onSelect) {
 	});
 }
 
-each('.imet-section.bl-main', (section) => {
+each('.zoctech-section.bl-main', (section) => {
 	const chips = [...section.querySelectorAll('.bl-tabs .wp-block-button')];
 	const panels = [...section.querySelectorAll('.bl-panel')];
 	const show = (topic) =>
@@ -65,7 +65,7 @@ each('.imet-section.bl-main', (section) => {
 	chipToggle(chips, show);
 });
 
-each('.imet-section.al-stories', (section) => {
+each('.zoctech-section.al-stories', (section) => {
 	const cards = [...section.querySelectorAll('.al-card')];
 	const chips = [...section.querySelectorAll('.al-chips .wp-block-button')];
 	const empty = section.querySelector('.cv-empty');
@@ -120,7 +120,7 @@ each('.imet-section.al-stories', (section) => {
 				id +
 				'?autoplay=1&rel=0';
 			frame.title =
-				link.querySelector('img')?.alt || __('Video', 'imet-theme');
+				link.querySelector('img')?.alt || __('Video', 'zoctech');
 			frame.allow =
 				'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
 			frame.allowFullscreen = true;
@@ -141,7 +141,7 @@ const path = (href) => {
 	}
 };
 
-each('.imet-section.bp-nav', (nav) => {
+each('.zoctech-section.bp-nav', (nav) => {
 	const current = new Set(
 		[
 			...document.querySelectorAll(
@@ -164,7 +164,7 @@ const slug = (text) =>
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '') || 'section';
 
-each('.imet-section.bp-main', (section) => {
+each('.zoctech-section.bp-main', (section) => {
 	const toc = section.querySelector('.bp-toc');
 	const heads = [...section.querySelectorAll('.bp-content h2')].filter((h) =>
 		h.textContent.trim()
@@ -251,7 +251,7 @@ each('.imet-section.bp-main', (section) => {
 });
 
 /* About Us, Main USP: the cards glide sideways and loop, like the testimonials; hover, focus or touch pauses them. */
-each('.imet-section .ab-usp-grid', (grid) =>
+each('.zoctech-section .ab-usp-grid', (grid) =>
 	marquee(grid, [...grid.querySelectorAll(':scope > .ab-usp-card')], {
 		speed: 30,
 		alwaysMove: true,
@@ -260,7 +260,7 @@ each('.imet-section .ab-usp-grid', (grid) =>
 
 /* Testimonials page: each row of learner cards glides sideways and loops, also when its cards all fit; every second
    row glides the other way. Hover, focus or touch pauses a row. */
-each('.imet-section.tm-page', (section) =>
+each('.zoctech-section.tm-page', (section) =>
 	section.querySelectorAll(':scope > .tm-row').forEach((row, index) =>
 		marquee(row, [...row.querySelectorAll(':scope > .tm-card')], {
 			speed: 30,
@@ -275,7 +275,7 @@ each('.imet-section.tm-page', (section) =>
    A card (and the lead) can also hold more details (paragraph .ab-mentor-more: a quote, experience, role, expertise)
    and a LinkedIn link (paragraph .ab-mentor-in). The cards keep them hidden; the featured card shows those of the
    mentor it shows. The links open in a new tab and are labelled with the mentor's name. */
-each('.imet-section .ab-mentor-wrap', (wrap) => {
+each('.zoctech-section .ab-mentor-wrap', (wrap) => {
 	const lead = wrap.querySelector('.ab-mentor-lead');
 	const photo = lead?.querySelector('img');
 	const tag = lead?.querySelector('.ab-mentor-tag');
@@ -293,7 +293,7 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 			link.setAttribute(
 				'aria-label',
 				/* translators: %s: mentor name */
-				sprintf(__('%s on LinkedIn', 'imet-theme'), name)
+				sprintf(__('%s on LinkedIn', 'zoctech'), name)
 			);
 		}
 		return link?.href || '';
@@ -341,7 +341,7 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 			leadLink.setAttribute(
 				'aria-label',
 				/* translators: %s: mentor name */
-				sprintf(__('%s on LinkedIn', 'imet-theme'), who.name)
+				sprintf(__('%s on LinkedIn', 'zoctech'), who.name)
 			);
 		}
 	};
@@ -404,7 +404,7 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 
 /* About Us, Our Purpose (.ab-mission): the Mission and Vision boxes and the photo collage fade up one after another the
    first time the section scrolls into view. Without JavaScript, or with reduced motion, they simply show. */
-each('.imet-section.ab-mission', (section) => {
+each('.zoctech-section.ab-mission', (section) => {
 	if (reduceMotion() || !('IntersectionObserver' in window)) {
 		return;
 	}

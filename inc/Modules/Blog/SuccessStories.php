@@ -2,12 +2,12 @@
 /**
  * Success Stories page: stories loops that never show empty.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blog;
+namespace Zoctech\Theme\Modules\Blog;
 
 use WP_Block;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
@@ -16,8 +16,8 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class SuccessStories
  *
  * The Success Stories page lists posts in its own category (Query Loops whose `query` attribute has
- * `"imetStories": true`, see patterns/success-stories-page.php; the Case Studies page lists the Case Study post type from
- * imet-core instead). While a loop's category
+ * `"zoctechStories": true`, see patterns/success-stories-page.php; the Case Studies page lists the Case Study post type from
+ * zoctech-core instead). While a loop's category
  * has no published post yet, the loop lists the latest posts instead, so the page keeps its layout; the first post
  * filed in the category takes over.
  *
@@ -53,7 +53,7 @@ class SuccessStories implements Registrable {
 	 * @return array<string, mixed> The query vars.
 	 */
 	public function query_vars( array $query, WP_Block $block ): array {
-		if ( empty( $block->context['query']['imetStories'] ) || ! isset( $query['tax_query'] ) ) {
+		if ( empty( $block->context['query']['zoctechStories'] ) || ! isset( $query['tax_query'] ) ) {
 			return $query;
 		}
 

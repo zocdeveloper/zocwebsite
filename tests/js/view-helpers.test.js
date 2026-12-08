@@ -131,7 +131,7 @@ describe('marquee', () => {
 		const control = row.nextElementSibling;
 		const button = control.firstElementChild;
 
-		expect(control.classList.contains('imet-motion-control')).toBe(true);
+		expect(control.classList.contains('zoctech-motion-control')).toBe(true);
 		expect(button.tagName).toBe('BUTTON');
 		expect(button.type).toBe('button');
 		expect(button.getAttribute('aria-pressed')).toBe('false');
@@ -279,8 +279,8 @@ describe('pauseButton', () => {
 		});
 	};
 	const section = (below, above = '') => {
-		document.body.innerHTML = `<div class="imet-section">${above}<div class="row"></div>${below}</div>`;
-		const root = document.querySelector('.imet-section');
+		document.body.innerHTML = `<div class="zoctech-section">${above}<div class="row"></div>${below}</div>`;
+		const root = document.querySelector('.zoctech-section');
 		box(root, 0, 1000);
 		box(root.querySelector('.row'), 300, 500);
 		return root;
@@ -354,6 +354,6 @@ describe('pauseButton', () => {
 
 		expect(calls).toEqual([true, false]);
 		expect(button.getAttribute('aria-pressed')).toBe('false');
-		expect(button.classList.contains('imet-motion-toggle')).toBe(true);
+		expect(button.classList.contains('zoctech-motion-toggle')).toBe(true);
 	});
 });

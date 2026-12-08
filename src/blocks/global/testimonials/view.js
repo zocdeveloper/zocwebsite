@@ -7,7 +7,7 @@ import {
 	reduceMotion,
 } from '../../../blocks-shared/view-helpers';
 
-each('.wp-block-imet-testimonials .slider-track', (track) => {
+each('.wp-block-zoctech-testimonials .slider-track', (track) => {
 	if (!track.querySelector('.t-card')) {
 		return;
 	}
@@ -52,7 +52,7 @@ each('.wp-block-imet-testimonials .slider-track', (track) => {
 });
 
 /* Client testimonials (DBA pages): the cards glide sideways like a marquee and loop without a jump; hover, focus or touch pauses it. */
-each('.wp-block-imet-testimonials:not(.is-style-home) .testi-grid', (grid) =>
+each('.wp-block-zoctech-testimonials:not(.is-style-home) .testi-grid', (grid) =>
 	marquee(grid, [...grid.querySelectorAll('.testi-card')], {
 		speed: 30,
 		alwaysMove: true,
@@ -62,7 +62,7 @@ each('.wp-block-imet-testimonials:not(.is-style-home) .testi-grid', (grid) =>
 /* Home page: the client testimonials and the success stories glide sideways on their own (no arrows), at every width,
    also when all the cards fit (UI review: every testimonial row moves, like the program cards). */
 each(
-	'.wp-block-imet-testimonials.is-style-home:is(.is-clients, .is-stories) .testi-grid',
+	'.wp-block-zoctech-testimonials.is-style-home:is(.is-clients, .is-stories) .testi-grid',
 	(grid) =>
 		marquee(grid, [...grid.querySelectorAll('.testi-card')], {
 			speed: 30,
@@ -72,7 +72,7 @@ each(
 
 /* Home success stories: the flip cards glide too. Set up before the flip handlers below, so the looping copies flip as
    well. */
-each('.wp-block-imet-testimonials.is-stories .story-grid', (grid) =>
+each('.wp-block-zoctech-testimonials.is-stories .story-grid', (grid) =>
 	marquee(grid, [...grid.querySelectorAll('.story-card')], {
 		speed: 30,
 		alwaysMove: true,
@@ -80,7 +80,7 @@ each('.wp-block-imet-testimonials.is-stories .story-grid', (grid) =>
 );
 
 // Success stories: touch screens have no hover, so a tap flips the card (taps on its links still follow them).
-each('.wp-block-imet-testimonials .story-card', (card) => {
+each('.wp-block-zoctech-testimonials .story-card', (card) => {
 	card.addEventListener('click', (event) => {
 		if (
 			!window.matchMedia('(hover: none)').matches ||
@@ -94,7 +94,7 @@ each('.wp-block-imet-testimonials .story-card', (card) => {
 
 // Success stories on touch screens: with no hover to turn them, each card turns on its own, a few seconds after it comes
 // into view, then turns back, so the story on the back is seen without a tap. Skipped for people who ask for less motion.
-each('.wp-block-imet-testimonials.is-stories .story-card', (card) => {
+each('.wp-block-zoctech-testimonials.is-stories .story-card', (card) => {
 	if (
 		reduceMotion() ||
 		!window.matchMedia('(hover: none)').matches ||

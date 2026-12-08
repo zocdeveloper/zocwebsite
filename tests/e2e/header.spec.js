@@ -54,7 +54,7 @@ const GOLD = 'rgb(207, 145, 35)';
  */
 const topItems = (page) =>
 	page.locator(
-		'nav.imet-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item'
+		'nav.zoctech-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item'
 	);
 
 test.describe('header menu', () => {
@@ -124,10 +124,10 @@ test.describe('header menu', () => {
 		// The line runs along the bottom of the white bar, 6px or less above its edge.
 		const gap = await page.evaluate(() => {
 			const li = document.querySelectorAll(
-				'nav.imet-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item'
+				'nav.zoctech-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item'
 			)[1];
 			return (
-				document.querySelector('.imet-pill').getBoundingClientRect()
+				document.querySelector('.zoctech-pill').getBoundingClientRect()
 					.bottom - li.getBoundingClientRect().bottom
 			);
 		});
@@ -189,12 +189,12 @@ test.describe('header menu', () => {
 
 		// Logo row, close button and the Contact Us button.
 		await expect(
-			overlay.locator('.imet-nav-head .imet-nav-logo')
+			overlay.locator('.zoctech-nav-head .zoctech-nav-logo')
 		).toBeVisible();
 		await expect(
 			overlay.locator('.wp-block-navigation__responsive-container-close')
 		).toBeVisible();
-		await expect(overlay.locator('.imet-nav-cta')).toHaveAttribute(
+		await expect(overlay.locator('.zoctech-nav-cta')).toHaveAttribute(
 			'href',
 			/\/contact\/$/
 		);

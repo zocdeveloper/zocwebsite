@@ -60,7 +60,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="imet-theme"/>
+				<element value="zoctech"/>
 			</property>
 		</properties>
 	</rule>
@@ -96,9 +96,9 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="imet"/>
-				<element value="IMET"/>
-				<element value="IMET\Theme"/>
+				<element value="zoctech"/>
+				<element value="Zoctech"/>
+				<element value="Zoctech\Theme"/>
 			</property>
 		</properties>
 		<exclude-pattern>tests/bootstrap.php</exclude-pattern>

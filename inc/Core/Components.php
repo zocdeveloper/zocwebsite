@@ -2,14 +2,14 @@
 /**
  * Theme component loader.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
-use IMET\Theme\Main;
+use Zoctech\Theme\Main;
 use rtCamp\WPPrimitives\AssetLoader;
 use rtCamp\WPPrimitives\ComponentLoader;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
@@ -29,7 +29,7 @@ class Components extends ComponentLoader implements Shareable {
 	 * Context slug used to namespace the theme's component asset handles.
 	 */
 	protected function get_context(): string {
-		return 'imet';
+		return 'zoctech';
 	}
 
 	/**

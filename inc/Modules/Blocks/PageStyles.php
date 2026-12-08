@@ -2,12 +2,12 @@
 /**
  * Page-specific stylesheets, loaded only on the pages that use them.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blocks;
+namespace Zoctech\Theme\Modules\Blocks;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -17,12 +17,12 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * The styles of single pages (About, Alumni, Blog, a blog article, Contact, ...) used to be part of the shared
  * base.css, so every page downloaded all of them (~180 KB) before it could paint. Each one is now its own file
  * (`assets/build/blocks/shared/page-<name>.css`, built from `src/blocks-shared/_<name>.scss`) and loads only where it
- * is used: when a rendered IMET block carries a class that starts with that page's prefix (`ab-` for About,
- * `bp-` for a blog article, ...). Every selector in these files sits under `.imet-section` and names a class with the
+ * is used: when a rendered Zoctech block carries a class that starts with that page's prefix (`ab-` for About,
+ * `bp-` for a blog article, ...). Every selector in these files sits under `.zoctech-section` and names a class with the
  * prefix, so a page without the prefix can't be affected by the file.
  *
  * The cascade is unchanged: the shared styles are split into four always-loaded parts at the places where base.scss
- * used to include the page styles, and `imet-base` (the last part, which every block style depends on) gets its
+ * used to include the page styles, and `zoctech-base` (the last part, which every block style depends on) gets its
  * dependencies in that original order with the page's own styles between them (see ORDER). The block editor gets
  * every page stylesheet.
  *
@@ -51,7 +51,7 @@ class PageStyles implements Registrable {
 	];
 
 	/**
-	 * The always-loaded parts of the shared styles before `imet-base` (base-end.css): name => built file.
+	 * The always-loaded parts of the shared styles before `zoctech-base` (base-end.css): name => built file.
 	 *
 	 * @var array<string, string>
 	 */
@@ -62,7 +62,7 @@ class PageStyles implements Registrable {
 	];
 
 	/**
-	 * The cascade order base.scss used to have, before its end part (`imet-base`): `base:<part>` is a shared part (always
+	 * The cascade order base.scss used to have, before its end part (`zoctech-base`): `base:<part>` is a shared part (always
 	 * loaded), anything else a page stylesheet (loaded where used).
 	 *
 	 * @var list<string>
@@ -106,15 +106,15 @@ class PageStyles implements Registrable {
 	}
 
 	/**
-	 * Load the shared section styles on every front-end page, not only where an IMET block asks for them: the footer
+	 * Load the shared section styles on every front-end page, not only where an Zoctech block asks for them: the footer
 	 * (on every page) takes its newsletter form's fields from them (_contact-form-7.scss). Without them the blog
 	 * archives, search and 404 showed an unstyled field that ran out of its column at tablet width. Everything else in
-	 * them is scoped to IMET sections, so those pages are otherwise unchanged.
+	 * them is scoped to Zoctech sections, so those pages are otherwise unchanged.
 	 *
 	 * @since 1.1.102
 	 */
 	public function enqueue_base(): void {
-		wp_enqueue_style( 'imet-base' );
+		wp_enqueue_style( 'zoctech-base' );
 	}
 
 	/**
@@ -127,18 +127,18 @@ class PageStyles implements Registrable {
 	 * @return string Handle.
 	 */
 	public static function handle( string $name ): string {
-		return 'imet-page-' . $name;
+		return 'zoctech-page-' . $name;
 	}
 
 	/**
-	 * Handles of the always-loaded shared parts, in order (the default dependencies of `imet-base`).
+	 * Handles of the always-loaded shared parts, in order (the default dependencies of `zoctech-base`).
 	 *
 	 * @since 1.1.94
 	 *
 	 * @return list<string> Handles.
 	 */
 	public static function base_handles(): array {
-		return array_map( static fn ( string $part ): string => 'imet-base-' . $part, array_keys( self::BASE_PARTS ) );
+		return array_map( static fn ( string $part ): string => 'zoctech-base-' . $part, array_keys( self::BASE_PARTS ) );
 	}
 
 	/**
@@ -150,7 +150,7 @@ class PageStyles implements Registrable {
 		$files = [];
 
 		foreach ( self::BASE_PARTS as $part => $file ) {
-			$files[ 'imet-base-' . $part ] = $file;
+			$files[ 'zoctech-base-' . $part ] = $file;
 		}
 
 		foreach ( array_keys( self::STYLES ) as $name ) {
@@ -158,7 +158,7 @@ class PageStyles implements Registrable {
 		}
 
 		foreach ( $files as $handle => $file ) {
-			$path = IMET_PATH . '/assets/build/blocks/shared/' . $file;
+			$path = ZOCTECH_PATH . '/assets/build/blocks/shared/' . $file;
 
 			wp_register_style(
 				$handle,
@@ -171,7 +171,7 @@ class PageStyles implements Registrable {
 	}
 
 	/**
-	 * Note which page stylesheets a rendered IMET block needs (the block template renders before wp_head).
+	 * Note which page stylesheets a rendered Zoctech block needs (the block template renders before wp_head).
 	 *
 	 * @since 1.1.94
 	 *
@@ -181,7 +181,7 @@ class PageStyles implements Registrable {
 	 * @return string The HTML, unchanged.
 	 */
 	public function collect( string $content, array $block ): string {
-		if ( str_starts_with( (string) ( $block['blockName'] ?? '' ), 'imet/' ) ) {
+		if ( str_starts_with( (string) ( $block['blockName'] ?? '' ), 'zoctech/' ) ) {
 			foreach ( $this->matches( $content ) as $name ) {
 				$this->needed[ $name ] = true;
 			}
@@ -202,7 +202,7 @@ class PageStyles implements Registrable {
 	}
 
 	/**
-	 * The handles `imet-base` depends on for a set of page stylesheets: the shared parts and those page stylesheets, in
+	 * The handles `zoctech-base` depends on for a set of page stylesheets: the shared parts and those page stylesheets, in
 	 * the original cascade order.
 	 *
 	 * @since 1.1.94
@@ -216,7 +216,7 @@ class PageStyles implements Registrable {
 
 		foreach ( self::ORDER as $item ) {
 			if ( str_starts_with( $item, 'base:' ) ) {
-				$handles[] = 'imet-base-' . substr( $item, 5 );
+				$handles[] = 'zoctech-base-' . substr( $item, 5 );
 			} elseif ( in_array( $item, $names, true ) ) {
 				$handles[] = self::handle( $item );
 			}
@@ -226,13 +226,13 @@ class PageStyles implements Registrable {
 	}
 
 	/**
-	 * On a page with IMET blocks: give `imet-base` the page's stylesheets in cascade order, and enqueue them too
+	 * On a page with Zoctech blocks: give `zoctech-base` the page's stylesheets in cascade order, and enqueue them too
 	 * (WordPress only inlines enqueued styles, not plain dependencies).
 	 *
 	 * @since 1.1.94
 	 */
 	public function enqueue_needed(): void {
-		if ( wp_style_is( 'imet-base', 'enqueued' ) ) {
+		if ( wp_style_is( 'zoctech-base', 'enqueued' ) ) {
 			$this->apply( $this->needed() );
 		}
 	}
@@ -281,12 +281,12 @@ class PageStyles implements Registrable {
 	}
 
 	/**
-	 * Set `imet-base`'s dependencies to the shared parts and the given page stylesheets, and enqueue them all.
+	 * Set `zoctech-base`'s dependencies to the shared parts and the given page stylesheets, and enqueue them all.
 	 *
 	 * @param array<int, string> $names Page stylesheet names.
 	 */
 	private function apply( array $names ): void {
-		$base = wp_styles()->query( 'imet-base' );
+		$base = wp_styles()->query( 'zoctech-base' );
 
 		if ( ! $base ) {
 			return;

@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/about-card",
-	"title": "IMET About Card",
-	"category": "imet",
+	"name": "zoctech/about-card",
+	"title": "Zoctech About Card",
+	"category": "zoctech",
 	"icon": "id-alt",
 	"description": "Header and intro, then a gradient card: a tick list beside a titled list with a gold timeline line.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -25,14 +25,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "section about-card",
 		"anchor": "about"
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	]
 }

@@ -1,7 +1,7 @@
-/* IMET Image + Bullet List (imet/analytics). Root element: .imet-section.analytics */
-.imet-section.analytics { padding: 32px 0 46px; }
+/* Zoctech Image + Bullet List (zoctech/analytics). Root element: .zoctech-section.analytics */
+.zoctech-section.analytics { padding: 32px 0 46px; }
 
-.imet-section .an-grid {
+.zoctech-section .an-grid {
 	display: grid;
 	grid-template-columns: 580px minmax(0, 1fr);
 	gap: 35px;
@@ -9,16 +9,16 @@
 	padding-left: 37px;
 }
 
-.imet-section .an-visual img { width: 100%; } /* the picture draws its own card: no second frame or shadow around it (UI review) */
+.zoctech-section .an-visual img { width: 100%; } /* the picture draws its own card: no second frame or shadow around it (UI review) */
 
-.imet-section.analytics .title { margin-bottom: 16px; font-size: clamp(1.625rem, 1.0357rem + 1.4881vw, 2.375rem); font-weight: 600; } /* → 38px */
-.imet-section .dots {
+.zoctech-section.analytics .title { margin-bottom: 16px; font-size: clamp(1.625rem, 1.0357rem + 1.4881vw, 2.375rem); font-weight: 600; } /* → 38px */
+.zoctech-section .dots {
 	display: grid;
 	gap: 24px;
 	margin-bottom: 24px;
 }
 
-.imet-section .dots li {
+.zoctech-section .dots li {
 	position: relative;
 	padding-left: 18px;
 	font-size: 1.03125rem; /* 16.5px */
@@ -26,7 +26,7 @@
 	color: #000;
 }
 
-.imet-section .dots li::before {
+.zoctech-section .dots li::before {
 	content: "·";
 	position: absolute;
 	left: 2px;
@@ -36,30 +36,30 @@
 
 @media (max-width: 1200px) {
 
-	.imet-section .an-grid { grid-template-columns: 1fr 1fr; padding-left: 0; }
+	.zoctech-section .an-grid { grid-template-columns: 1fr 1fr; padding-left: 0; }
 }
 
 @media (max-width: 900px) {
 
-	.imet-section .an-grid { grid-template-columns: 1fr; }
+	.zoctech-section .an-grid { grid-template-columns: 1fr; }
 }
 
 /* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
 @media (max-width: 640px) {
 
-	.imet-section.analytics { padding: 48px 0; }
+	.zoctech-section.analytics { padding: 48px 0; }
 }
 
 /* One column: centred header and button; the bullet list stays left-aligned */
 @media (max-width: 900px) {
 
-	.imet-section .an-grid { padding-left: 0; }
+	.zoctech-section .an-grid { padding-left: 0; }
 
-	.imet-section.analytics .wp-block-buttons { justify-content: center; }
+	.zoctech-section.analytics .wp-block-buttons { justify-content: center; }
 }
 
 /* Phones: the text only, without the dashboard image (UI review) */
 @media (max-width: 640px) {
 
-	.imet-section .an-visual { display: none; }
+	.zoctech-section .an-visual { display: none; }
 }

@@ -115,13 +115,13 @@ const fixDevServer = (singleConfig) => {
 /**
  * Block-specific additions to the script config:
  *  - the shared stylesheet (`shared/base`) and the editor additions (`editor/index`) as their own entries;
- *  - CSS `url()`s are left as written (they point at ../../../images/imet/, stable file names);
+ *  - CSS `url()`s are left as written (they point at ../../../images/zoctech/, stable file names);
  *  - each block's `default.html` (its default inner content) is copied next to its block.json.
  *
  * @param {Object} singleConfig A webpack configuration object.
- * @return {Object} The same config with the IMET block additions.
+ * @return {Object} The same config with the Zoctech block additions.
  */
-const withImetBlocks = (singleConfig) => {
+const withZoctechBlocks = (singleConfig) => {
 	if (!singleConfig || singleConfig.output?.module) {
 		return singleConfig;
 	}
@@ -183,5 +183,5 @@ const withImetBlocks = (singleConfig) => {
  * ([ scriptConfig, moduleConfig ]); otherwise it's a single object.
  */
 module.exports = Array.isArray(config)
-	? config.map((c) => withImetBlocks(fixDevServer(c)))
-	: withImetBlocks(fixDevServer(config));
+	? config.map((c) => withZoctechBlocks(fixDevServer(c)))
+	: withZoctechBlocks(fixDevServer(config));

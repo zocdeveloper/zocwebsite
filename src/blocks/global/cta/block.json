@@ -1,17 +1,17 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/cta",
-	"title": "IMET Call to Action",
-	"category": "imet",
+	"name": "zoctech/cta",
+	"title": "Zoctech Call to Action",
+	"category": "zoctech",
 	"icon": "button",
 	"description": "Rounded deep-blue CTA card with heading, text, button and photo.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -25,14 +25,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "cta-wrap",
 		"anchor": ""
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"styles": [

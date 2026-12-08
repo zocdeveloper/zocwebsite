@@ -6,7 +6,7 @@ import {
 
 /* Home page, alumni employer logos: each row glides sideways (only while it overflows), every other row the opposite
    way (1st left, 2nd right, ...); one pause button stops every row of the section. */
-each('.wp-block-imet-embassy.is-employers', (section) => {
+each('.wp-block-zoctech-embassy.is-employers', (section) => {
 	const rows = [...section.querySelectorAll('.emblem-row')];
 	const moving = rows
 		.map((row, index) => [

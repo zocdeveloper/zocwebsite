@@ -2,14 +2,14 @@
 /**
  * Test the Video and Images modules.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Media\Images;
-use IMET\Theme\Modules\Media\Video;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Media\Images;
+use Zoctech\Theme\Modules\Media\Video;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class MediaTest
@@ -214,9 +214,9 @@ class MediaTest extends TestCase {
 	}
 
 	/**
-	 * Loading is decided by position, not by class: every page opens with imet/hero, so its images load eagerly (none
-	 * gets fetchpriority: the measured LCP element is hero text, never an image); images in any later IMET section load lazily;
-	 * images outside IMET sections are left to WordPress. A new section needs no list update.
+	 * Loading is decided by position, not by class: every page opens with zoctech/hero, so its images load eagerly (none
+	 * gets fetchpriority: the measured LCP element is hero text, never an image); images in any later Zoctech section load lazily;
+	 * images outside Zoctech sections are left to WordPress. A new section needs no list update.
 	 */
 	public function test_loading_follows_the_section(): void {
 		global $wp_filter;
@@ -237,8 +237,8 @@ class MediaTest extends TestCase {
 			? '<!-- wp:image --><figure class="wp-block-image"><img src="' . $src . '" alt=""' . $attrs . '/></figure><!-- /wp:image -->'
 			: '<!-- wp:image {"className":"' . $class_name . '"} --><figure class="wp-block-image ' . $class_name . '"><img src="' . $src . '" alt=""' . $attrs . '/></figure><!-- /wp:image -->';
 		$html  = do_blocks(
-			'<!-- wp:imet/hero --><div class="hero">' . $image( 'logo.png', '', 'ac-logo' ) . $image( 'hero-1.jpg' ) . $image( 'hero-2.jpg' ) . $image( 'hero-3.jpg', ' loading="lazy"' ) . '</div><!-- /wp:imet/hero -->'
-			. '<!-- wp:imet/highlights --><div>' . $image( 'section.jpg' ) . '</div><!-- /wp:imet/highlights -->'
+			'<!-- wp:zoctech/hero --><div class="hero">' . $image( 'logo.png', '', 'ac-logo' ) . $image( 'hero-1.jpg' ) . $image( 'hero-2.jpg' ) . $image( 'hero-3.jpg', ' loading="lazy"' ) . '</div><!-- /wp:zoctech/hero -->'
+			. '<!-- wp:zoctech/highlights --><div>' . $image( 'section.jpg' ) . '</div><!-- /wp:zoctech/highlights -->'
 			. $image( 'outside.jpg' )
 		);
 
@@ -258,14 +258,14 @@ class MediaTest extends TestCase {
 	}
 
 	/**
-	 * Pages that open with a plain IMET Section as their hero (Blog, About, Contact, ...): that first section is on
-	 * screen at load like imet/hero, so its images load eagerly (on the Blog it holds the LCP image); later sections stay lazy.
+	 * Pages that open with a plain Zoctech Section as their hero (Blog, About, Contact, ...): that first section is on
+	 * screen at load like zoctech/hero, so its images load eagerly (on the Blog it holds the LCP image); later sections stay lazy.
 	 */
 	public function test_the_opening_section_loads_eagerly_like_the_hero(): void {
 		$html = $this->render_with_fresh_images(
-			'<!-- wp:imet/section {"className":"bl-hero"} --><section>' . $this->image( 'blog-hero.png' ) . '<div>' . $this->image( 'avatar.png' ) . '</div></section><!-- /wp:imet/section -->'
-			. '<!-- wp:imet/section {"className":"bl-list"} --><section>' . $this->image( 'card.jpg' ) . '</section><!-- /wp:imet/section -->'
-			. '<!-- wp:imet/highlights --><div>' . $this->image( 'later.jpg' ) . '</div><!-- /wp:imet/highlights -->'
+			'<!-- wp:zoctech/section {"className":"bl-hero"} --><section>' . $this->image( 'blog-hero.png' ) . '<div>' . $this->image( 'avatar.png' ) . '</div></section><!-- /wp:zoctech/section -->'
+			. '<!-- wp:zoctech/section {"className":"bl-list"} --><section>' . $this->image( 'card.jpg' ) . '</section><!-- /wp:zoctech/section -->'
+			. '<!-- wp:zoctech/highlights --><div>' . $this->image( 'later.jpg' ) . '</div><!-- /wp:zoctech/highlights -->'
 		);
 
 		$this->assertStringContainsString( 'loading="eager"', $this->img_tag( $html, 'blog-hero.png' ) );
@@ -276,12 +276,12 @@ class MediaTest extends TestCase {
 
 	/**
 	 * Only the first section opens the page: a hero further down (unusual) doesn't make a second "opening" section,
-	 * and an opening imet/hero still loads eagerly as before.
+	 * and an opening zoctech/hero still loads eagerly as before.
 	 */
 	public function test_only_the_first_section_is_the_opening_one(): void {
 		$html = $this->render_with_fresh_images(
-			'<!-- wp:imet/hero --><div>' . $this->image( 'hero.jpg' ) . '</div><!-- /wp:imet/hero -->'
-			. '<!-- wp:imet/section --><section>' . $this->image( 'second.jpg' ) . '</section><!-- /wp:imet/section -->'
+			'<!-- wp:zoctech/hero --><div>' . $this->image( 'hero.jpg' ) . '</div><!-- /wp:zoctech/hero -->'
+			. '<!-- wp:zoctech/section --><section>' . $this->image( 'second.jpg' ) . '</section><!-- /wp:zoctech/section -->'
 		);
 
 		$this->assertStringContainsString( 'loading="eager"', $this->img_tag( $html, 'hero.jpg' ) );

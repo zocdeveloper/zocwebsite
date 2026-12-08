@@ -1,20 +1,20 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/alumni-video",
-	"title": "IMET Alumni Videos",
-	"category": "imet",
+	"name": "zoctech/alumni-video",
+	"title": "Zoctech Alumni Videos",
+	"category": "zoctech",
 	"icon": "video-alt3",
 	"description": "Video gallery: main player and three thumbnails. Click a video image → Link → paste its YouTube URL; it plays in place.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section",
 		"video",
 		"youtube",
 		"testimonials"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -28,14 +28,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "section alumni",
 		"anchor": ""
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"viewScript": "file:./view.js",

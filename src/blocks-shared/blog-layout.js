@@ -1,6 +1,6 @@
 /**
  * Blog posts in the editor: shows writers what the site adds around their text, which the editor otherwise doesn't
- * show (IMET\Theme\Modules\Blog\SinglePost adds it when the page is viewed).
+ * show (Zoctech\Theme\Modules\Blog\SinglePost adds it when the page is viewed).
  * - A "Blog layout" panel in the Post sidebar: the top image is the Featured image, the TL;DR (found or not, with a
  *   button to add one), where the program card, banner and recommended reading land, and what the excerpt is for.
  * - In the text: the TL;DR heading and list look like the box, and the headings the parts go before are marked.
@@ -21,8 +21,8 @@ import { useEffect } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { findBlogLayout, PARTS } from './blog-layout-find';
 
-const PANEL = 'imet-blog-layout';
-const OPENED_ONCE = 'imetBlogLayoutOpened';
+const PANEL = 'zoctech-blog-layout';
+const OPENED_ONCE = 'zoctechBlogLayoutOpened';
 
 const useLayout = () =>
 	useSelect((sel) => findBlogLayout(sel(blockEditorStore).getBlocks()), []);
@@ -83,16 +83,16 @@ const BlogLayoutPanel = () => {
 	return (
 		<PluginDocumentSettingPanel
 			name={PANEL}
-			title={__('Blog layout', 'imet-theme')}
-			className="imet-blog-layout"
+			title={__('Blog layout', 'zoctech')}
+			className="zoctech-blog-layout"
 		>
 			<p>
-				<strong>{__('Top image', 'imet-theme')}</strong>
+				<strong>{__('Top image', 'zoctech')}</strong>
 				<br />
 				{featured
 					? __(
 							'The big image at the top of the article is the Featured image (the picture at the top of this sidebar). Click it to replace it. Images inside the text never change it.',
-							'imet-theme'
+							'zoctech'
 						)
 					: ''}
 			</p>
@@ -100,46 +100,46 @@ const BlogLayoutPanel = () => {
 				<Notice status="warning" isDismissible={false}>
 					{__(
 						'No Featured image: the article will have no top image. Set one with "Set featured image" at the top of this sidebar.',
-						'imet-theme'
+						'zoctech'
 					)}
 				</Notice>
 			)}
 
 			<p>
-				<strong>{__('TL;DR box', 'imet-theme')}</strong>
+				<strong>{__('TL;DR box', 'zoctech')}</strong>
 				<br />
 				{layout.tldr &&
 					__(
 						'Your TL;DR is used: on the site it shows as the box at the top of the article (wherever it is in the text).',
-						'imet-theme'
+						'zoctech'
 					)}
 				{!layout.tldr &&
 					excerpt &&
 					__(
 						'The box at the top of the article shows the Excerpt, one point per sentence. To write your own points instead, add a heading "TL;DR" with a list right under it.',
-						'imet-theme'
+						'zoctech'
 					)}
 				{!layout.tldr &&
 					!excerpt &&
 					__(
 						'None: the article has no TL;DR box. Add a heading "TL;DR" with a list right under it, or write an Excerpt.',
-						'imet-theme'
+						'zoctech'
 					)}
 			</p>
 			{!layout.tldr && (
 				<p>
 					<Button variant="secondary" onClick={addTldr}>
-						{__('Add TL;DR at the top', 'imet-theme')}
+						{__('Add TL;DR at the top', 'zoctech')}
 					</Button>
 				</p>
 			)}
 
 			<p>
 				<strong>
-					{__('Added automatically on the site', 'imet-theme')}
+					{__('Added automatically on the site', 'zoctech')}
 				</strong>
 			</p>
-			<ul className="imet-blog-layout__parts">
+			<ul className="zoctech-blog-layout__parts">
 				{PARTS.map((part) => {
 					const heading = layout.parts[part.key];
 					return (
@@ -149,17 +149,17 @@ const BlogLayoutPanel = () => {
 										/* translators: 1: part name, 2: heading text. */
 										__(
 											'%1$s: before the heading "%2$s"',
-											'imet-theme'
+											'zoctech'
 										),
 										part.label,
 										heading.text ||
-											__('(empty heading)', 'imet-theme')
+											__('(empty heading)', 'zoctech')
 									)
 								: sprintf(
 										/* translators: %s: part name. */
 										__(
 											'%s: at the end of the article',
-											'imet-theme'
+											'zoctech'
 										),
 										part.label
 									)}
@@ -167,19 +167,19 @@ const BlogLayoutPanel = () => {
 					);
 				})}
 			</ul>
-			<p className="imet-blog-layout__note">
+			<p className="zoctech-blog-layout__note">
 				{__(
 					'They are marked with dashed labels in the text. They follow your H2 headings: they move when headings are added or removed.',
-					'imet-theme'
+					'zoctech'
 				)}
 			</p>
 
 			<p>
-				<strong>{__('Excerpt', 'imet-theme')}</strong>
+				<strong>{__('Excerpt', 'zoctech')}</strong>
 				<br />
 				{__(
 					'Used for Google (SEO description) and the blog listing cards, and as the TL;DR box when the text has no TL;DR of its own.',
-					'imet-theme'
+					'zoctech'
 				)}
 			</p>
 		</PluginDocumentSettingPanel>
@@ -209,13 +209,13 @@ const withBlogMarks = createHigherOrderComponent(
 
 				if (layout.tldr?.ids.includes(clientId)) {
 					if (layout.tldr.pattern) {
-						return { className: 'imet-bl-tldr-box' };
+						return { className: 'zoctech-bl-tldr-box' };
 					}
 					return {
 						className:
 							layout.tldr.ids[0] === clientId
-								? 'imet-bl-tldr-head'
-								: 'imet-bl-tldr-list',
+								? 'zoctech-bl-tldr-head'
+								: 'zoctech-bl-tldr-list',
 					};
 				}
 
@@ -224,10 +224,10 @@ const withBlogMarks = createHigherOrderComponent(
 				);
 				return part
 					? {
-							className: 'imet-bl-part',
+							className: 'zoctech-bl-part',
 							label: sprintf(
 								/* translators: %s: part name. */
-								__('%s appears here on the site', 'imet-theme'),
+								__('%s appears here on the site', 'zoctech'),
 								part.label
 							),
 						}
@@ -244,7 +244,7 @@ const withBlogMarks = createHigherOrderComponent(
 			.filter(Boolean)
 			.join(' ');
 		const wrapperProps = mark.label
-			? { ...props.wrapperProps, 'data-imet-part': mark.label }
+			? { ...props.wrapperProps, 'data-zoctech-part': mark.label }
 			: props.wrapperProps;
 
 		return (
@@ -258,4 +258,4 @@ const withBlogMarks = createHigherOrderComponent(
 	'withBlogMarks'
 );
 
-addFilter('editor.BlockListBlock', 'imet-theme/blog-marks', withBlogMarks);
+addFilter('editor.BlockListBlock', 'zoctech/blog-marks', withBlogMarks);

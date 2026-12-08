@@ -2,12 +2,12 @@
 /**
  * Theme feature registry.
  *
- * @package IMET\Theme\Core
+ * @package Zoctech\Theme\Core
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 use rtCamp\WPPrimitives\Utils\FeatureSelector;
@@ -19,8 +19,8 @@ use rtCamp\WPPrimitives\Utils\FeatureSelector;
  * each ThemeFeature subclass on construction, so the admin settings page
  * discovers them automatically without a central list.
  *
- * Shared option:      imet_features  (one row; value is {flag_key => bool})
- * Override constants: IMET_FEATURE_{FLAG}
+ * Shared option:      zoctech_features  (one row; value is {flag_key => bool})
+ * Override constants: ZOCTECH_FEATURE_{FLAG}
  *
  * @since 1.0.0
  */
@@ -30,6 +30,6 @@ final class FeatureRegistry extends FeatureSelector implements Shareable {
 	 * Constructor.
 	 */
 	public function __construct() {
-		parent::__construct( 'imet' );
+		parent::__construct( 'zoctech' );
 	}
 }

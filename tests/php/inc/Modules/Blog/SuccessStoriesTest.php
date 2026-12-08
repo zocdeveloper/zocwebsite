@@ -2,15 +2,15 @@
 /**
  * Test SuccessStories class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
 // phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- query-var fixtures, not queries.
 
-use IMET\Theme\Modules\Blog\SuccessStories;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blog\SuccessStories;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class SuccessStoriesTest
@@ -133,7 +133,7 @@ class SuccessStoriesTest extends TestCase {
 		$query = [ 'perPage' => 3 ];
 
 		if ( $stories ) {
-			$query['imetStories'] = true;
+			$query['zoctechStories'] = true;
 		}
 
 		return new WP_Block( [ 'blockName' => 'core/post-template' ], [ 'query' => $query ] );

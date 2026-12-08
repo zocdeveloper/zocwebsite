@@ -1,20 +1,20 @@
 <?php
 /**
- * IMET section blocks.
+ * Zoctech section blocks.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blocks;
+namespace Zoctech\Theme\Modules\Blocks;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class Blocks
  *
- * Registers the `imet/*` section blocks from the built manifest
+ * Registers the `zoctech/*` section blocks from the built manifest
  * (assets/build/blocks/blocks-manifest.php, made by `npm run build:blocks`).
  * They are static InnerBlocks wrappers: the saved markup is the content, so
  * there is nothing to render in PHP.
@@ -62,7 +62,7 @@ class Blocks implements Registrable {
 		add_action( 'init', [ $this, 'register_blocks' ] );
 		add_filter( 'block_categories_all', [ $this, 'add_category' ] );
 		add_filter( 'render_block', [ $this, 'add_alignfull' ], 10, 2 );
-		add_filter( 'render_block_imet/offices-map', [ $this, 'add_map_url' ] );
+		add_filter( 'render_block_zoctech/offices-map', [ $this, 'add_map_url' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_editor_assets' ] );
 		add_filter( 'style_loader_src', [ $this, 'version_asset' ] );
 		add_filter( 'script_loader_src', [ $this, 'version_asset' ] );
@@ -74,18 +74,18 @@ class Blocks implements Registrable {
 	 * @since 1.0.0
 	 */
 	public function register_blocks(): void {
-		$file = IMET_PATH . '/assets/build/blocks/shared/base-end.css';
+		$file = ZOCTECH_PATH . '/assets/build/blocks/shared/base-end.css';
 
-		// Shared section styles: a dependency of every block's style, so it loads once and only on pages that use an IMET block.
+		// Shared section styles: a dependency of every block's style, so it loads once and only on pages that use an Zoctech block.
 		// The handle is the last of the shared parts; its dependencies print the others first, with the page-only styles
 		// between them where a page uses them (PageStyles sets the final order).
 		wp_register_style(
-			'imet-base',
+			'zoctech-base',
 			get_theme_file_uri( 'assets/build/blocks/shared/base-end.css' ),
 			PageStyles::base_handles(),
 			file_exists( $file ) ? (string) filemtime( $file ) : null
 		);
-		wp_style_add_data( 'imet-base', 'path', $file );
+		wp_style_add_data( 'zoctech-base', 'path', $file );
 
 		// Not built yet (a fresh clone, or CI without a build): there is nothing to register, and the loader would complain.
 		if ( ! file_exists( get_theme_file_path( 'assets/build/blocks/blocks-manifest.php' ) ) ) {
@@ -102,7 +102,7 @@ class Blocks implements Registrable {
 	}
 
 	/**
-	 * Add the "IMET" inserter category, first in the list.
+	 * Add the "Zoctech" inserter category, first in the list.
 	 *
 	 * @param array<int, array<string, mixed>> $categories Block categories.
 	 *
@@ -112,8 +112,8 @@ class Blocks implements Registrable {
 		array_unshift(
 			$categories,
 			[
-				'slug'  => 'imet',
-				'title' => __( 'IMET', 'imet-theme' ),
+				'slug'  => 'zoctech',
+				'title' => __( 'Zoctech', 'zoctech' ),
 				'icon'  => null,
 			]
 		);
@@ -162,7 +162,7 @@ class Blocks implements Registrable {
 	public function add_alignfull( string $html, array $block ): string {
 		$name = (string) ( $block['blockName'] ?? '' );
 
-		if ( ! str_starts_with( $name, 'imet/' ) || ! empty( $block['attrs']['align'] ) ) {
+		if ( ! str_starts_with( $name, 'zoctech/' ) || ! empty( $block['attrs']['align'] ) ) {
 			return $html;
 		}
 
@@ -212,7 +212,7 @@ class Blocks implements Registrable {
 	}
 
 	/**
-	 * Editor: the "IMET button" panel and the default content for newly inserted blocks.
+	 * Editor: the "Zoctech button" panel and the default content for newly inserted blocks.
 	 *
 	 * @since 1.0.0
 	 */
@@ -224,7 +224,7 @@ class Blocks implements Registrable {
 			$asset = require $asset_file; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- Built file.
 
 			wp_enqueue_script(
-				'imet-blocks-editor',
+				'zoctech-blocks-editor',
 				get_theme_file_uri( 'assets/build/blocks/editor/index.js' ),
 				$asset['dependencies'],
 				$asset['version'],
@@ -234,12 +234,12 @@ class Blocks implements Registrable {
 
 		$names = array_filter(
 			array_keys( \WP_Block_Type_Registry::get_instance()->get_all_registered() ),
-			static fn ( string $name ): bool => str_starts_with( $name, 'imet/' )
+			static fn ( string $name ): bool => str_starts_with( $name, 'zoctech/' )
 		);
 
 		wp_add_inline_script(
 			'wp-blocks',
-			'window.imetBlocks = ' . wp_json_encode( [ 'defaults' => ( new Defaults() )->all( $names ) ] ) . ';',
+			'window.zoctechBlocks = ' . wp_json_encode( [ 'defaults' => ( new Defaults() )->all( $names ) ] ) . ';',
 			'before'
 		);
 	}

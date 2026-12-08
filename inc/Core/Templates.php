@@ -2,12 +2,12 @@
 /**
  * Theme template loader.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 use rtCamp\WPPrimitives\TemplateLoader;
@@ -29,7 +29,7 @@ final class Templates extends TemplateLoader implements Shareable {
 	/**
 	 * Hook prefix for this loader's filters and actions.
 	 */
-	private const HOOK_PREFIX = 'imet';
+	private const HOOK_PREFIX = 'zoctech';
 
 	/**
 	 * Template-parts directory, under both the theme root and child-theme override.
@@ -42,7 +42,7 @@ final class Templates extends TemplateLoader implements Shareable {
 	public function __construct() {
 		parent::__construct(
 			self::HOOK_PREFIX,
-			IMET_PATH . '/' . self::TEMPLATE_DIR,
+			ZOCTECH_PATH . '/' . self::TEMPLATE_DIR,
 			self::TEMPLATE_DIR
 		);
 	}

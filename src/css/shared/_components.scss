@@ -1,11 +1,11 @@
 @use "breakpoints" as *;
 
 /* stylelint-disable selector-class-pattern -- WordPress block style classes (is-style-group-card) and core BEM names. */
-// IMET components built from core blocks. The block style variations in styles/blocks/*.json carry the tokens
+// Zoctech components built from core blocks. The block style variations in styles/blocks/*.json carry the tokens
 // (colours, radius, padding, shadow, type); the layout and responsive behaviour live here, because WordPress's
-// variation CSS can't hold media queries. Values are shared with the IMET section blocks.
+// variation CSS can't hold media queries. Values are shared with the Zoctech section blocks.
 
-$page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
+$page: ':is(.wp-block-post-content, .zoctech-page-content, .is-root-container)';
 
 // ---- Buttons: hover states of the colour styles ----------------------------------------------------------------
 #{$page} .is-style-button-white .wp-block-button__link:is(:hover, :focus-visible) {
@@ -51,7 +51,7 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 
 // ---- Section header: eyebrow, subtitle -------------------------------------------------------------------------
 // One eyebrow on every page: the "Eyebrow" block style (paragraph or heading) and the .eyebrow-line class used by the
-// IMET blocks read the same theme.json tokens (settings.custom.eyebrow). Change the look there, not here.
+// Zoctech blocks read the same theme.json tokens (settings.custom.eyebrow). Change the look there, not here.
 :is(.is-style-heading-eyebrow, .is-style-paragraph-eyebrow, .eyebrow-line) {
 	margin-bottom: 0;
 	color: var(--wp--custom--eyebrow--color);
@@ -105,7 +105,7 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 		width: var(--wp--custom--size--26);
 		height: var(--wp--custom--size--26);
 		background: currentcolor;
-		mask: var(--imet-arrow) center / contain no-repeat;
+		mask: var(--zoctech-arrow) center / contain no-repeat;
 		pointer-events: none;
 	}
 
@@ -117,7 +117,7 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 	}
 }
 
-// ---- Scrolling row: 2 cards per view on phones, 4 from 768px (set --imet-per-view / --imet-per-view-desktop) -------
+// ---- Scrolling row: 2 cards per view on phones, 4 from 768px (set --zoctech-per-view / --zoctech-per-view-desktop) -------
 .is-style-group-scroller {
 	display: flex;
 	flex-wrap: nowrap;
@@ -133,7 +133,7 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 	}
 
 	> * {
-		flex: 0 0 calc((100% - (var(--imet-per-view, 2) - 1) * var(--wp--custom--scroller--gap-mobile)) / var(--imet-per-view, 2));
+		flex: 0 0 calc((100% - (var(--zoctech-per-view, 2) - 1) * var(--wp--custom--scroller--gap-mobile)) / var(--zoctech-per-view, 2));
 		min-width: 0; // cards shrink to the row's width instead of their longest word
 		margin: 0 !important; // the editor's flow block-gap would push every card after the first down
 		overflow-wrap: break-word;
@@ -144,7 +144,7 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 		gap: var(--wp--custom--scroller--gap);
 
 		> * {
-			flex-basis: calc((100% - (var(--imet-per-view-desktop, 4) - 1) * var(--wp--custom--scroller--gap)) / var(--imet-per-view-desktop, 4));
+			flex-basis: calc((100% - (var(--zoctech-per-view-desktop, 4) - 1) * var(--wp--custom--scroller--gap)) / var(--zoctech-per-view-desktop, 4));
 		}
 	}
 }
@@ -199,7 +199,7 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 		left: var(--wp--preset--spacing--24);
 		width: var(--wp--custom--size--27);
 		height: var(--wp--custom--size--26);
-		background: var(--imet-quote-mark) center / contain no-repeat;
+		background: var(--zoctech-quote-mark) center / contain no-repeat;
 	}
 
 	> p {
@@ -304,9 +304,9 @@ $page: ':is(.wp-block-post-content, .imet-page-content, .is-root-container)';
 }
 
 // ---- Details (FAQ look) for plain page content ------------------------------------------------------------------
-// Not inside an IMET section (the section blocks style their own accordions; extra padding here added 32px to every item) or
+// Not inside an Zoctech section (the section blocks style their own accordions; extra padding here added 32px to every item) or
 // the footer (its link groups are Details blocks too).
-.wp-block-details:not(.imet-section *, .imet-footer *) {
+.wp-block-details:not(.zoctech-section *, .zoctech-footer *) {
 	padding-block: var(--wp--preset--spacing--16);
 	border-bottom: 1px solid var(--wp--preset--color--line);
 	font-size: var(--wp--preset--font-size--medium);

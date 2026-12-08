@@ -57,7 +57,7 @@ $icons: (
 
 // Form buttons (not Button blocks): the advisor form and the brochure popup. (Contact Form 7's submit is an <input>,
 // which can't hold an icon element: its arrow is a background, in src/blocks-shared/_contact-form-7.scss.)
-:is(.imet-advisor-form__submit, .imet-bpop__submit)::after {
+:is(.zoctech-advisor-form__submit, .zoctech-bpop__submit)::after {
 	content: "";
 	flex-shrink: 0;
 	width: 1.1em;
@@ -70,7 +70,7 @@ $icons: (
 	display: inline-block;
 }
 
-.imet-bpop__submit[href]::after {
+.zoctech-bpop__submit[href]::after {
 	-webkit-mask-image: icon-url(map.get($icons, "download"));
 	mask-image: icon-url(map.get($icons, "download"));
 }

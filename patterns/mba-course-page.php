@@ -1,23 +1,23 @@
 <?php
 /**
  * Title: MBA Course Page
- * Slug: imet-theme/mba-course-page
- * Description: The complete MBA course page (Online MBA in Cybersecurity), built from IMET blocks.
- * Categories: imet-pages
- * Keywords: imet, page, mba, course, cybersecurity
+ * Slug: zoctech/mba-course-page
+ * Description: The complete MBA course page (Online MBA in Cybersecurity), built from Zoctech blocks.
+ * Categories: zoctech-pages
+ * Keywords: zoctech, page, mba, course, cybersecurity
  * Block Types: core/post-content
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:imet/hero {"className":"is-mba-course","anchor":"top"} -->
-<section class="wp-block-imet-hero alignfull imet-section hero is-mba-course" id="top"><!-- wp:group {"className":"imet-container hero-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container hero-grid"><!-- wp:group {"className":"hero-text","layout":{"type":"default"}} -->
+<!-- wp:zoctech/hero {"className":"is-mba-course","anchor":"top"} -->
+<section class="wp-block-zoctech-hero alignfull zoctech-section hero is-mba-course" id="top"><!-- wp:group {"className":"zoctech-container hero-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container hero-grid"><!-- wp:group {"className":"hero-text","layout":{"type":"default"}} -->
 <div class="wp-block-group hero-text"><!-- wp:paragraph {"className":"h-crumbs"} -->
 <p class="h-crumbs"><a href="/">Home</a> &gt; <a href="/online-masters-mba-degree-programs/">MBA</a> &gt; MBA in Cybersecurity</p>
 <!-- /wp:paragraph -->
@@ -79,49 +79,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:heading -->
 
 <!-- wp:shortcode -->
-[imet_advisor_form]
+[zoctech_advisor_form]
 <!-- /wp:shortcode --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"ac-card","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"ac-card","layout":{"type":"default"}} -->
 <div class="wp-block-group ac-card"><!-- wp:group {"className":"ac-logos","layout":{"type":"default"}} -->
 <div class="wp-block-group ac-logos"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ac-logo"} -->
-<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/logo-qatar-mofa.jpg" ) ); ?>" alt="Ministry of Foreign Affairs, State of Qatar"/></figure>
+<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/logo-qatar-mofa.jpg" ) ); ?>" alt="Ministry of Foreign Affairs, State of Qatar"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ac-logo"} -->
-<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/logo-ministry-education.webp" ) ); ?>" alt="Ministry of Education"/></figure>
+<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/logo-ministry-education.webp" ) ); ?>" alt="Ministry of Education"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ac-logo"} -->
-<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/logo-wes.webp" ) ); ?>" alt="World Education Services"/></figure>
+<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/logo-wes.webp" ) ); ?>" alt="World Education Services"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ac-logo"} -->
-<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/logo-mca.webp" ) ); ?>" alt="Ministry of Corporate Affairs"/></figure>
+<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/logo-mca.webp" ) ); ?>" alt="Ministry of Corporate Affairs"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ac-logo"} -->
-<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/logo-mofa.webp" ) ); ?>" alt="Ministry of Foreign Affairs"/></figure>
+<figure class="wp-block-image size-full ac-logo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/logo-mofa.webp" ) ); ?>" alt="Ministry of Foreign Affairs"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/hero -->
+<!-- /wp:zoctech/hero -->
 
-<!-- wp:imet/subnav {"anchor":"subnav"} -->
-<nav class="wp-block-imet-subnav alignfull imet-section subnav" id="subnav"><!-- wp:group {"className":"imet-container subnav-inner","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container subnav-inner"><!-- wp:paragraph {"className":"subnav-links"} -->
+<!-- wp:zoctech/subnav {"anchor":"subnav"} -->
+<nav class="wp-block-zoctech-subnav alignfull zoctech-section subnav" id="subnav"><!-- wp:group {"className":"zoctech-container subnav-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container subnav-inner"><!-- wp:paragraph {"className":"subnav-links"} -->
 <p class="subnav-links"><a href="#overview">Program Overview</a><a href="#requirements">Requirements</a><a href="#concentrations">Concentrations</a><a href="#benefits">Benefits</a><a href="#curriculum">Curriculum</a><a href="#admission">Admission</a><a href="#faq">FAQ</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></nav>
-<!-- /wp:imet/subnav -->
+<!-- /wp:zoctech/subnav -->
 
-<!-- wp:imet/highlights {"className":"is-style-wide","anchor":"overview"} -->
-<section class="wp-block-imet-highlights alignfull imet-section highlights is-style-wide" id="overview"><!-- wp:group {"className":"imet-container hl-grid","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container hl-grid"><!-- wp:group {"className":"hl-text","layout":{"type":"default"}} -->
+<!-- wp:zoctech/highlights {"className":"is-style-wide","anchor":"overview"} -->
+<section class="wp-block-zoctech-highlights alignfull zoctech-section highlights is-style-wide" id="overview"><!-- wp:group {"className":"zoctech-container hl-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container hl-grid"><!-- wp:group {"className":"hl-text","layout":{"type":"default"}} -->
 <div class="wp-block-group hl-text"><!-- wp:paragraph {"className":"eyebrow-line left"} -->
 <p class="eyebrow-line left">Overview</p>
 <!-- /wp:paragraph -->
@@ -155,12 +155,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<?php echo IMET\Theme\Modules\Patterns\SyncedSections::block( 'photo-mba-course-highlights' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?></div>
+<?php echo Zoctech\Theme\Modules\Patterns\SyncedSections::block( 'photo-mba-course-highlights' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/highlights -->
+<!-- /wp:zoctech/highlights -->
 
-<!-- wp:imet/cost-banner -->
-<section class="wp-block-imet-cost-banner imet-section cost-banner"><!-- wp:group {"className":"cost-left","layout":{"type":"default"}} -->
+<!-- wp:zoctech/cost-banner -->
+<section class="wp-block-zoctech-cost-banner zoctech-section cost-banner"><!-- wp:group {"className":"cost-left","layout":{"type":"default"}} -->
 <div class="wp-block-group cost-left"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading">Master’s (MBA)<br>Program Fee</h3>
 <!-- /wp:heading -->
@@ -199,10 +199,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/cost-banner -->
+<!-- /wp:zoctech/cost-banner -->
 
-<!-- wp:imet/who-can-join {"anchor":"requirements"} -->
-<section class="wp-block-imet-who-can-join alignfull imet-section section join" id="requirements"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/who-can-join {"anchor":"requirements"} -->
+<section class="wp-block-zoctech-who-can-join alignfull zoctech-section section join" id="requirements"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Eligibility Criteria</p>
 <!-- /wp:paragraph -->
@@ -216,8 +216,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"join-grid","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"join-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group join-grid"><!-- wp:group {"className":"join-acc","layout":{"type":"default"}} -->
 <div class="wp-block-group join-acc"><!-- wp:details -->
 <details class="wp-block-details"><summary>Educational Background</summary><!-- wp:paragraph -->
@@ -244,14 +244,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:details --></div>
 <!-- /wp:group -->
 
-<?php echo IMET\Theme\Modules\Patterns\SyncedSections::block( 'photo-mba-course-requirements' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?></div>
+<?php echo Zoctech\Theme\Modules\Patterns\SyncedSections::block( 'photo-mba-course-requirements' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/who-can-join -->
+<!-- /wp:zoctech/who-can-join -->
 
-<!-- wp:imet/specializations {"className":"is-style-five","anchor":"concentrations"} -->
-<section class="wp-block-imet-specializations alignfull imet-section section specs is-style-five" id="concentrations"><!-- wp:group {"className":"imet-container sec-head","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
+<!-- wp:zoctech/specializations {"className":"is-style-five","anchor":"concentrations"} -->
+<section class="wp-block-zoctech-specializations alignfull zoctech-section section specs is-style-five" id="concentrations"><!-- wp:group {"className":"zoctech-container sec-head","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Related Programs</p>
 <!-- /wp:paragraph -->
 
@@ -273,11 +273,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p class="spec-card"><a href="/online-masters-mba-degree-data-analytics-program/">MBA in Data Analytics</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/specializations -->
+<!-- /wp:zoctech/specializations -->
 
-<!-- wp:imet/overview {"className":"is-style-photo","anchor":"benefits"} -->
-<section class="wp-block-imet-overview alignfull imet-section section overview is-style-photo" id="benefits"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/overview {"className":"is-style-photo","anchor":"benefits"} -->
+<section class="wp-block-zoctech-overview alignfull zoctech-section section overview is-style-photo" id="benefits"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line ov-eyebrow"} -->
 <p class="eyebrow-line ov-eyebrow">MBA in Cybersecurity Benefits</p>
 <!-- /wp:paragraph -->
@@ -354,7 +354,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<?php echo IMET\Theme\Modules\Patterns\SyncedSections::block( 'photo-mba-course-benefits' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?>
+<?php echo Zoctech\Theme\Modules\Patterns\SyncedSections::block( 'photo-mba-course-benefits' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?>
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"btn-navy btn-lg"} -->
@@ -363,11 +363,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/overview -->
+<!-- /wp:zoctech/overview -->
 
-<!-- wp:imet/tabs {"anchor":"learn-more"} -->
-<section class="wp-block-imet-tabs alignfull imet-section section tabs" id="learn-more"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/tabs {"anchor":"learn-more"} -->
+<section class="wp-block-zoctech-tabs alignfull zoctech-section section tabs" id="learn-more"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Advanced Cybersecurity Master’s Learning</p>
 <!-- /wp:paragraph -->
@@ -509,28 +509,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/tabs -->
+<!-- /wp:zoctech/tabs -->
 
-<!-- wp:imet/cyber-banner -->
-<section class="wp-block-imet-cyber-banner imet-section cyber"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cy-av cy-1"} -->
-<figure class="wp-block-image size-full cy-av cy-1"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/cyber-dba-1.webp" ) ); ?>" alt=""/></figure>
+<!-- wp:zoctech/cyber-banner -->
+<section class="wp-block-zoctech-cyber-banner zoctech-section cyber"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cy-av cy-1"} -->
+<figure class="wp-block-image size-full cy-av cy-1"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/cyber-dba-1.webp" ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cy-av cy-2"} -->
-<figure class="wp-block-image size-full cy-av cy-2"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/cyber-dba-2.webp" ) ); ?>" alt=""/></figure>
+<figure class="wp-block-image size-full cy-av cy-2"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/cyber-dba-2.webp" ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cy-av cy-3"} -->
-<figure class="wp-block-image size-full cy-av cy-3"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/cyber-dba-3.webp" ) ); ?>" alt=""/></figure>
+<figure class="wp-block-image size-full cy-av cy-3"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/cyber-dba-3.webp" ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cy-av cy-4"} -->
-<figure class="wp-block-image size-full cy-av cy-4"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/cyber-4.webp" ) ); ?>" alt=""/></figure>
+<figure class="wp-block-image size-full cy-av cy-4"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/cyber-4.webp" ) ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 
-<!-- wp:group {"className":"imet-container cyber-inner","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container cyber-inner"><!-- wp:heading -->
-<h2 class="wp-block-heading">IMET Worldwide’s Online MBA<br>in Cybersecurity Program</h2>
+<!-- wp:group {"className":"zoctech-container cyber-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container cyber-inner"><!-- wp:heading -->
+<h2 class="wp-block-heading">Zoctech’s Online MBA<br>in Cybersecurity Program</h2>
 <!-- /wp:heading -->
 
 <!-- wp:buttons {"className":"btn-row"} -->
@@ -543,23 +543,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/cyber-banner -->
+<!-- /wp:zoctech/cyber-banner -->
 
-<?php echo IMET\Theme\Modules\Patterns\SyncedSections::block( 'mba-testimonials' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?>
+<?php echo Zoctech\Theme\Modules\Patterns\SyncedSections::block( 'mba-testimonials' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?>
 
-<!-- wp:imet/about-card {"anchor":"about"} -->
-<section class="wp-block-imet-about-card alignfull imet-section section about-card" id="about"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/about-card {"anchor":"about"} -->
+<section class="wp-block-zoctech-about-card alignfull zoctech-section section about-card" id="about"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">What Sets Us Apart</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"className":"title"} -->
-<h2 class="wp-block-heading title">About IMET Worldwide</h2>
+<h2 class="wp-block-heading title">About Zoctech</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"sub"} -->
-<p class="sub">At IMET Worldwide, learning goes beyond classrooms. We support your career growth through flexible online learning, scholarships, EMI options, expert mentorship, and opportunities to strengthen your professional identity.</p>
+<p class="sub">At Zoctech, learning goes beyond classrooms. We support your career growth through flexible online learning, scholarships, EMI options, expert mentorship, and opportunities to strengthen your professional identity.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -623,11 +623,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/about-card -->
+<!-- /wp:zoctech/about-card -->
 
-<!-- wp:imet/who-can-join {"className":"is-style-boxed","anchor":"curriculum"} -->
-<section class="wp-block-imet-who-can-join alignfull imet-section section join is-style-boxed" id="curriculum"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/who-can-join {"className":"is-style-boxed","anchor":"curriculum"} -->
+<section class="wp-block-zoctech-who-can-join alignfull zoctech-section section join is-style-boxed" id="curriculum"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Curriculum</p>
 <!-- /wp:paragraph -->
@@ -691,15 +691,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"join-photo"} -->
-<figure class="wp-block-image size-full join-photo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/mba-course-curriculum.webp" ) ); ?>" alt="IMET graduate holding his certificate of achievement"/></figure>
+<figure class="wp-block-image size-full join-photo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/mba-course-curriculum.webp" ) ); ?>" alt="Zoctech graduate holding his certificate of achievement"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/who-can-join -->
+<!-- /wp:zoctech/who-can-join -->
 
-<!-- wp:imet/process {"anchor":"admission"} -->
-<section class="wp-block-imet-process alignfull imet-section section process" id="admission"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/process {"anchor":"admission"} -->
+<section class="wp-block-zoctech-process alignfull zoctech-section section process" id="admission"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Your Journey to a MBA</p>
 <!-- /wp:paragraph -->
@@ -757,11 +757,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/process -->
+<!-- /wp:zoctech/process -->
 
-<!-- wp:imet/embassy {"className":"is-style-logos","anchor":"alumni"} -->
-<section class="wp-block-imet-embassy alignfull imet-section section embassy is-style-logos" id="alumni"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/embassy {"className":"is-style-logos","anchor":"alumni"} -->
+<section class="wp-block-zoctech-embassy alignfull zoctech-section section embassy is-style-logos" id="alumni"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Your Master’s Achievement</p>
 <!-- /wp:paragraph -->
@@ -771,37 +771,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"sub"} -->
-<p class="sub">Our master’s in cybersecurity program alums works in several regions. Global CXOs, tech leaders, and cybersecurity consultants have transformed their careers with the IMET Worldwide MBA.</p>
+<p class="sub">Our master’s in cybersecurity program alums works in several regions. Global CXOs, tech leaders, and cybersecurity consultants have transformed their careers with the Zoctech MBA.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"emblem-row","layout":{"type":"default"}} -->
 <div class="wp-block-group emblem-row"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"emblem"} -->
-<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/alumni-fab.webp" ) ); ?>" alt="First Abu Dhabi Bank"/></figure>
+<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/alumni-fab.webp" ) ); ?>" alt="First Abu Dhabi Bank"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"emblem"} -->
-<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/alumni-katara.webp" ) ); ?>" alt="Katara"/></figure>
+<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/alumni-katara.webp" ) ); ?>" alt="Katara"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"emblem"} -->
-<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/alumni-cure.webp" ) ); ?>" alt="Cure Medical Centers"/></figure>
+<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/alumni-cure.webp" ) ); ?>" alt="Cure Medical Centers"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"emblem"} -->
-<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/alumni-western.webp" ) ); ?>" alt="Western International Group"/></figure>
+<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/alumni-western.webp" ) ); ?>" alt="Western International Group"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"emblem"} -->
-<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/alumni-globalcare.webp" ) ); ?>" alt="Global Care Hospital"/></figure>
+<figure class="wp-block-image size-full emblem"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/alumni-globalcare.webp" ) ); ?>" alt="Global Care Hospital"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/embassy -->
+<!-- /wp:zoctech/embassy -->
 
-<!-- wp:imet/faq {"className":"is-style-compact","anchor":"faq"} -->
-<section class="wp-block-imet-faq alignfull imet-section section faq is-style-compact" id="faq"><!-- wp:group {"className":"imet-container narrow","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container narrow"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/faq {"className":"is-style-compact","anchor":"faq"} -->
+<section class="wp-block-zoctech-faq alignfull zoctech-section section faq is-style-compact" id="faq"><!-- wp:group {"className":"zoctech-container narrow","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container narrow"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line faq-eyebrow"} -->
 <p class="eyebrow-line faq-eyebrow">Frequently Asked Questions</p>
 <!-- /wp:paragraph -->
@@ -820,7 +820,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Can you get a master’s in cyber security?</summary><!-- wp:paragraph -->
-<p>Yes. IMET Worldwide offers master’s programmes in cybersecurity, including the MBA in Cybersecurity. It is designed for experienced professionals with backgrounds in computer science, IT, or related fields who want to strengthen their leadership, research, and strategic expertise to manage large-scale cybersecurity initiatives and drive organisational success.</p>
+<p>Yes. Zoctech offers master’s programmes in cybersecurity, including the MBA in Cybersecurity. It is designed for experienced professionals with backgrounds in computer science, IT, or related fields who want to strengthen their leadership, research, and strategic expertise to manage large-scale cybersecurity initiatives and drive organisational success.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -873,11 +873,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/faq -->
+<!-- /wp:zoctech/faq -->
 
-<!-- wp:imet/cta {"className":"is-style-compact"} -->
-<section class="wp-block-imet-cta alignfull imet-section cta-wrap is-style-compact"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"cta","layout":{"type":"default"}} -->
+<!-- wp:zoctech/cta {"className":"is-style-compact"} -->
+<section class="wp-block-zoctech-cta alignfull zoctech-section cta-wrap is-style-compact"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"cta","layout":{"type":"default"}} -->
 <div class="wp-block-group cta"><!-- wp:group {"className":"cta-text","layout":{"type":"default"}} -->
 <div class="wp-block-group cta-text"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step into your next chapter<br>as a <strong>Tech Advisor, CxO, or<br>Boardroom Leader.</strong></h2>
@@ -895,8 +895,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cta-photo"} -->
-<figure class="wp-block-image size-full cta-photo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/cta-graduates.jpg" ) ); ?>" alt="IMET graduates at convocation"/></figure>
+<figure class="wp-block-image size-full cta-photo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/zoctech/cta-graduates.jpg" ) ); ?>" alt="Zoctech graduates at convocation"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/cta -->
+<!-- /wp:zoctech/cta -->

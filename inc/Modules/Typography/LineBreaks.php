@@ -2,12 +2,12 @@
 /**
  * Soft line breaks in headings and lead text.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Typography;
+namespace Zoctech\Theme\Modules\Typography;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -15,7 +15,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class LineBreaks
  *
  * Editors add a `<br>` inside a heading to balance it on desktop. On a phone that forced break leaves a lone word on a line.
- * This marks those breaks (`<br class="imet-br">`) and keeps a space before each one, so the theme CSS can hide the break on
+ * This marks those breaks (`<br class="zoctech-br">`) and keeps a space before each one, so the theme CSS can hide the break on
  * small screens without gluing two words together. Headings, and paragraphs styled as section lead text, are covered.
  *
  * @since 1.1.1
@@ -61,7 +61,7 @@ class LineBreaks implements Registrable {
 			return $content;
 		}
 
-		$marked = preg_replace( '/\s*<br\s*\/?>/i', ' <br class="imet-br">', $content );
+		$marked = preg_replace( '/\s*<br\s*\/?>/i', ' <br class="zoctech-br">', $content );
 
 		return is_string( $marked ) ? $marked : $content;
 	}

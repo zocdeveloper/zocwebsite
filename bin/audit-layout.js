@@ -42,7 +42,7 @@ const measure = () => {
 			.slice(0, 4)
 			.join('.') || el.tagName.toLowerCase();
 	const sections = [
-		...document.querySelectorAll('.wp-block-post-content > .imet-section'),
+		...document.querySelectorAll('.wp-block-post-content > .zoctech-section'),
 	].map((s) => {
 		const cs = window.getComputedStyle(s);
 		const r = s.getBoundingClientRect();

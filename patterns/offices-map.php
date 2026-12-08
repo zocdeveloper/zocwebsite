@@ -1,23 +1,23 @@
 <?php
 /**
  * Title: Offices Map
- * Slug: imet-theme/offices-map
+ * Slug: zoctech/offices-map
  * Description: The "A global presence across 5 countries" map with a tab per office. The source of the synced pattern "Offices Map" (Patterns > My patterns), which the theme creates once and the Home, About Us and Contact pages share; edit that one and it changes on every page. Hidden from the inserter so no unsynced copy is added by mistake.
- * Categories: imet-sections
- * Keywords: imet, section, shared, map, offices
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section, shared, map, offices
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:imet/offices-map {"align":"full","anchor":"offices"} -->
-<section class="wp-block-imet-offices-map alignfull imet-section section offices-map" id="offices"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/offices-map {"align":"full","anchor":"offices"} -->
+<section class="wp-block-zoctech-offices-map alignfull zoctech-section section offices-map" id="offices"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Where We Are</p>
 <!-- /wp:paragraph -->
@@ -71,4 +71,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/offices-map -->
+<!-- /wp:zoctech/offices-map -->

@@ -36,7 +36,7 @@ const PlaceholderCheck = () => {
 
 	return (
 		<PluginPrePublishPanel
-			title={__('Placeholder photos', 'imet-theme')}
+			title={__('Placeholder photos', 'zoctech')}
 			initialOpen
 		>
 			<Notice status="warning" isDismissible={false}>
@@ -44,7 +44,7 @@ const PlaceholderCheck = () => {
 					/* translators: %d: number of placeholder photos. */
 					__(
 						'%d photo(s) on this page are still the placeholder. Replace them first (click the photo, then Replace), or in Patterns for a shared section:',
-						'imet-theme'
+						'zoctech'
 					),
 					found.length
 				)}
@@ -58,4 +58,4 @@ const PlaceholderCheck = () => {
 	);
 };
 
-registerPlugin('imet-placeholder-check', { render: PlaceholderCheck });
+registerPlugin('zoctech-placeholder-check', { render: PlaceholderCheck });

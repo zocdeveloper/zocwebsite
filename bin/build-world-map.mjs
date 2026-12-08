@@ -1,5 +1,5 @@
 /**
- * Builds src/blocks/global/offices-map/map.svg: the world map of the IMET Offices Map block
+ * Builds src/blocks/global/offices-map/map.svg: the world map of the Zoctech Offices Map block
  * (country shapes, the office countries tagged, a pin per office and an arc from the hub to each one).
  *
  * The map data is a one-off input, so its libraries are not theme dependencies. To rebuild (e.g. a new office):

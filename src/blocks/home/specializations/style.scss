@@ -1,12 +1,12 @@
-/* IMET Specializations (imet/specializations). Root element: .imet-section.specs
+/* Zoctech Specializations (zoctech/specializations). Root element: .zoctech-section.specs
    Centred header, then a row of program cards: 4 visible inside the container, the rest scroll sideways
    (marquee scroll from view.js, or swipe / trackpad). Each card is a paragraph whose link is the program page. */
-.imet-section.specs { background: linear-gradient(180deg, #fdf3e3 0%, #d1defe 100%); padding: 26px 0 66px; }
+.zoctech-section.specs { background: linear-gradient(180deg, #fdf3e3 0%, #d1defe 100%); padding: 26px 0 66px; }
 
-.imet-section.specs .sub { margin-bottom: 24px; }
+.zoctech-section.specs .sub { margin-bottom: 24px; }
 
 /* Scroll row: 4 cards per view (3 gaps of 26px) */
-.imet-section .spec-grid {
+.zoctech-section .spec-grid {
 	--per-view: 4;
 	--gap: 26px;
 	display: flex;
@@ -21,15 +21,15 @@
 	overscroll-behavior-x: contain;
 }
 
-.imet-section .spec-grid::-webkit-scrollbar { display: none; }
+.zoctech-section .spec-grid::-webkit-scrollbar { display: none; }
 
-.imet-section .spec-card { flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)); scroll-snap-align: start; }
+.zoctech-section .spec-card { flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)); scroll-snap-align: start; }
 
 /* Marquee: continuous movement, so no snapping or smooth-scroll easing */
-.imet-section .spec-grid.is-marquee { scroll-snap-type: none; scroll-behavior: auto; }
+.zoctech-section .spec-grid.is-marquee { scroll-snap-type: none; scroll-behavior: auto; }
 
 /* Card */
-.imet-section .spec-card a {
+.zoctech-section .spec-card a {
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -48,7 +48,7 @@
 }
 
 /* Arrow (mask, so it takes the text colour) */
-.imet-section .spec-card a::after {
+.zoctech-section .spec-card a::after {
 	content: "";
 	position: absolute;
 	right: 16px;
@@ -61,55 +61,55 @@
 	transition: transform .25s;
 }
 
-.imet-section .spec-card a::before { content: none; }
+.zoctech-section .spec-card a::before { content: none; }
 
 /* Hover / focus: brand colours (navy card, gold shadow) */
-.imet-section .spec-card a:is(:hover, :focus-visible) { background: var(--navy); color: #fff; box-shadow: 5px 6px 0 var(--gold); }
+.zoctech-section .spec-card a:is(:hover, :focus-visible) { background: var(--navy); color: #fff; box-shadow: 5px 6px 0 var(--gold); }
 
-.imet-section .spec-card a:is(:hover, :focus-visible)::after { transform: translateX(4px); }
+.zoctech-section .spec-card a:is(:hover, :focus-visible)::after { transform: translateX(4px); }
 
 @media (max-width: 1100px) {
 
-	.imet-section .spec-grid { --per-view: 3; }
+	.zoctech-section .spec-grid { --per-view: 3; }
 }
 
 @media (max-width: 800px) {
 
-	.imet-section .spec-grid { --per-view: 2; --gap: 16px; }
+	.zoctech-section .spec-grid { --per-view: 2; --gap: 16px; }
 }
 
 @media (max-width: 520px) {
 
-	.imet-section .spec-grid { --per-view: 1.2; }
+	.zoctech-section .spec-grid { --per-view: 1.2; }
 }
 
 /* Style "Five per row" (block style, e.g. "Other Doctorate (DBA) Concentrations" on the DBA Course Page): five cards per
    view; the row still glides (view.js moves every program row, UI review). Smaller screens as above. */
 @media (min-width: 1101px) {
 
-	.imet-section.specs.is-style-five .spec-grid { --per-view: 5; width: min(1184px, 100% - 40px); }
+	.zoctech-section.specs.is-style-five .spec-grid { --per-view: 5; width: min(1184px, 100% - 40px); }
 }
 
 @media (min-width: 641px) {
 
-	.imet-section.specs.is-style-five { padding-bottom: 55px; }
+	.zoctech-section.specs.is-style-five { padding-bottom: 55px; }
 }
 
-.imet-section.specs.is-style-five { --imet-title-size: clamp(1.625rem, 1.2rem + 2vw, 3rem); } /* → 48px (Figma) */
-.imet-section.specs.is-style-five .title { line-height: 1.1; margin-bottom: -5px; }
+.zoctech-section.specs.is-style-five { --zoctech-title-size: clamp(1.625rem, 1.2rem + 2vw, 3rem); } /* → 48px (Figma) */
+.zoctech-section.specs.is-style-five .title { line-height: 1.1; margin-bottom: -5px; }
 
-.imet-section.specs.is-style-five .spec-card a { align-items: flex-start; padding-top: 14px; } /* text top-left, as in the Figma */
+.zoctech-section.specs.is-style-five .spec-card a { align-items: flex-start; padding-top: 14px; } /* text top-left, as in the Figma */
 
 /* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
 @media (max-width: 640px) {
 
-	.imet-section.specs { padding: 48px 0; }
+	.zoctech-section.specs { padding: 48px 0; }
 }
 
-/* ---------- Style "Home" (block style, the Home page, pattern "Home (IMET)"): eyebrow, title and sub on a yellow-to-lavender
+/* ---------- Style "Home" (block style, the Home page, pattern "Home (Zoctech)"): eyebrow, title and sub on a yellow-to-lavender
    band, a scrolling row of white cards (title, arrow, line, description; four in view, spaced apart) and a "View More" button.
    Hovering or focusing a card turns it brand navy; none is highlighted by default. Tokens only. ---------- */
-.imet-section.specs.is-style-home {
+.zoctech-section.specs.is-style-home {
 	--eyebrow-line: var(--wp--custom--size--88);
 
 	padding: var(--wp--preset--spacing--24) 0 calc(var(--wp--preset--spacing--40) + var(--wp--preset--spacing--4));
@@ -117,11 +117,11 @@
 }
 
 
-.imet-section.specs.is-style-home .title { margin-bottom: var(--wp--preset--spacing--6); font-weight: 600; }
+.zoctech-section.specs.is-style-home .title { margin-bottom: var(--wp--preset--spacing--6); font-weight: 600; }
 
-.imet-section.specs.is-style-home .sub { max-width: none; margin-bottom: 0; }
+.zoctech-section.specs.is-style-home .sub { max-width: none; margin-bottom: 0; }
 
-.imet-section.specs.is-style-home .spec-grid {
+.zoctech-section.specs.is-style-home .spec-grid {
 	--spec-gap: var(--wp--preset--spacing--20);
 
 	display: flex;
@@ -133,15 +133,15 @@
 	scrollbar-width: none;
 }
 
-.imet-section.specs.is-style-home .spec-grid::-webkit-scrollbar { display: none; }
+.zoctech-section.specs.is-style-home .spec-grid::-webkit-scrollbar { display: none; }
 
 /* Four cards in view; the row glides sideways (view.js) and pauses on hover, focus or touch. Swiping and trackpads work too. */
-.imet-section.specs.is-style-home .spec-card {
+.zoctech-section.specs.is-style-home .spec-card {
 	flex: 0 0 calc((100% - 3 * var(--spec-gap)) / 4);
 	margin: 0;
 }
 
-.imet-section.specs.is-style-home .spec-card a {
+.zoctech-section.specs.is-style-home .spec-card a {
 	position: relative;
 	display: grid;
 	grid-template-rows: var(--wp--custom--size--44) auto;
@@ -161,10 +161,10 @@
 	transition: background-color 0.2s, color 0.2s;
 }
 
-.imet-section.specs.is-style-home .spec-card a::before { content: none; }
+.zoctech-section.specs.is-style-home .spec-card a::before { content: none; }
 
 /* Arrow badge, top right: navy with a white arrow; white with a navy arrow on the navy card. */
-.imet-section.specs.is-style-home .spec-card a::after {
+.zoctech-section.specs.is-style-home .spec-card a::after {
 	content: "";
 	position: absolute;
 	top: var(--wp--preset--spacing--15);
@@ -179,7 +179,7 @@
 	transform: none;
 }
 
-.imet-section.specs.is-style-home .sp-title {
+.zoctech-section.specs.is-style-home .sp-title {
 	display: flex;
 	align-items: center;
 	padding: 0 var(--wp--preset--spacing--34) 0 0;
@@ -189,7 +189,7 @@
 	line-height: 1.22;
 }
 
-.imet-section.specs.is-style-home .sp-desc {
+.zoctech-section.specs.is-style-home .sp-desc {
 	display: block;
 	margin-top: var(--wp--preset--spacing--5);
 	padding-top: var(--wp--preset--spacing--5);
@@ -201,18 +201,18 @@
 }
 
 /* Brand colour on hover and keyboard focus only: no card is highlighted by default. */
-.imet-section.specs.is-style-home .spec-card a:is(:hover, :focus-visible) {
+.zoctech-section.specs.is-style-home .spec-card a:is(:hover, :focus-visible) {
 	background: var(--wp--preset--color--navy-band);
 	color: var(--wp--preset--color--white);
 }
 
-.imet-section.specs.is-style-home .spec-card a:is(:hover, :focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='3' fill='%23fff'/%3E%3Cpath d='M6.5 13.5l7-7M7.5 6.5h6v6' fill='none' stroke='%2314234b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.zoctech-section.specs.is-style-home .spec-card a:is(:hover, :focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='3' fill='%23fff'/%3E%3Cpath d='M6.5 13.5l7-7M7.5 6.5h6v6' fill='none' stroke='%2314234b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
-.imet-section.specs.is-style-home .spec-card a:is(:hover, :focus-visible) .sp-desc { border-top-color: var(--wp--preset--color--grey-200); }
+.zoctech-section.specs.is-style-home .spec-card a:is(:hover, :focus-visible) .sp-desc { border-top-color: var(--wp--preset--color--grey-200); }
 
-.imet-section.specs.is-style-home .wp-block-buttons { justify-content: center; margin-top: calc(var(--wp--preset--spacing--20) + 1px); }
+.zoctech-section.specs.is-style-home .wp-block-buttons { justify-content: center; margin-top: calc(var(--wp--preset--spacing--20) + 1px); }
 
-.imet-section.specs.is-style-home .wp-block-button__link {
+.zoctech-section.specs.is-style-home .wp-block-button__link {
 	min-width: var(--wp--custom--size--255);
 	min-height: var(--wp--custom--size--65);
 	font-size: var(--wp--preset--font-size--large);
@@ -221,32 +221,32 @@
 
 @media (max-width: 900px) {
 
-	.imet-section.specs.is-style-home .spec-grid { --spec-gap: var(--wp--preset--spacing--16); }
+	.zoctech-section.specs.is-style-home .spec-grid { --spec-gap: var(--wp--preset--spacing--16); }
 
-	.imet-section.specs.is-style-home .spec-card { flex-basis: calc((100% - var(--spec-gap)) / 2); }
+	.zoctech-section.specs.is-style-home .spec-card { flex-basis: calc((100% - var(--spec-gap)) / 2); }
 }
 
 @media (max-width: 560px) {
 
-	.imet-section.specs.is-style-home { padding: var(--wp--preset--spacing--32) 0; }
+	.zoctech-section.specs.is-style-home { padding: var(--wp--preset--spacing--32) 0; }
 
-	.imet-section.specs.is-style-home .spec-grid { width: calc(100% - var(--wp--preset--spacing--24)); }
+	.zoctech-section.specs.is-style-home .spec-grid { width: calc(100% - var(--wp--preset--spacing--24)); }
 
-	.imet-section.specs.is-style-home .spec-card { flex-basis: 82%; }
+	.zoctech-section.specs.is-style-home .spec-card { flex-basis: 82%; }
 
-	.imet-section.specs.is-style-home .spec-card a { min-height: 0; padding-bottom: var(--wp--preset--spacing--14); }
+	.zoctech-section.specs.is-style-home .spec-card a { min-height: 0; padding-bottom: var(--wp--preset--spacing--14); }
 
-	.imet-section.specs.is-style-home .wp-block-button__link { min-width: 0; width: 100%; }
+	.zoctech-section.specs.is-style-home .wp-block-button__link { min-width: 0; width: 100%; }
 }
 
 /* Style "Six per row" (MBA page): six compact cards per view; the row still glides like every program row (view.js).
    Smaller screens use the scrolling rows above. */
 @media (min-width: 1101px) {
 
-	.imet-section.specs.is-style-six .spec-grid { --per-view: 6; --gap: var(--wp--preset--spacing--16); width: min(var(--wp--custom--size--1186), 100% - var(--wp--preset--spacing--40)); }
+	.zoctech-section.specs.is-style-six .spec-grid { --per-view: 6; --gap: var(--wp--preset--spacing--16); width: min(var(--wp--custom--size--1186), 100% - var(--wp--preset--spacing--40)); }
 }
 
-.imet-section.specs.is-style-six .spec-card a {
+.zoctech-section.specs.is-style-six .spec-card a {
 	align-items: flex-start;
 	padding: var(--wp--preset--spacing--14) var(--wp--preset--spacing--36) var(--wp--preset--spacing--14) var(--wp--preset--spacing--14);
 	font-size: var(--wp--preset--font-size--small);
@@ -254,5 +254,5 @@
 
 @media (max-width: 640px) {
 
-	.imet-section.specs.is-style-five .title { margin-bottom: var(--wp--preset--spacing--10); line-height: 1.3; }
+	.zoctech-section.specs.is-style-five .title { margin-bottom: var(--wp--preset--spacing--10); line-height: 1.3; }
 }

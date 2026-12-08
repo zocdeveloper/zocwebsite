@@ -1,18 +1,18 @@
 /* Single blog article (templates/single.html) and the article parts editors insert into a post (patterns blog-*).
-   Sections: .bp-nav (navy "IMET BLOG" category bar, menu location "blog"), .bp-hero (breadcrumbs, featured image beside
+   Sections: .bp-nav (navy "Zoctech BLOG" category bar, menu location "blog"), .bp-hero (breadcrumbs, featured image beside
    the title, byline, LinkedIn share, tag chips) and .bp-main (the article with its author box beside the advisor form
    and the table of contents built by the blank section's view.js, then the related articles under both).
    Design: "DBA file 16/10 / Desktop - 1 final". Tokens only. */
 
 /* ---------- Sections ---------- */
-.imet-section.section:is(.bp-hero, .bp-main) { border-top-width: 0; }
+.zoctech-section.section:is(.bp-hero, .bp-main) { border-top-width: 0; }
 
 /* The design's columns run 1102px wide (169 to 1271 at 1440), in line with the header pill's logo and Contact button. */
-.bp-page .imet-section .imet-container { width: min(var(--wp--custom--size--1102), 100% - 2 * var(--wp--preset--spacing--20)); }
+.bp-page .zoctech-section .zoctech-container { width: min(var(--wp--custom--size--1102), 100% - 2 * var(--wp--preset--spacing--20)); }
 
 /* The category bar is the page's first section, so it also carries the transparent header clearance (_header-footer.scss):
    keep the navy inside the padding box, the page shows white behind the floating header as in the design. */
-.wp-site-blocks .imet-section.section.bp-nav {
+.wp-site-blocks .zoctech-section.section.bp-nav {
 	padding-block: 0;
 	background: var(--wp--preset--color--navy-footer);
 	background-clip: padding-box;
@@ -20,14 +20,14 @@
 
 /* The header pill reaches lower than the clearance (77px is where a hero's first line goes, not a full-width bar), so
    the bar also keeps a gap under the pill. */
-.wp-site-blocks > main > .imet-section.bp-nav:first-child { margin-top: var(--wp--preset--spacing--34); }
+.wp-site-blocks > main > .zoctech-section.bp-nav:first-child { margin-top: var(--wp--preset--spacing--34); }
 
-.imet-section.section.bp-hero { padding-block: var(--wp--preset--spacing--12) var(--wp--preset--spacing--24); }
+.zoctech-section.section.bp-hero { padding-block: var(--wp--preset--spacing--12) var(--wp--preset--spacing--24); }
 
-.imet-section.section.bp-main { padding-block: 0 var(--wp--preset--spacing--70); }
+.zoctech-section.section.bp-main { padding-block: 0 var(--wp--preset--spacing--70); }
 
 /* ---------- Category bar ---------- */
-.imet-section .bp-nav-inner {
+.zoctech-section .bp-nav-inner {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -38,13 +38,13 @@
 	box-sizing: border-box;
 }
 
-.imet-section .bp-brand { margin: 0; font-family: var(--wp--preset--font-family--serif); font-size: var(--wp--preset--font-size--29); font-weight: 700; line-height: 1; }
+.zoctech-section .bp-brand { margin: 0; font-family: var(--wp--preset--font-family--serif); font-size: var(--wp--preset--font-size--29); font-weight: 700; line-height: 1; }
 
-.imet-section .bp-brand a { color: var(--wp--preset--color--white); text-decoration: none; }
+.zoctech-section .bp-brand a { color: var(--wp--preset--color--white); text-decoration: none; }
 
-.imet-section .bp-brand span { color: var(--wp--preset--color--gold); }
+.zoctech-section .bp-brand span { color: var(--wp--preset--color--gold); }
 
-.imet-section .bp-cats {
+.zoctech-section .bp-cats {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--wp--preset--spacing--4) var(--wp--preset--spacing--18);
@@ -53,7 +53,7 @@
 	list-style: none;
 }
 
-.imet-section .bp-cats a {
+.zoctech-section .bp-cats a {
 	display: inline-block;
 	padding-block: var(--wp--preset--spacing--6) var(--wp--preset--spacing--4);
 	border-bottom: 1px solid transparent;
@@ -63,10 +63,10 @@
 	text-decoration: none;
 }
 
-.imet-section .bp-cats a:is(:hover, :focus-visible, .is-current) { border-bottom-color: var(--wp--preset--color--gold); }
+.zoctech-section .bp-cats a:is(:hover, :focus-visible, .is-current) { border-bottom-color: var(--wp--preset--color--gold); }
 
 /* ---------- Hero ---------- */
-.imet-section .bp-crumbs-row {
+.zoctech-section .bp-crumbs-row {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -76,24 +76,24 @@
 	font-size: var(--wp--preset--font-size--normal);
 }
 
-.imet-section .bp-crumbs { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--4); color: var(--wp--preset--color--ink); }
+.zoctech-section .bp-crumbs { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--4); color: var(--wp--preset--color--ink); }
 
-.imet-section .bp-crumbs p,
-.imet-section .bp-crumbs .wp-block-post-terms,
-.imet-section .bp-back { margin: 0; }
+.zoctech-section .bp-crumbs p,
+.zoctech-section .bp-crumbs .wp-block-post-terms,
+.zoctech-section .bp-back { margin: 0; }
 
-.imet-section .bp-crumbs a { color: inherit; }
+.zoctech-section .bp-crumbs a { color: inherit; }
 
-.imet-section .bp-crumbs .wp-block-post-terms a,
-.imet-section .bp-back a { color: inherit; text-decoration: none; }
+.zoctech-section .bp-crumbs .wp-block-post-terms a,
+.zoctech-section .bp-back a { color: inherit; text-decoration: none; }
 
 /* A 44px tall tap area without moving the line. */
-.imet-section .bp-back a { display: inline-block; margin-block: calc(-1 * var(--wp--preset--spacing--12)); padding-block: var(--wp--preset--spacing--12); }
+.zoctech-section .bp-back a { display: inline-block; margin-block: calc(-1 * var(--wp--preset--spacing--12)); padding-block: var(--wp--preset--spacing--12); }
 
-.imet-section .bp-back a:hover,
-.imet-section .bp-crumbs .wp-block-post-terms a:hover { text-decoration: underline; }
+.zoctech-section .bp-back a:hover,
+.zoctech-section .bp-crumbs .wp-block-post-terms a:hover { text-decoration: underline; }
 
-.imet-section .bp-head {
+.zoctech-section .bp-head {
 	display: grid;
 	grid-template-columns: minmax(0, 600fr) minmax(0, 492fr); /* image 602px beside a 494px title column at 1440 */
 	gap: var(--wp--preset--spacing--36);
@@ -103,21 +103,21 @@
 /* The title column reaches 30px past the sidebar's edge (design), so "Detection & Prevention" keeps one line. */
 @media (min-width: 1200px) {
 
-	.imet-section .bp-head { margin-right: calc(-1 * var(--wp--preset--spacing--30)); }
+	.zoctech-section .bp-head { margin-right: calc(-1 * var(--wp--preset--spacing--30)); }
 }
 
 /* No featured image: the title block takes the article column's width (it squeezed into the image's half before). */
-.imet-section .bp-head:not(:has(.bp-cover)) { grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--313); margin-right: 0; }
+.zoctech-section .bp-head:not(:has(.bp-cover)) { grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--313); margin-right: 0; }
 
-.imet-section .bp-cover { margin: 0; }
+.zoctech-section .bp-cover { margin: 0; }
 
-.imet-section .bp-cover img { width: 100%; height: auto; aspect-ratio: 603 / 290; object-fit: cover; }
+.zoctech-section .bp-cover img { width: 100%; height: auto; aspect-ratio: 603 / 290; object-fit: cover; }
 
-.imet-section .bp-title { margin: 0; font-size: var(--wp--preset--font-size--huge); font-weight: 700; line-height: 1.2; }
+.zoctech-section .bp-title { margin: 0; font-size: var(--wp--preset--font-size--huge); font-weight: 700; line-height: 1.2; }
 
 /* Title over a ruled meta block: byline then tag chips on the left, "Share this Resource" over the LinkedIn logo on the
    right (design). The meta group is layout-transparent so its two parts and the tags share one grid. */
-.imet-section .bp-head-text {
+.zoctech-section .bp-head-text {
 	display: grid;
 	grid-template-areas: "title title" "byline share" "tags share";
 	grid-template-columns: minmax(0, 1fr) auto;
@@ -125,31 +125,31 @@
 	align-content: start;
 }
 
-.imet-section .bp-head-text > .bp-title { grid-area: title; }
+.zoctech-section .bp-head-text > .bp-title { grid-area: title; }
 
-.imet-section .bp-meta { display: contents; }
+.zoctech-section .bp-meta { display: contents; }
 
-.imet-section .bp-head-text :is(.bp-byline, .bp-share) {
+.zoctech-section .bp-head-text :is(.bp-byline, .bp-share) {
 	margin-top: var(--wp--preset--spacing--20);
 	padding-top: var(--wp--preset--spacing--10);
 	border-top: 1px solid var(--wp--preset--color--line);
 }
 
-.imet-section .bp-byline { grid-area: byline; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp--preset--spacing--4); color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--normal); }
+.zoctech-section .bp-byline { grid-area: byline; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: var(--wp--preset--spacing--4); color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--normal); }
 
-.imet-section .bp-byline > * { margin: 0; }
+.zoctech-section .bp-byline > * { margin: 0; }
 
-.imet-section .bp-byline .wp-block-post-date::before { content: "|"; margin-right: var(--wp--preset--spacing--8); }
+.zoctech-section .bp-byline .wp-block-post-date::before { content: "|"; margin-right: var(--wp--preset--spacing--8); }
 
 /* "Share this Resource" with a share icon, the LinkedIn logo under it, both on the right (design). The tag chips
    then rise beside the logo, under the byline. */
-.imet-section .bp-share { display: flex; flex-direction: column; align-items: flex-end; gap: var(--wp--preset--spacing--6); grid-area: share; margin-left: calc(-1 * var(--wp--preset--spacing--20)); padding-left: var(--wp--preset--spacing--20); }
+.zoctech-section .bp-share { display: flex; flex-direction: column; align-items: flex-end; gap: var(--wp--preset--spacing--6); grid-area: share; margin-left: calc(-1 * var(--wp--preset--spacing--20)); padding-left: var(--wp--preset--spacing--20); }
 
-.imet-section .bp-share > * { margin: 0; }
+.zoctech-section .bp-share > * { margin: 0; }
 
-.imet-section .bp-share-label { display: flex; align-items: center; gap: var(--wp--preset--spacing--8); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--normal); }
+.zoctech-section .bp-share-label { display: flex; align-items: center; gap: var(--wp--preset--spacing--8); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--normal); }
 
-.imet-section .bp-share-label::after {
+.zoctech-section .bp-share-label::after {
 	content: "";
 	width: var(--wp--custom--size--16);
 	height: var(--wp--custom--size--16);
@@ -158,19 +158,19 @@
 	background: color-mix(in srgb, var(--wp--preset--color--pink) 12%, var(--wp--preset--color--white)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ec3d78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='m8.6 13.5 6.8 4M15.4 6.5l-6.8 4'/%3E%3C/svg%3E") center / var(--wp--custom--size--14) no-repeat content-box;
 }
 
-.imet-section .bp-share .bp-linkedin img { height: var(--wp--custom--size--26); }
+.zoctech-section .bp-share .bp-linkedin img { height: var(--wp--custom--size--26); }
 
-/* LinkedIn logo (assets/images/imet/linkedin-logo.svg): the share link and the author link. */
-.imet-section .bp-linkedin { display: inline-flex; align-items: center; min-height: var(--wp--custom--size--44); line-height: 0; } /* 44px tap target */
+/* LinkedIn logo (assets/images/zoctech/linkedin-logo.svg): the share link and the author link. */
+.zoctech-section .bp-linkedin { display: inline-flex; align-items: center; min-height: var(--wp--custom--size--44); line-height: 0; } /* 44px tap target */
 
-.imet-section .bp-linkedin img { width: auto; height: var(--wp--custom--size--22); }
+.zoctech-section .bp-linkedin img { width: auto; height: var(--wp--custom--size--22); }
 
-.imet-section .bp-linkedin:is(:hover, :focus-visible) { opacity: 0.85; }
+.zoctech-section .bp-linkedin:is(:hover, :focus-visible) { opacity: 0.85; }
 
 /* Tag chips: red, green and blue in turn, as in the design. */
-.imet-section .bp-tags { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--8); grid-area: tags; margin-top: var(--wp--preset--spacing--12); }
+.zoctech-section .bp-tags { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--8); grid-area: tags; margin-top: var(--wp--preset--spacing--12); }
 
-.imet-section .bp-tags a {
+.zoctech-section .bp-tags a {
 	--chip: var(--wp--preset--color--danger);
 	padding: var(--wp--preset--spacing--4) var(--wp--preset--spacing--8);
 	border: 1px solid var(--chip);
@@ -183,27 +183,27 @@
 }
 
 /* The separators are spaces that would only widen the gaps (the chips fit on one line, as in the design). */
-.imet-section .bp-tags .wp-block-post-terms__separator { display: none; }
+.zoctech-section .bp-tags .wp-block-post-terms__separator { display: none; }
 
-.imet-section .bp-tags a:nth-of-type(3n + 2) { --chip: var(--wp--preset--color--green); }
+.zoctech-section .bp-tags a:nth-of-type(3n + 2) { --chip: var(--wp--preset--color--green); }
 
-.imet-section .bp-tags a:nth-of-type(3n) { --chip: var(--wp--preset--color--blue); }
+.zoctech-section .bp-tags a:nth-of-type(3n) { --chip: var(--wp--preset--color--blue); }
 
-.imet-section .bp-tags a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--chip) 26%, var(--wp--preset--color--white)); }
+.zoctech-section .bp-tags a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--chip) 26%, var(--wp--preset--color--white)); }
 
 /* ---------- Article and sidebar ---------- */
-.imet-section .bp-layout {
+.zoctech-section .bp-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--313); /* article 769px, sidebar 313px (design) */
 	gap: var(--wp--preset--spacing--20);
 }
 
-.imet-section .bp-article { min-width: 0; }
+.zoctech-section .bp-article { min-width: 0; }
 
 /* The whole sidebar stays in view while the article scrolls: the advisor form (the Blog Page's card, .bl-form in
    _blog-page.scss), then the table of contents. It is never taller than the screen: the form keeps its
    size and the table of contents list gives up height (it scrolls inside, with its fade). */
-.imet-section .bp-aside {
+.zoctech-section .bp-aside {
 	--bp-sticky-top: var(--wp--custom--header--main-clearance); /* clears the floating header, also when it slides back in */
 	position: sticky;
 	top: var(--bp-sticky-top);
@@ -219,7 +219,7 @@
 
 /* While the header is slid away (header-scroll.js), the 110px header gap is empty: the sidebar moves up under the top
    edge (and the admin bar), and slides back down with the header. */
-body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
+body:has(.wp-site-blocks > header.is-hidden) .zoctech-section .bp-aside {
 
 	/* A unit is needed: a unitless 0 makes the calc() invalid. */
 	/* stylelint-disable-next-line length-zero-no-unit */
@@ -228,20 +228,20 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 
 @media (prefers-reduced-motion: reduce) {
 
-	.imet-section .bp-aside { transition: none; }
+	.zoctech-section .bp-aside { transition: none; }
 }
 
-.imet-section .bp-aside > .bl-form { flex: none; }
+.zoctech-section .bp-aside > .bl-form { flex: none; }
 
 /* The article's form card is a little tighter than the Blog page's (design): rounder corners, the title close to the
    top edge, the fields 9px apart. The submit button keeps its 44px tap height. */
-.imet-section .bp-aside > .bl-form { padding-top: var(--wp--preset--spacing--12); border-radius: var(--wp--preset--border-radius--22); }
+.zoctech-section .bp-aside > .bl-form { padding-top: var(--wp--preset--spacing--12); border-radius: var(--wp--preset--border-radius--22); }
 
-.imet-section .bp-aside > .bl-form h2 { margin-bottom: var(--wp--preset--spacing--8); font-size: var(--wp--preset--font-size--medium); }
+.zoctech-section .bp-aside > .bl-form h2 { margin-bottom: var(--wp--preset--spacing--8); font-size: var(--wp--preset--font-size--medium); }
 
-.imet-section .bp-aside > .bl-form .imet-advisor-form__form { gap: var(--wp--preset--spacing--9); }
+.zoctech-section .bp-aside > .bl-form .zoctech-advisor-form__form { gap: var(--wp--preset--spacing--9); }
 
-.imet-section .bp-sticky {
+.zoctech-section .bp-sticky {
 	display: flex;
 	flex: 0 1 auto;
 	flex-direction: column;
@@ -249,7 +249,7 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	min-height: 0;
 }
 
-.imet-section .bp-toc {
+.zoctech-section .bp-toc {
 	display: none;
 	padding: var(--wp--preset--spacing--16);
 	border: 1px solid var(--wp--preset--color--grey-300);
@@ -257,11 +257,11 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	background: var(--wp--preset--color--white);
 }
 
-.imet-section .bp-toc.is-ready { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
+.zoctech-section .bp-toc.is-ready { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; }
 
-.imet-section .bp-toc h3 { margin: 0 0 var(--wp--preset--spacing--12); font-size: var(--wp--preset--font-size--medium); font-weight: 700; }
+.zoctech-section .bp-toc h3 { margin: 0 0 var(--wp--preset--spacing--12); font-size: var(--wp--preset--font-size--medium); font-weight: 700; }
 
-.imet-section .bp-toc-list {
+.zoctech-section .bp-toc-list {
 	flex: 0 1 auto;
 	min-height: var(--wp--custom--size--110); /* about three items, however short the screen */
 	max-height: var(--wp--custom--size--260);
@@ -274,21 +274,21 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 
 /* A slim scrollbar that stays visible (design), also where the system hides scrollbars until you scroll (macOS).
    Chrome and Safari draw it from the ::-webkit-scrollbar rules; Firefox from the standard properties. */
-.imet-section .bp-toc-list::-webkit-scrollbar { width: var(--wp--custom--size--5-5); }
+.zoctech-section .bp-toc-list::-webkit-scrollbar { width: var(--wp--custom--size--5-5); }
 
-.imet-section .bp-toc-list::-webkit-scrollbar-track { background: var(--wp--preset--color--card); border-radius: var(--wp--preset--border-radius--pill); }
+.zoctech-section .bp-toc-list::-webkit-scrollbar-track { background: var(--wp--preset--color--card); border-radius: var(--wp--preset--border-radius--pill); }
 
-.imet-section .bp-toc-list::-webkit-scrollbar-thumb { background: var(--wp--preset--color--grey-300); border-radius: var(--wp--preset--border-radius--pill); }
+.zoctech-section .bp-toc-list::-webkit-scrollbar-thumb { background: var(--wp--preset--color--grey-300); border-radius: var(--wp--preset--border-radius--pill); }
 
 @supports not selector(::-webkit-scrollbar) {
 
-	.imet-section .bp-toc-list { scrollbar-width: thin; scrollbar-color: var(--wp--preset--color--grey-300) var(--wp--preset--color--card); }
+	.zoctech-section .bp-toc-list { scrollbar-width: thin; scrollbar-color: var(--wp--preset--color--grey-300) var(--wp--preset--color--card); }
 }
 
 /* While more items wait below, the last visible ones fade out (design); view.js sets .is-more. */
-.imet-section .bp-toc-list.is-more { mask-image: linear-gradient(to bottom, var(--wp--preset--color--ink) calc(100% - var(--wp--custom--size--88)), transparent); }
+.zoctech-section .bp-toc-list.is-more { mask-image: linear-gradient(to bottom, var(--wp--preset--color--ink) calc(100% - var(--wp--custom--size--88)), transparent); }
 
-.imet-section .bp-toc-list a {
+.zoctech-section .bp-toc-list a {
 	display: block;
 	padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--16);
 	border-left: var(--wp--custom--size--2) solid var(--wp--preset--color--line);
@@ -298,46 +298,46 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	text-decoration: none;
 }
 
-.imet-section .bp-toc-list a:hover { color: var(--wp--preset--color--ink); }
+.zoctech-section .bp-toc-list a:hover { color: var(--wp--preset--color--ink); }
 
-.imet-section .bp-toc-list a.is-active { border-left-color: var(--wp--preset--color--danger); color: var(--wp--preset--color--ink); }
+.zoctech-section .bp-toc-list a.is-active { border-left-color: var(--wp--preset--color--danger); color: var(--wp--preset--color--ink); }
 
 /* ---------- Article body (what editors write) ---------- */
-.imet-section .bp-content { color: var(--wp--preset--color--body-text); font-size: var(--wp--preset--font-size--normal); line-height: 1.5; } /* 16px on 24px lines (design) */
+.zoctech-section .bp-content { color: var(--wp--preset--color--body-text); font-size: var(--wp--preset--font-size--normal); line-height: 1.5; } /* 16px on 24px lines (design) */
 
-.imet-section .bp-content > * { margin-block: 0 var(--wp--preset--spacing--24); }
+.zoctech-section .bp-content > * { margin-block: 0 var(--wp--preset--spacing--24); }
 
-.imet-section .bp-content > :last-child { margin-bottom: 0; }
+.zoctech-section .bp-content > :last-child { margin-bottom: 0; }
 
-.imet-section .bp-content :is(h2, h3, h4) { margin-block: var(--wp--preset--spacing--34) var(--wp--preset--spacing--14); font-weight: 700; scroll-margin-top: calc(var(--wp--custom--header--clearance) + var(--wp--preset--spacing--20)); }
+.zoctech-section .bp-content :is(h2, h3, h4) { margin-block: var(--wp--preset--spacing--34) var(--wp--preset--spacing--14); font-weight: 700; scroll-margin-top: calc(var(--wp--custom--header--clearance) + var(--wp--preset--spacing--20)); }
 
-.imet-section .bp-content h2 { font-size: var(--wp--preset--font-size--25); } /* 25px at every width (blog articles only) */
+.zoctech-section .bp-content h2 { font-size: var(--wp--preset--font-size--25); } /* 25px at every width (blog articles only) */
 
-.imet-section .bp-content h3 { font-size: var(--wp--preset--font-size--large); }
+.zoctech-section .bp-content h3 { font-size: var(--wp--preset--font-size--large); }
 
-.imet-section .bp-content h4 { font-size: var(--wp--preset--font-size--medium); }
+.zoctech-section .bp-content h4 { font-size: var(--wp--preset--font-size--medium); }
 
-.imet-section .bp-content > :first-child { margin-top: 0; }
+.zoctech-section .bp-content > :first-child { margin-top: 0; }
 
-.imet-section .bp-content p a,
-.imet-section .bp-content li a { color: var(--wp--preset--color--blue); }
+.zoctech-section .bp-content p a,
+.zoctech-section .bp-content li a { color: var(--wp--preset--color--blue); }
 
-.imet-section .bp-content :is(ul, ol) { padding-left: var(--wp--preset--spacing--24); }
+.zoctech-section .bp-content :is(ul, ol) { padding-left: var(--wp--preset--spacing--24); }
 
 /* Questions and expandable sections (core/details, e.g. the FAQs of articles copied from imetworldwide.com): a line
    between them, the question in bold with an arrow that turns when open, the answer below it. Like the text pages'
    questions (_text-page.scss), with the arrow so they read as something to open. */
-.imet-section .bp-content > .wp-block-details {
+.zoctech-section .bp-content > .wp-block-details {
 	margin-block: 0;
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
-.imet-section .bp-content > .wp-block-details:not(.wp-block-details + .wp-block-details) { border-top: 1px solid var(--wp--preset--color--line); }
+.zoctech-section .bp-content > .wp-block-details:not(.wp-block-details + .wp-block-details) { border-top: 1px solid var(--wp--preset--color--line); }
 
-.imet-section .bp-content > .wp-block-details:not(:has(+ .wp-block-details)) { margin-bottom: var(--wp--preset--spacing--20); }
+.zoctech-section .bp-content > .wp-block-details:not(:has(+ .wp-block-details)) { margin-bottom: var(--wp--preset--spacing--20); }
 
 /* The question is the tap target: the row's room sits inside it (44px or more). */
-.imet-section .bp-content .wp-block-details summary {
+.zoctech-section .bp-content .wp-block-details summary {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -349,9 +349,9 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	cursor: pointer;
 }
 
-.imet-section .bp-content .wp-block-details summary::-webkit-details-marker { display: none; }
+.zoctech-section .bp-content .wp-block-details summary::-webkit-details-marker { display: none; }
 
-.imet-section .bp-content .wp-block-details summary::after {
+.zoctech-section .bp-content .wp-block-details summary::after {
 	content: "";
 	flex: none;
 	width: var(--wp--custom--size--14);
@@ -361,55 +361,55 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	transition: rotate var(--wp--custom--motion--base) ease;
 }
 
-.imet-section .bp-content .wp-block-details[open] summary::after { rotate: 180deg; }
+.zoctech-section .bp-content .wp-block-details[open] summary::after { rotate: 180deg; }
 
-.imet-section .bp-content .wp-block-details summary:focus-visible { outline: var(--wp--custom--size--2) solid var(--wp--preset--color--gold); outline-offset: var(--wp--custom--size--2); }
+.zoctech-section .bp-content .wp-block-details summary:focus-visible { outline: var(--wp--custom--size--2) solid var(--wp--preset--color--gold); outline-offset: var(--wp--custom--size--2); }
 
-.imet-section .bp-content .wp-block-details > :not(summary) { margin: 0 0 var(--wp--preset--spacing--12); }
+.zoctech-section .bp-content .wp-block-details > :not(summary) { margin: 0 0 var(--wp--preset--spacing--12); }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.imet-section .bp-content .wp-block-details summary::after { transition: none; }
+	.zoctech-section .bp-content .wp-block-details summary::after { transition: none; }
 }
 
-.imet-section .bp-content ul { list-style: disc; }
+.zoctech-section .bp-content ul { list-style: disc; }
 
-.imet-section .bp-content ol { list-style: decimal; }
+.zoctech-section .bp-content ol { list-style: decimal; }
 
-.imet-section .bp-content li + li { margin-top: var(--wp--preset--spacing--4); }
+.zoctech-section .bp-content li + li { margin-top: var(--wp--preset--spacing--4); }
 
 /* Quote: cream panel with a gold rule. */
-.imet-section .bp-content .wp-block-quote {
+.zoctech-section .bp-content .wp-block-quote {
 	margin-inline: 0;
 	padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--16) var(--wp--preset--spacing--24);
 	border-left: var(--wp--custom--border-width--4) solid var(--wp--preset--color--gold);
 	background: var(--wp--preset--color--gold-soft);
 }
 
-.imet-section .bp-content .wp-block-quote p { margin: 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--large); font-style: italic; line-height: 1.45; }
+.zoctech-section .bp-content .wp-block-quote p { margin: 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--large); font-style: italic; line-height: 1.45; }
 
-.imet-section .bp-content .wp-block-quote cite { display: block; margin-top: var(--wp--preset--spacing--8); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--14); font-style: normal; font-weight: 700; }
+.zoctech-section .bp-content .wp-block-quote cite { display: block; margin-top: var(--wp--preset--spacing--8); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--14); font-style: normal; font-weight: 700; }
 
 /* Tables: ruled cells (default); the "Comparison" style has a cream header row and grey cells with white gaps. */
-.imet-section .bp-content .wp-block-table { overflow-x: auto; }
+.zoctech-section .bp-content .wp-block-table { overflow-x: auto; }
 
-.imet-section .bp-content .wp-block-table table { width: auto; min-width: 0; border-collapse: collapse; }
+.zoctech-section .bp-content .wp-block-table table { width: auto; min-width: 0; border-collapse: collapse; }
 
-.imet-section .bp-content .wp-block-table :is(th, td) {
+.zoctech-section .bp-content .wp-block-table :is(th, td) {
 	padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--16);
 	border: 1px solid var(--wp--preset--color--grey-900);
 	vertical-align: top;
 	text-align: left;
 }
 
-.imet-section .bp-content .wp-block-table th,
-.imet-section .bp-content .wp-block-table thead td { font-weight: 700; }
+.zoctech-section .bp-content .wp-block-table th,
+.zoctech-section .bp-content .wp-block-table thead td { font-weight: 700; }
 
-.imet-section .bp-content .wp-block-table :is(th, td) :is(ul, ol) { margin: 0; }
+.zoctech-section .bp-content .wp-block-table :is(th, td) :is(ul, ol) { margin: 0; }
 
-.imet-section .bp-content .wp-block-table.is-style-table-compare table { border-spacing: var(--wp--preset--spacing--4); border-collapse: separate; }
+.zoctech-section .bp-content .wp-block-table.is-style-table-compare table { border-spacing: var(--wp--preset--spacing--4); border-collapse: separate; }
 
-.imet-section .bp-content .wp-block-table.is-style-table-compare :is(th, td) {
+.zoctech-section .bp-content .wp-block-table.is-style-table-compare :is(th, td) {
 	min-width: var(--wp--custom--size--110);
 	border: 0;
 	background: var(--wp--preset--color--card);
@@ -417,21 +417,21 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	vertical-align: middle;
 }
 
-.imet-section .bp-content .wp-block-table.is-style-table-compare :is(thead :is(th, td), tr:first-child > th) {
+.zoctech-section .bp-content .wp-block-table.is-style-table-compare :is(thead :is(th, td), tr:first-child > th) {
 	border: 1px solid var(--wp--preset--color--gold-soft);
 	background: var(--wp--preset--color--cream);
 	font-weight: 400;
 }
 
 /* TL;DR box (pattern blog-tldr). */
-.imet-section .bp-tldr {
+.zoctech-section .bp-tldr {
 	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--16) var(--wp--preset--spacing--16);
 	border: 1px solid var(--wp--preset--color--sky);
 	border-radius: var(--wp--preset--border-radius--8);
 	background: color-mix(in srgb, var(--wp--preset--color--lavender) 50%, var(--wp--preset--color--white));
 }
 
-.imet-section .bp-tldr-title {
+.zoctech-section .bp-tldr-title {
 	display: flex;
 	align-items: center;
 	gap: var(--wp--preset--spacing--10);
@@ -444,7 +444,7 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	font-weight: 700;
 }
 
-.imet-section .bp-tldr-title::before {
+.zoctech-section .bp-tldr-title::before {
 	content: "";
 	width: var(--wp--custom--size--26);
 	height: var(--wp--custom--size--26);
@@ -452,7 +452,7 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315294e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/%3E%3Cpath d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/%3E%3Cpath d='M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.imet-section .bp-tldr ol {
+.zoctech-section .bp-tldr ol {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--wp--preset--spacing--8) var(--wp--preset--spacing--24);
@@ -460,13 +460,13 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	padding-left: var(--wp--preset--spacing--20);
 }
 
-.imet-section .bp-tldr li + li { margin-top: 0; }
+.zoctech-section .bp-tldr li + li { margin-top: 0; }
 
 /* A one-point TL;DR (the writer listed one point; templates/single.html via SinglePost) runs the full width. */
-.imet-section .bp-tldr ol:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
+.zoctech-section .bp-tldr ol:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
 
 /* Program card (pattern blog-program-cta): text on a light blue panel beside a photo. */
-.imet-section .bp-cta-card {
+.zoctech-section .bp-cta-card {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--214); /* the text, then the photo */
 	overflow: hidden; /* the full width of the article column, as the banner below it */
@@ -477,9 +477,9 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 
 /* Compact spacing (design): the card stays about as tall as the photo (584 x 700) is at its column's width, so the
    photo keeps its edges, where the IEEE and Scopus badges are; any trim comes off the bottom (photo anchored at the top). */
-.imet-section .bp-cta-text { padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--24); }
+.zoctech-section .bp-cta-text { padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--24); }
 
-.imet-section .bp-cta-title {
+.zoctech-section .bp-cta-title {
 	margin: 0 0 var(--wp--preset--spacing--8);
 	padding-bottom: var(--wp--preset--spacing--8);
 	border-bottom: 1px solid var(--wp--preset--color--grey-300);
@@ -490,34 +490,34 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	line-height: 1.25;
 }
 
-.imet-section .bp-cta-text p { margin: 0 0 var(--wp--preset--spacing--12); }
+.zoctech-section .bp-cta-text p { margin: 0 0 var(--wp--preset--spacing--12); }
 
-.imet-section .bp-cta-card:not(.bp-cta-courses) .wp-block-button__link { min-height: var(--wp--custom--size--44); padding-block: 0; }
+.zoctech-section .bp-cta-card:not(.bp-cta-courses) .wp-block-button__link { min-height: var(--wp--custom--size--44); padding-block: 0; }
 
-.imet-section .bp-cta-text .wp-block-buttons { margin: 0; }
+.zoctech-section .bp-cta-text .wp-block-buttons { margin: 0; }
 
-.imet-section .bp-cta-img { height: 100%; margin: 0; }
+.zoctech-section .bp-cta-img { height: 100%; margin: 0; }
 
-.imet-section .bp-cta-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.zoctech-section .bp-cta-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
 /* The course-list version of the card (the "Explore Our Top-Rated Courses" call-out in posts copied from
    imetworldwide.com): a compact list of links, and the photo at its own shape at the bottom of its column, so the taller
    card doesn't crop it. */
-.imet-section .bp-cta-text .bp-cta-list {
+.zoctech-section .bp-cta-text .bp-cta-list {
 	margin: 0 0 var(--wp--preset--spacing--16);
 	padding-left: var(--wp--preset--spacing--20);
 	font-size: var(--wp--preset--font-size--small);
 	line-height: 1.45;
 }
 
-.imet-section .bp-cta-text .bp-cta-list li + li { margin-top: var(--wp--preset--spacing--4); }
+.zoctech-section .bp-cta-text .bp-cta-list li + li { margin-top: var(--wp--preset--spacing--4); }
 
-.imet-section .bp-cta-courses .bp-cta-img { align-self: end; height: auto; }
+.zoctech-section .bp-cta-courses .bp-cta-img { align-self: end; height: auto; }
 
-.imet-section .bp-cta-courses .bp-cta-img img { height: auto; }
+.zoctech-section .bp-cta-courses .bp-cta-img img { height: auto; }
 
 /* Contact banner (pattern blog-skills-banner): blue gradient, title left, two points and a white button right. */
-.imet-section .bp-banner {
+.zoctech-section .bp-banner {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	align-items: center;
@@ -529,14 +529,14 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	color: var(--wp--preset--color--white);
 }
 
-.imet-section .bp-banner-title { margin: 0; color: var(--wp--preset--color--white); font-family: var(--wp--preset--font-family--serif); font-size: var(--wp--preset--font-size--x-large); font-weight: 700; line-height: 1.2; }
+.zoctech-section .bp-banner-title { margin: 0; color: var(--wp--preset--color--white); font-family: var(--wp--preset--font-family--serif); font-size: var(--wp--preset--font-size--x-large); font-weight: 700; line-height: 1.2; }
 
-.imet-section .bp-banner ul { margin: 0 0 var(--wp--preset--spacing--12); padding-left: var(--wp--preset--spacing--20); }
+.zoctech-section .bp-banner ul { margin: 0 0 var(--wp--preset--spacing--12); padding-left: var(--wp--preset--spacing--20); }
 
-.imet-section .bp-banner .wp-block-buttons { margin: 0; }
+.zoctech-section .bp-banner .wp-block-buttons { margin: 0; }
 
 /* Recommended reading (pattern blog-recommended): navy strip, the linked title, a thumbnail on the right. */
-.imet-section .bp-reading {
+.zoctech-section .bp-reading {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--214);
 	align-items: center;
@@ -546,22 +546,22 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	color: var(--wp--preset--color--white);
 }
 
-.imet-section .bp-reading-text { padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--20); }
+.zoctech-section .bp-reading-text { padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--20); }
 
-.imet-section .bp-reading-text p { margin: 0; }
+.zoctech-section .bp-reading-text p { margin: 0; }
 
-.imet-section .bp-reading-label { font-size: var(--wp--preset--font-size--large); font-weight: 500; }
+.zoctech-section .bp-reading-label { font-size: var(--wp--preset--font-size--large); font-weight: 500; }
 
-.imet-section .bp-reading-text p a { color: var(--wp--preset--color--white); font-style: italic; text-decoration: none; }
+.zoctech-section .bp-reading-text p a { color: var(--wp--preset--color--white); font-style: italic; text-decoration: none; }
 
-.imet-section .bp-reading-text p a:is(:hover, :focus-visible) { text-decoration: underline; }
+.zoctech-section .bp-reading-text p a:is(:hover, :focus-visible) { text-decoration: underline; }
 
-.imet-section .bp-reading-img { height: 100%; margin: 0; }
+.zoctech-section .bp-reading-img { height: 100%; margin: 0; }
 
-.imet-section .bp-reading-img img { width: 100%; height: 100%; object-fit: cover; }
+.zoctech-section .bp-reading-img img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Author box ---------- */
-.imet-section .bp-author {
+.zoctech-section .bp-author {
 	display: grid;
 	grid-template-areas: "avatar name linkedin bio" "avatar role linkedin bio";
 	grid-template-columns: auto minmax(0, var(--wp--custom--size--155)) auto minmax(0, 1fr);
@@ -573,26 +573,26 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	background: color-mix(in srgb, var(--wp--preset--color--sky) 55%, var(--wp--preset--color--white)); /* light blue (design) */
 }
 
-.imet-section .bp-author :is(.wp-block-post-author, .wp-block-post-author__content) { display: contents; }
+.zoctech-section .bp-author :is(.wp-block-post-author, .wp-block-post-author__content) { display: contents; }
 
-.imet-section .bp-author .wp-block-post-author__avatar { grid-area: avatar; margin: 0 var(--wp--preset--spacing--12) 0 0; }
+.zoctech-section .bp-author .wp-block-post-author__avatar { grid-area: avatar; margin: 0 var(--wp--preset--spacing--12) 0 0; }
 
-.imet-section .bp-author .wp-block-post-author__avatar img { width: var(--wp--custom--size--82); height: var(--wp--custom--size--82); object-fit: cover; }
+.zoctech-section .bp-author .wp-block-post-author__avatar img { width: var(--wp--custom--size--82); height: var(--wp--custom--size--82); object-fit: cover; }
 
-.imet-section .bp-author .wp-block-post-author__avatar img { border-radius: 50%; }
+.zoctech-section .bp-author .wp-block-post-author__avatar img { border-radius: 50%; }
 
 /* Name over the job title (AuthorProfile), both beside the photo; without a job title the name sits in the middle. */
-.imet-section .bp-author .wp-block-post-author__role { grid-area: role; align-self: start; margin: var(--wp--preset--spacing--4) 0 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--14); line-height: 1.4; }
+.zoctech-section .bp-author .wp-block-post-author__role { grid-area: role; align-self: start; margin: var(--wp--preset--spacing--4) 0 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--14); line-height: 1.4; }
 
-.imet-section .bp-author:has(.wp-block-post-author__role) .wp-block-post-author__name { grid-area: name; align-self: end; }
+.zoctech-section .bp-author:has(.wp-block-post-author__role) .wp-block-post-author__name { grid-area: name; align-self: end; }
 
-.imet-section .bp-author .wp-block-post-author__bio:empty { display: none; }
+.zoctech-section .bp-author .wp-block-post-author__bio:empty { display: none; }
 
-.imet-section .bp-author .wp-block-post-author__name { grid-area: name; grid-row: name-start / role-end; align-self: center; margin: 0; color: color-mix(in srgb, var(--wp--preset--color--blue) 65%, var(--wp--preset--color--navy)); font-family: var(--wp--preset--font-family--serif); font-size: var(--wp--preset--font-size--24); font-weight: 700; line-height: 1.2; }
+.zoctech-section .bp-author .wp-block-post-author__name { grid-area: name; grid-row: name-start / role-end; align-self: center; margin: 0; color: color-mix(in srgb, var(--wp--preset--color--blue) 65%, var(--wp--preset--color--navy)); font-family: var(--wp--preset--font-family--serif); font-size: var(--wp--preset--font-size--24); font-weight: 700; line-height: 1.2; }
 
-.imet-section .bp-author .wp-block-post-author__bio { grid-area: bio; margin: 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--normal); line-height: 1.45; }
+.zoctech-section .bp-author .wp-block-post-author__bio { grid-area: bio; margin: 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--normal); line-height: 1.45; }
 
-.imet-section .bp-author > p:has(.bp-author-linkedin) {
+.zoctech-section .bp-author > p:has(.bp-author-linkedin) {
 	grid-area: linkedin;
 	align-self: stretch;
 	display: flex;
@@ -603,9 +603,9 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 }
 
 /* The logo reads bottom to top, as in the design. */
-.imet-section .bp-author-linkedin { position: relative; width: var(--wp--custom--size--27); height: var(--wp--custom--size--110); }
+.zoctech-section .bp-author-linkedin { position: relative; width: var(--wp--custom--size--27); height: var(--wp--custom--size--110); }
 
-.imet-section .bp-author-linkedin img {
+.zoctech-section .bp-author-linkedin img {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -616,16 +616,16 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 }
 
 /* ---------- Related articles ---------- */
-.imet-section .bp-related { margin-top: var(--wp--preset--spacing--24); }
+.zoctech-section .bp-related { margin-top: var(--wp--preset--spacing--24); }
 
-.imet-section .bp-related:not(:has(.bp-rel-card)) { display: none; }
+.zoctech-section .bp-related:not(:has(.bp-rel-card)) { display: none; }
 
-.imet-section .bp-related h2 { margin: 0 0 var(--wp--preset--spacing--14); font-size: var(--wp--preset--font-size--card-title); font-weight: 700; }
+.zoctech-section .bp-related h2 { margin: 0 0 var(--wp--preset--spacing--14); font-size: var(--wp--preset--font-size--card-title); font-weight: 700; }
 
 /* Under the article and the sidebar (template), 916px wide: wider than the article column, as in the design. */
-.imet-section .bp-rel-grid.wp-block-post-template { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wp--preset--spacing--16); max-width: var(--wp--custom--size--916); margin: 0; padding: 0; list-style: none; }
+.zoctech-section .bp-rel-grid.wp-block-post-template { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wp--preset--spacing--16); max-width: var(--wp--custom--size--916); margin: 0; padding: 0; list-style: none; }
 
-.imet-section .bp-rel-card {
+.zoctech-section .bp-rel-card {
 	--edge: var(--wp--preset--color--green);
 	position: relative;
 	height: 100%;
@@ -637,11 +637,11 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	transition: transform var(--wp--custom--motion--fast) ease;
 }
 
-.imet-section .wp-block-post:nth-child(3n + 2) > .bp-rel-card { --edge: var(--wp--preset--color--blue); }
+.zoctech-section .wp-block-post:nth-child(3n + 2) > .bp-rel-card { --edge: var(--wp--preset--color--blue); }
 
-.imet-section .wp-block-post:nth-child(3n) > .bp-rel-card { --edge: var(--wp--preset--color--gold); }
+.zoctech-section .wp-block-post:nth-child(3n) > .bp-rel-card { --edge: var(--wp--preset--color--gold); }
 
-.imet-section .bp-rel-card::after {
+.zoctech-section .bp-rel-card::after {
 	content: "";
 	position: absolute;
 	top: var(--wp--preset--spacing--16);
@@ -651,70 +651,70 @@ body:has(.wp-site-blocks > header.is-hidden) .imet-section .bp-aside {
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-7 7 7-7 7' fill='none' stroke='%234a79fb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.imet-section .bp-rel-title { margin: 0; font-size: var(--wp--preset--font-size--medium); font-weight: 700; line-height: 1.35; }
+.zoctech-section .bp-rel-title { margin: 0; font-size: var(--wp--preset--font-size--medium); font-weight: 700; line-height: 1.35; }
 
-.imet-section .bp-rel-title a { color: var(--wp--preset--color--ink); text-decoration: none; }
+.zoctech-section .bp-rel-title a { color: var(--wp--preset--color--ink); text-decoration: none; }
 
 /* The title link covers the whole card. */
-.imet-section .bp-rel-title a::after { content: ""; position: absolute; inset: 0; }
+.zoctech-section .bp-rel-title a::after { content: ""; position: absolute; inset: 0; }
 
-.imet-section .bp-rel-card:hover { transform: translateY(calc(-1 * var(--wp--preset--spacing--3))); }
+.zoctech-section .bp-rel-card:hover { transform: translateY(calc(-1 * var(--wp--preset--spacing--3))); }
 
-.imet-section .bp-rel-title a:focus-visible { outline: none; }
+.zoctech-section .bp-rel-title a:focus-visible { outline: none; }
 
-.imet-section .bp-rel-card:has(a:focus-visible) { outline: var(--wp--custom--size--2) solid var(--wp--preset--color--gold); outline-offset: var(--wp--custom--size--2); }
+.zoctech-section .bp-rel-card:has(a:focus-visible) { outline: var(--wp--custom--size--2) solid var(--wp--preset--color--gold); outline-offset: var(--wp--custom--size--2); }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.imet-section .bp-rel-card { transition: none; }
+	.zoctech-section .bp-rel-card { transition: none; }
 
-	.imet-section .bp-rel-card:hover { transform: none; }
+	.zoctech-section .bp-rel-card:hover { transform: none; }
 }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1100px) {
 
-	.imet-section .bp-layout { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bp-layout { grid-template-columns: minmax(0, 1fr); }
 
-	.imet-section .bp-head:not(:has(.bp-cover)) { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bp-head:not(:has(.bp-cover)) { grid-template-columns: minmax(0, 1fr); }
 
 	/* One column: the table of contents moves above the article (at the end it would be no help), the advisor form
 	   follows the article. The sidebar wrappers step aside so their parts are items of the column. */
-	.imet-section :is(.bp-aside, .bp-sticky) { display: contents; }
+	.zoctech-section :is(.bp-aside, .bp-sticky) { display: contents; }
 
-	.imet-section .bp-layout > * { min-width: 0; }
+	.zoctech-section .bp-layout > * { min-width: 0; }
 
-	.imet-section .bp-toc { order: -1; }
+	.zoctech-section .bp-toc { order: -1; }
 
-	.imet-section .bp-layout .bl-form { order: 1; width: min(100%, var(--wp--custom--size--544)); box-sizing: border-box; }
+	.zoctech-section .bp-layout .bl-form { order: 1; width: min(100%, var(--wp--custom--size--544)); box-sizing: border-box; }
 
 	/* Beside the image the title column is narrow: byline, tags and share each get their own line. */
-	.imet-section .bp-head-text { grid-template-areas: "title" "byline" "tags" "share"; grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bp-head-text { grid-template-areas: "title" "byline" "tags" "share"; grid-template-columns: minmax(0, 1fr); }
 
-	.imet-section .bp-head-text .bp-share { flex-direction: row; justify-content: space-between; align-items: center; margin: var(--wp--preset--spacing--16) 0 0; padding-left: 0; }
+	.zoctech-section .bp-head-text .bp-share { flex-direction: row; justify-content: space-between; align-items: center; margin: var(--wp--preset--spacing--16) 0 0; padding-left: 0; }
 }
 
 @media (max-width: 900px) {
 
-	.imet-section .bp-head { grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--20); }
+	.zoctech-section .bp-head { grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--20); }
 
-	.imet-section .bp-author { grid-template-areas: "avatar name linkedin" "avatar role linkedin" "bio bio bio"; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto; }
+	.zoctech-section .bp-author { grid-template-areas: "avatar name linkedin" "avatar role linkedin" "bio bio bio"; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto; }
 
-	.imet-section .bp-author .wp-block-post-author__bio { margin-top: var(--wp--preset--spacing--12); }
+	.zoctech-section .bp-author .wp-block-post-author__bio { margin-top: var(--wp--preset--spacing--12); }
 
-	.imet-section .bp-rel-grid.wp-block-post-template { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bp-rel-grid.wp-block-post-template { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
 
-	.imet-section .bp-brand { font-size: var(--wp--preset--font-size--large); }
+	.zoctech-section .bp-brand { font-size: var(--wp--preset--font-size--large); }
 
-	.imet-section .bp-tldr ol,
-	.imet-section :is(.bp-cta-card, .bp-banner, .bp-reading) { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bp-tldr ol,
+	.zoctech-section :is(.bp-cta-card, .bp-banner, .bp-reading) { grid-template-columns: minmax(0, 1fr); }
 
-	.imet-section .bp-cta-img img { aspect-ratio: 4 / 3; }
+	.zoctech-section .bp-cta-img img { aspect-ratio: 4 / 3; }
 
-	.imet-section .bp-cta-courses .bp-cta-img img { aspect-ratio: 16 / 9; object-position: center 20%; }
+	.zoctech-section .bp-cta-courses .bp-cta-img img { aspect-ratio: 16 / 9; object-position: center 20%; }
 
-	.imet-section .bp-banner { padding: var(--wp--preset--spacing--20); }
+	.zoctech-section .bp-banner { padding: var(--wp--preset--spacing--20); }
 }

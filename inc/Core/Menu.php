@@ -2,12 +2,12 @@
 /**
  * Menu registration.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -35,18 +35,18 @@ class Menu implements Registrable {
 	public function register_menus(): void {
 		register_nav_menus(
 			[
-				'primary'            => esc_html__( 'Header menu', 'imet-theme' ),
-				'footer-main'        => esc_html__( 'Footer: Main Menu', 'imet-theme' ),
-				'footer-courses'     => esc_html__( 'Footer: Courses', 'imet-theme' ),
-				'footer-mba'         => esc_html__( 'Footer: Online Master’s (MBA)', 'imet-theme' ),
-				'footer-dba'         => esc_html__( 'Footer: Online Doctorate (DBA)', 'imet-theme' ),
-				'footer-usa'         => esc_html__( 'Footer: Doctorate Programs In USA', 'imet-theme' ),
-				'footer-uk'          => esc_html__( 'Footer: Doctorate Programs In UK', 'imet-theme' ),
-				'footer-canada'      => esc_html__( 'Footer: Doctorate Programs In Canada', 'imet-theme' ),
-				'footer-uae'         => esc_html__( 'Footer: Doctorate Programs In UAE', 'imet-theme' ),
-				'footer-west-africa' => esc_html__( 'Footer: Doctorate Programs In West Africa', 'imet-theme' ),
-				'footer-kenya'       => esc_html__( 'Footer: Doctorate Programs In Kenya', 'imet-theme' ),
-				'blog'               => esc_html__( 'Blog: Category bar (single articles)', 'imet-theme' ),
+				'primary'            => esc_html__( 'Header menu', 'zoctech' ),
+				'footer-main'        => esc_html__( 'Footer: Main Menu', 'zoctech' ),
+				'footer-courses'     => esc_html__( 'Footer: Courses', 'zoctech' ),
+				'footer-mba'         => esc_html__( 'Footer: Online Master’s (MBA)', 'zoctech' ),
+				'footer-dba'         => esc_html__( 'Footer: Online Doctorate (DBA)', 'zoctech' ),
+				'footer-usa'         => esc_html__( 'Footer: Doctorate Programs In USA', 'zoctech' ),
+				'footer-uk'          => esc_html__( 'Footer: Doctorate Programs In UK', 'zoctech' ),
+				'footer-canada'      => esc_html__( 'Footer: Doctorate Programs In Canada', 'zoctech' ),
+				'footer-uae'         => esc_html__( 'Footer: Doctorate Programs In UAE', 'zoctech' ),
+				'footer-west-africa' => esc_html__( 'Footer: Doctorate Programs In West Africa', 'zoctech' ),
+				'footer-kenya'       => esc_html__( 'Footer: Doctorate Programs In Kenya', 'zoctech' ),
+				'blog'               => esc_html__( 'Blog: Category bar (single articles)', 'zoctech' ),
 			]
 		);
 	}

@@ -1,9 +1,9 @@
-# ImetBlocktheme
+# Zoctech
 
-Block theme for **IMET Worldwide** (Online Doctorate DBA and Master's MBA pages). It holds the design system, the IMET
-section blocks (`imet/*`), the page patterns, the templates and every style. Functionality that must outlive the theme
+Block theme for **Zoctech** (Online Doctorate DBA and Master's MBA pages). It holds the design system, the Zoctech
+section blocks (`zoctech/*`), the page patterns, the templates and every style. Functionality that must outlive the theme
 (FAQ structured data, the migration command) lives in the companion plugin
-[`imet-core`](https://github.com/Anupkankale/imet-core).
+[`zoctech-core`](https://github.com/Anupkankale/imet-core).
 
 - **Author:** [Anup Kankale](https://anupkankale.com)
 - **Requires:** WordPress 6.6+, PHP 8.2+
@@ -18,9 +18,9 @@ linting (PHPCS, PHPStan, ESLint, Stylelint), the PHPUnit/Jest scaffolding, the C
 `rtCamp/wp-shared-workflows`) and the `inc/` class structure built on `rtcamp/wp-primitives`. Thanks to rtCamp for
 publishing it.
 
-Built on top of the starter for IMET:
+Built on top of the starter for Zoctech:
 
-- The IMET design system in `theme.json` and the 25 `imet/*` section blocks in `src/blocks/`.
+- The Zoctech design system in `theme.json` and the 25 `zoctech/*` section blocks in `src/blocks/`.
 - The page patterns: Home, MBA category, Location, DBA course, DBA landing, testimonials, video, 404 and others.
 - The Figma match and the phone and tablet layouts.
 - A header and footer editable from Menus and the block editor.
@@ -39,14 +39,14 @@ Third-party assets:
 | Path | What it is |
 | --- | --- |
 | `theme.json` | Every design token (colours, type, spacing, radius, shadow, widths). The single source. |
-| `src/blocks/` | The 25 `imet/*` section blocks (`block.json`, `index.js`, `style.scss`, `view.js`, `default.html`). |
-| `src/blocks-shared/` | Shared block code: `registerSectionBlock`, view helpers, the "IMET button" panel, base styles. |
+| `src/blocks/` | The 25 `zoctech/*` section blocks (`block.json`, `index.js`, `style.scss`, `view.js`, `default.html`). |
+| `src/blocks-shared/` | Shared block code: `registerSectionBlock`, view helpers, the "Zoctech button" panel, base styles. |
 | `src/css/`, `src/js/` | Theme-wide styles and scripts (design system, header, footer, breakpoints). |
 | `patterns/` | Page and section patterns (DBA category page, DBA course page, testimonials, video, footer…). |
 | `templates/`, `parts/` | Block templates and template parts (header, footer). |
 | `styles/blocks/` | Block style variations. |
-| `inc/` | PHP (`IMET\Theme\`): `Core/` (assets, menu, setup), `Modules/Blocks`, `Modules/Media`. |
-| `assets/images/imet/` | The design's images. |
+| `inc/` | PHP (`Zoctech\Theme\`): `Core/` (assets, menu, setup), `Modules/Blocks`, `Modules/Media`. |
+| `assets/images/zoctech/` | The design's images. |
 | `bin/` | `audit-tokens.js`, `verify-blocks.js`, `shoot.js`. |
 | `tests/` | PHPUnit (`tests/php`, mirrors `inc/`) and Jest (`tests/js`). |
 

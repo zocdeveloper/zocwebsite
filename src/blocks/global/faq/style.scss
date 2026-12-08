@@ -1,31 +1,31 @@
-/* IMET FAQ (imet/faq). Root element: .imet-section.faq
+/* Zoctech FAQ (zoctech/faq). Root element: .zoctech-section.faq
    Figma: centred header, a 984px list of questions with grey lines (no boxes), the first 5 shown and a
    "See More" button that shows the rest (view.js). */
-.imet-section.faq { padding: 36px 0 16px; }
+.zoctech-section.faq { padding: 36px 0 16px; }
 
-.imet-section.faq .imet-container.narrow { width: min(1060px, 100% - 40px); }
+.zoctech-section.faq .zoctech-container.narrow { width: min(1060px, 100% - 40px); }
 
-.imet-section .faq-eyebrow { --eyebrow-line: 202px; }
+.zoctech-section .faq-eyebrow { --eyebrow-line: 202px; }
 
-.imet-section.faq .title {
+.zoctech-section.faq .title {
 	margin-bottom: 9px;
 	font-size: clamp(1.625rem, 0.7321rem + 1.8601vw, 2.40625rem); /* 26px → 38.5px */
 	font-weight: 600;
 	line-height: 1.22;
 }
 
-.imet-section .faq-acc { display: grid; width: min(984px, 100%); margin-inline: auto; text-align: left; } /* questions and answers read from the left, also inside a centred header (UI review) */
+.zoctech-section .faq-acc { display: grid; width: min(984px, 100%); margin-inline: auto; text-align: left; } /* questions and answers read from the left, also inside a centred header (UI review) */
 
-.imet-section .faq-acc details { border-bottom: 1px solid #bdbdbd; }
+.zoctech-section .faq-acc details { border-bottom: 1px solid #bdbdbd; }
 
-.imet-section .faq-acc summary {
+.zoctech-section .faq-acc summary {
 	justify-content: space-between;
 	padding: 15.5px 10px 15.5px 0;
 	color: var(--navy);
 	font: 700 1rem/1.35 var(--head);
 }
 
-.imet-section .faq-acc summary::after {
+.zoctech-section .faq-acc summary::after {
 	content: "";
 	width: 14px;
 	height: 14px;
@@ -35,12 +35,12 @@
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.imet-section .faq-acc details[open]:not(.is-closing) summary::after { transform: rotate(180deg); }
+.zoctech-section .faq-acc details[open]:not(.is-closing) summary::after { transform: rotate(180deg); }
 
-.imet-section .faq-acc .acc-body { overflow: hidden; }
+.zoctech-section .faq-acc .acc-body { overflow: hidden; }
 
-.imet-section .faq-acc details[open] summary { padding-bottom: 9.5px; } /* question → answer spacing (was a negative margin) */
-.imet-section .faq-acc details p {
+.zoctech-section .faq-acc details[open] summary { padding-bottom: 9.5px; } /* question → answer spacing (was a negative margin) */
+.zoctech-section .faq-acc details p {
 	padding: 0 60px 14px 0;
 	color: var(--wp--preset--color--ink); /* answers in black (UI review) */
 	font-size: var(--wp--preset--font-size--small); /* 15px, was 13.5px (UI review) */
@@ -48,87 +48,87 @@
 }
 
 /* An answer saved as "centred" in the editor still lines up under its question. */
-.imet-section .faq-acc details :is(p, ul, ol, li).has-text-align-center,
-.imet-section .faq-acc details :is(p, ul, ol, li) { text-align: left; }
+.zoctech-section .faq-acc details :is(p, ul, ol, li).has-text-align-center,
+.zoctech-section .faq-acc details :is(p, ul, ol, li) { text-align: left; }
 
 /* First 5 questions; "See More" shows the rest */
 
 /* (front end only: the editor shows every question) */
-:where(body:not(.editor-styles-wrapper)) .imet-section.is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: none; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: none; }
 
 /* Without JavaScript every question shows, so the button has nothing to do. */
-:where(body:not(.editor-styles-wrapper)) .imet-section.faq:not(.is-enhanced) .faq-more { display: none; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.faq:not(.is-enhanced) .faq-more { display: none; }
 
-.imet-section .faq-more { margin-top: 36px; }
+.zoctech-section .faq-more { margin-top: 36px; }
 
-.imet-section .faq-more.is-hidden { display: none; }
+.zoctech-section .faq-more.is-hidden { display: none; }
 
 /* Style "Compact" (block style, e.g. the DBA Course Page): questions a short gap under the title, 14.5px answers on
    taller lines, a larger "See More" (Figma 1440 frame). Closed rows keep the same height. */
-.imet-section.faq.is-style-compact .title { margin-bottom: var(--wp--preset--spacing--16); } /* with the first row's own top padding, about 32px of room */
+.zoctech-section.faq.is-style-compact .title { margin-bottom: var(--wp--preset--spacing--16); } /* with the first row's own top padding, about 32px of room */
 
-.imet-section.faq.is-style-compact .faq-more { margin-top: 29px; }
+.zoctech-section.faq.is-style-compact .faq-more { margin-top: 29px; }
 
 @media (min-width: 641px) {
 
-	.imet-section.faq.is-style-compact { padding-bottom: 12px; }
+	.zoctech-section.faq.is-style-compact { padding-bottom: 12px; }
 }
 
-.imet-section.faq.is-style-compact .faq-acc details[open] summary { padding-bottom: 2px; }
+.zoctech-section.faq.is-style-compact .faq-acc details[open] summary { padding-bottom: 2px; }
 
-.imet-section.faq.is-style-compact .faq-acc details p { padding-bottom: 20px; font-size: var(--wp--preset--font-size--small); line-height: 1.65; } /* 15px, as every FAQ answer (UI review) */
+.zoctech-section.faq.is-style-compact .faq-acc details p { padding-bottom: 20px; font-size: var(--wp--preset--font-size--small); line-height: 1.65; } /* 15px, as every FAQ answer (UI review) */
 
-.imet-section.faq.is-style-compact .faq-more .wp-block-button__link { min-width: 171px; min-height: 56px; font-size: 1.125rem; }
+.zoctech-section.faq.is-style-compact .faq-more .wp-block-button__link { min-width: 171px; min-height: 56px; font-size: 1.125rem; }
 
 /* ---------- Style "Home" (block style, the Home page): every question shown (no "See More"), as grey rounded
    rows 10px apart in a 1040px column, 16px questions (Home page, 1440 frame). ---------- */
-.imet-section.faq.is-style-home { padding: 30px 0; }
+.zoctech-section.faq.is-style-home { padding: 30px 0; }
 
-.imet-section.faq.is-style-home .imet-container.narrow { width: min(1040px, 100% - 40px); }
+.zoctech-section.faq.is-style-home .zoctech-container.narrow { width: min(1040px, 100% - 40px); }
 
-.imet-section.faq.is-style-home .title { margin-bottom: 20px; font-size: 1.75rem; font-weight: 600; line-height: 1.43; }
+.zoctech-section.faq.is-style-home .title { margin-bottom: 20px; font-size: 1.75rem; font-weight: 600; line-height: 1.43; }
 
-.imet-section.faq.is-style-home .faq-acc { gap: 10px; width: 100%; }
+.zoctech-section.faq.is-style-home .faq-acc { gap: 10px; width: 100%; }
 
-:where(body:not(.editor-styles-wrapper)) .imet-section.faq.is-style-home .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: block; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.faq.is-style-home .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: block; }
 
-.imet-section.faq.is-style-home .faq-acc details { border-bottom: 0; border-radius: 10px; background: #f7f7f7; }
+.zoctech-section.faq.is-style-home .faq-acc details { border-bottom: 0; border-radius: 10px; background: #f7f7f7; }
 
-.imet-section.faq.is-style-home .faq-acc summary { padding: 16px; color: #000; font: 400 1rem/1.75 var(--head); }
+.zoctech-section.faq.is-style-home .faq-acc summary { padding: 16px; color: #000; font: 400 1rem/1.75 var(--head); }
 
-.imet-section.faq.is-style-home .faq-acc summary::after { width: 16px; height: 16px; align-self: center; }
+.zoctech-section.faq.is-style-home .faq-acc summary::after { width: 16px; height: 16px; align-self: center; }
 
-.imet-section.faq.is-style-home .faq-acc details[open] summary { padding-bottom: 0; }
+.zoctech-section.faq.is-style-home .faq-acc details[open] summary { padding-bottom: 0; }
 
-.imet-section.faq.is-style-home .faq-acc details p { padding: 8px 48px 16px 16px; color: #111; font-size: .9375rem; line-height: 1.7; }
+.zoctech-section.faq.is-style-home .faq-acc details p { padding: 8px 48px 16px 16px; color: #111; font-size: .9375rem; line-height: 1.7; }
 
-.imet-section.faq.is-style-home .faq-acc details ul { padding: 0 48px 16px 40px; list-style: disc; color: #111; font-size: .9375rem; line-height: 1.7; }
+.zoctech-section.faq.is-style-home .faq-acc details ul { padding: 0 48px 16px 40px; list-style: disc; color: #111; font-size: .9375rem; line-height: 1.7; }
 
 @media (max-width: 640px) {
 
-	.imet-section.faq.is-style-home { padding: 32px 0; }
+	.zoctech-section.faq.is-style-home { padding: 32px 0; }
 
-	.imet-section.faq.is-style-home .faq-acc summary { padding: 14px; font-size: .9375rem; line-height: 1.5; }
+	.zoctech-section.faq.is-style-home .faq-acc summary { padding: 14px; font-size: .9375rem; line-height: 1.5; }
 
-	.imet-section.faq.is-style-home .faq-acc details p { padding: 8px 14px 14px; }
+	.zoctech-section.faq.is-style-home .faq-acc details p { padding: 8px 14px 14px; }
 }
 
 /* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
 @media (max-width: 640px) {
 
-	.imet-section.faq { padding: 48px 0; }
+	.zoctech-section.faq { padding: 48px 0; }
 
-	.imet-section .faq-acc .acc-body { overflow: hidden; }
+	.zoctech-section .faq-acc .acc-body { overflow: hidden; }
 
-.imet-section .faq-acc details[open] summary { padding-bottom: 9.5px; } /* question → answer spacing (was a negative margin) */
-.imet-section .faq-acc details p { padding-right: 0; }
+.zoctech-section .faq-acc details[open] summary { padding-bottom: 9.5px; } /* question → answer spacing (was a negative margin) */
+.zoctech-section .faq-acc details p { padding-right: 0; }
 }
 
 /* ---------- The FAQ card (every FAQ section except the country pages' cards, .is-card) ----------
    On a light grey band: centred heading, "Other FAQs" links (FaqLinks.php), the questions as rounded
    cards with a round chevron (navy once open), the first 7 shown and View More / View Less (view.js). The questions
    and answers are the page's own Details blocks. */
-.imet-section.faq:not(.is-card) {
+.zoctech-section.faq:not(.is-card) {
 	--faq-navy: #141c3f;
 	--faq-navy-2: #232c5a;
 	--faq-gold: #c99a3b;
@@ -142,17 +142,17 @@
 	background: var(--faq-bg);
 }
 
-.imet-section.faq:not(.is-card) .sec-head { text-align: center; }
+.zoctech-section.faq:not(.is-card) .sec-head { text-align: center; }
 
-.imet-section.faq:not(.is-card) .title { margin: 14px 0 20px; color: var(--faq-ink); font-size: clamp(1.5rem, 3.4vw, 2.125rem); font-weight: 700; line-height: 1.2; }
+.zoctech-section.faq:not(.is-card) .title { margin: 14px 0 20px; color: var(--faq-ink); font-size: clamp(1.5rem, 3.4vw, 2.125rem); font-weight: 700; line-height: 1.2; }
 
 /* Other FAQs */
-.imet-section .faq-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 32px; }
+.zoctech-section .faq-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 32px; }
 
-.imet-section .faq-links-label { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; color: var(--faq-gold); font-family: var(--ui); font-size: 15px; font-weight: 600; }
+.zoctech-section .faq-links-label { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; color: var(--faq-gold); font-family: var(--ui); font-size: 15px; font-weight: 600; }
 
-.imet-section .faq-links-label::after,
-.imet-section .faq-links a::after {
+.zoctech-section .faq-links-label::after,
+.zoctech-section .faq-links a::after {
 	content: "";
 	flex-shrink: 0;
 	width: 16px;
@@ -163,7 +163,7 @@
 	transition: transform .2s;
 }
 
-.imet-section .faq-links a {
+.zoctech-section .faq-links a {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -179,21 +179,21 @@
 	transition: background-color .2s, color .2s, transform .2s;
 }
 
-.imet-section .faq-links a::after {
+.zoctech-section .faq-links a::after {
 	width: 14px;
 	height: 14px;
 	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E");
 	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E");
 }
 
-.imet-section .faq-links a:is(:hover, :focus-visible) { background: var(--faq-gold); color: #fff; transform: translateY(-1px); }
+.zoctech-section .faq-links a:is(:hover, :focus-visible) { background: var(--faq-gold); color: #fff; transform: translateY(-1px); }
 
-.imet-section .faq-links a:hover::after { transform: translate(2px, -2px); }
+.zoctech-section .faq-links a:hover::after { transform: translate(2px, -2px); }
 
 /* The questions */
-.imet-section.faq:not(.is-card) .faq-acc { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.zoctech-section.faq:not(.is-card) .faq-acc { display: flex; flex-direction: column; gap: 12px; width: 100%; }
 
-.imet-section.faq:not(.is-card) .faq-acc details {
+.zoctech-section.faq:not(.is-card) .faq-acc details {
 	overflow: hidden;
 	border: 1px solid var(--faq-line);
 	border-radius: 16px;
@@ -201,9 +201,9 @@
 	transition: border-color .2s, box-shadow .2s;
 }
 
-.imet-section.faq:not(.is-card) .faq-acc details[open]:not(.is-closing) { border-color: var(--faq-navy-2); box-shadow: 0 6px 18px rgb(20 28 63 / 8%); }
+.zoctech-section.faq:not(.is-card) .faq-acc details[open]:not(.is-closing) { border-color: var(--faq-navy-2); box-shadow: 0 6px 18px rgb(20 28 63 / 8%); }
 
-.imet-section.faq:not(.is-card) .faq-acc summary {
+.zoctech-section.faq:not(.is-card) .faq-acc summary {
 	align-items: center;
 	gap: 16px;
 	padding: 18px 22px;
@@ -211,12 +211,12 @@
 	font: 600 1rem/1.4 var(--ui);
 }
 
-.imet-section.faq:not(.is-card) .faq-acc details[open] summary { padding-bottom: 18px; }
+.zoctech-section.faq:not(.is-card) .faq-acc details[open] summary { padding-bottom: 18px; }
 
-.imet-section.faq:not(.is-card) .faq-acc summary:focus-visible { border-radius: 16px; outline: 3px solid rgb(201 154 59 / 50%); outline-offset: -3px; }
+.zoctech-section.faq:not(.is-card) .faq-acc summary:focus-visible { border-radius: 16px; outline: 3px solid rgb(201 154 59 / 50%); outline-offset: -3px; }
 
 /* The round chevron: grey with a navy arrow, navy with a white arrow once open */
-.imet-section.faq:not(.is-card) .faq-acc summary::after {
+.zoctech-section.faq:not(.is-card) .faq-acc summary::after {
 	width: 32px;
 	height: 32px;
 	align-self: center;
@@ -225,27 +225,27 @@
 	transition: transform .3s, background-color .2s;
 }
 
-.imet-section.faq:not(.is-card) .faq-acc details[open]:not(.is-closing) summary::after {
+.zoctech-section.faq:not(.is-card) .faq-acc details[open]:not(.is-closing) summary::after {
 	background: var(--faq-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 16px no-repeat;
 	transform: rotate(180deg);
 }
 
-.imet-section.faq:not(.is-card) .faq-acc details p { padding: 0 22px 20px; color: var(--faq-muted); font-size: 15px; line-height: 1.65; }
+.zoctech-section.faq:not(.is-card) .faq-acc details p { padding: 0 22px 20px; color: var(--faq-muted); font-size: 15px; line-height: 1.65; }
 
-.imet-section.faq:not(.is-card) .faq-acc details :is(ul, ol) { padding: 0 22px 20px 42px; color: var(--faq-muted); font-size: 15px; line-height: 1.65; }
+.zoctech-section.faq:not(.is-card) .faq-acc details :is(ul, ol) { padding: 0 22px 20px 42px; color: var(--faq-muted); font-size: 15px; line-height: 1.65; }
 
-.imet-section.faq:not(.is-card) .faq-acc details :is(ul, ol) + p,
-.imet-section.faq:not(.is-card) .faq-acc details p + :is(ul, ol) { margin-top: -8px; }
+.zoctech-section.faq:not(.is-card) .faq-acc details :is(ul, ol) + p,
+.zoctech-section.faq:not(.is-card) .faq-acc details p + :is(ul, ol) { margin-top: -8px; }
 
 /* First 7 questions (the rest after View More) */
-:where(body:not(.editor-styles-wrapper)) .imet-section.faq:not(.is-card).is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: block; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.faq:not(.is-card).is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: block; }
 
-:where(body:not(.editor-styles-wrapper)) .imet-section.faq:not(.is-card).is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+8) { display: none; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.faq:not(.is-card).is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+8) { display: none; }
 
 /* View More / View Less: a navy pill with a chevron that turns over once expanded */
-.imet-section.faq:not(.is-card) .faq-more { justify-content: center; margin-top: 28px; }
+.zoctech-section.faq:not(.is-card) .faq-more { justify-content: center; margin-top: 28px; }
 
-.imet-section.faq:not(.is-card) .faq-more .wp-block-button__link {
+.zoctech-section.faq:not(.is-card) .faq-more .wp-block-button__link {
 	min-width: 0;
 	min-height: 0;
 	padding: 14px 30px;
@@ -256,27 +256,27 @@
 	font: 600 15px/1 var(--ui);
 }
 
-.imet-section.faq:not(.is-card) .faq-more .wp-block-button__link:is(:hover, :focus-visible) { background: var(--faq-navy-2); transform: translateY(-1px); }
+.zoctech-section.faq:not(.is-card) .faq-more .wp-block-button__link:is(:hover, :focus-visible) { background: var(--faq-navy-2); transform: translateY(-1px); }
 
-.imet-section.faq:not(.is-card) .faq-more .wp-block-button__link::before {
+.zoctech-section.faq:not(.is-card) .faq-more .wp-block-button__link::before {
 	-webkit-mask-image: var(--faq-chevron);
 	mask-image: var(--faq-chevron);
 	transition: transform .3s;
 }
 
-.imet-section.faq:not(.is-card) .faq-more .wp-block-button__link:is(:hover, :focus-visible)::before { transform: none; }
+.zoctech-section.faq:not(.is-card) .faq-more .wp-block-button__link:is(:hover, :focus-visible)::before { transform: none; }
 
-.imet-section.faq:not(.is-card) .faq-more .wp-block-button__link[aria-expanded="true"]::before { transform: rotate(180deg); }
+.zoctech-section.faq:not(.is-card) .faq-more .wp-block-button__link[aria-expanded="true"]::before { transform: rotate(180deg); }
 
 @media (max-width: 640px) {
 
-	.imet-section.faq:not(.is-card) { padding: 32px 0; }
+	.zoctech-section.faq:not(.is-card) { padding: 32px 0; }
 
-	.imet-section .faq-links-label { justify-content: center; width: 100%; }
+	.zoctech-section .faq-links-label { justify-content: center; width: 100%; }
 
-	.imet-section.faq:not(.is-card) .faq-acc summary { padding: 16px; font-size: 15px; }
+	.zoctech-section.faq:not(.is-card) .faq-acc summary { padding: 16px; font-size: 15px; }
 
-	.imet-section.faq:not(.is-card) .faq-acc details p { padding: 0 16px 18px; }
+	.zoctech-section.faq:not(.is-card) .faq-acc details p { padding: 0 16px 18px; }
 
-	.imet-section.faq:not(.is-card) .faq-acc details :is(ul, ol) { padding: 0 16px 18px 36px; }
+	.zoctech-section.faq:not(.is-card) .faq-acc details :is(ul, ol) { padding: 0 16px 18px 36px; }
 }

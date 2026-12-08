@@ -16,8 +16,8 @@ Two repositories deploy to the same WordPress site, each with its own copy of th
 
 | Repository | Deploys to |
 | --- | --- |
-| `Anupkankale/imet-theme` | `wp-content/themes/imet-theme/` |
-| `Anupkankale/imet-core` | `wp-content/plugins/imet-core/` |
+| `Anupkankale/zoctech` | `wp-content/themes/zoctech/` |
+| `Anupkankale/zoctech-core` | `wp-content/plugins/zoctech-core/` |
 
 Do every step below **once per repository** (the secrets have the same names; the values are the same too if both repos
 deploy to the same server). If both change in one release, **deploy the theme first, then the plugin**.
@@ -46,18 +46,18 @@ put back automatically. It only ever touches its own folder, never `wp-content` 
 ## b. Laptop: create a dedicated deploy key
 
 ```bash
-ssh-keygen -t ed25519 -C "github-deploy-imet" -f ~/.ssh/imet_deploy -N ""
+ssh-keygen -t ed25519 -C "github-deploy-zoctech" -f ~/.ssh/zoctech_deploy -N ""
 ```
 
-This makes `~/.ssh/imet_deploy` (private: keep it secret) and `~/.ssh/imet_deploy.pub` (public). `-N ""` means no passphrase, which a
+This makes `~/.ssh/zoctech_deploy` (private: keep it secret) and `~/.ssh/zoctech_deploy.pub` (public). `-N ""` means no passphrase, which a
 CI job needs; that is why the key is dedicated to this one purpose and can be revoked on its own.
 
-Add the **public** key: `cat ~/.ssh/imet_deploy.pub`, copy the line, then hPanel → **SSH Access → SSH keys** (add key) and paste it.
+Add the **public** key: `cat ~/.ssh/zoctech_deploy.pub`, copy the line, then hPanel → **SSH Access → SSH keys** (add key) and paste it.
 
 ## c. Test the login and collect the values
 
 ```bash
-ssh -i ~/.ssh/imet_deploy -p 65002 u123456789@YOUR_HOST       # should log in with no password prompt
+ssh -i ~/.ssh/zoctech_deploy -p 65002 u123456789@YOUR_HOST       # should log in with no password prompt
 pwd                                                            # your home folder, e.g. /home/u123456789
 ls ~/domains                                                   # your sites
 cd ~/domains/YOUR_DOMAIN/public_html && pwd                    # this is WP_PATH
@@ -99,7 +99,7 @@ staging URL as the **staging** `SITE_URL`. Production later uses the live site's
    | `SSH_HOST` | host from step a |
    | `SSH_PORT` | `65002` (or what hPanel shows) |
    | `SSH_USER` | `u123456789` |
-   | `SSH_KEY` | the full contents of `~/.ssh/imet_deploy` (including the BEGIN/END lines) |
+   | `SSH_KEY` | the full contents of `~/.ssh/zoctech_deploy` (including the BEGIN/END lines) |
    | `SSH_KNOWN_HOSTS` | output of `ssh-keyscan` from step c |
    | `WP_PATH` | that environment's `public_html` path (step c/d) |
 
@@ -113,7 +113,7 @@ staging URL as the **staging** `SITE_URL`. Production later uses the live site's
 ## f. First deploy
 
 1. Merge a pull request into `develop`. Watch **Actions → Deploy**. It builds, uploads and runs the smoke test against `SITE_URL`.
-2. Log in to the staging wp-admin once: **Appearance → Themes → activate IMET theme**, and **Plugins → activate IMET Core**.
+2. Log in to the staging wp-admin once: **Appearance → Themes → activate Zoctech theme**, and **Plugins → activate Zoctech Core**.
    (Deploys never activate anything.)
 3. When staging looks right, open a pull request `develop → main`. Production stays skipped until `PRODUCTION_ENABLED=true`.
 4. Cutover day: set `PRODUCTION_ENABLED` to `true`, merge to `main`, approve the deployment, then activate the theme and plugin on
@@ -129,7 +129,7 @@ also keeps one hidden `.<name>.previous` folder for a quick manual restore over 
 
 ```bash
 cd ~/domains/YOUR_DOMAIN/public_html/wp-content/themes
-mv imet-theme imet-theme.broken && mv .imet-theme.previous imet-theme && rm -rf imet-theme.broken
+mv zoctech zoctech.broken && mv .zoctech.previous zoctech && rm -rf zoctech.broken
 ```
 
 ## h. Rules

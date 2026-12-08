@@ -1,6 +1,6 @@
-# ImetBlocktheme
+# Zoctech
 
-Developer documentation for the IMET block theme: setup, local development, the design system, assets and deployment.
+Developer documentation for the Zoctech block theme: setup, local development, the design system, assets and deployment.
 Start with [Getting Started](getting-started.md).
 
 | I want to…                         | Read                                      |

@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap file
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );

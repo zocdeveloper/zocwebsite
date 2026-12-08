@@ -1,23 +1,23 @@
 <?php
 /**
  * Title: Career Table
- * Slug: imet-theme/career-table
+ * Slug: zoctech/career-table
  * Description: "Achieve Global Recognition with an Online DBA": the career outcomes table. The source of the synced pattern "Career Table" (Patterns > My patterns), which the theme creates once; edit that one and it changes on every page. Hidden from the inserter so no unsynced copy is added by mistake.
- * Categories: imet-sections
- * Keywords: imet, section, shared
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section, shared
  * Inserter: no
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:imet/career-table {"align":"full","className":"is-four"} -->
-<section class="wp-block-imet-career-table alignfull is-four imet-section section career"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<!-- wp:zoctech/career-table {"align":"full","className":"is-four"} -->
+<section class="wp-block-zoctech-career-table alignfull is-four zoctech-section section career"><!-- wp:group {"className":"zoctech-container","layout":{"type":"default"}} -->
+<div class="wp-block-group zoctech-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
 <p class="eyebrow-line">Executive Excellence &amp; Global Recognition</p>
 <!-- /wp:paragraph -->
@@ -121,4 +121,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
-<!-- /wp:imet/career-table -->
+<!-- /wp:zoctech/career-table -->

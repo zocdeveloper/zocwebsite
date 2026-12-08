@@ -1,12 +1,12 @@
 # Local development
 
-This guide covers day-to-day work on the theme: running WordPress locally, editing source and seeing the result, checking a change, and building for delivery. Start here after [Getting Started](getting-started.md). Commands run from the theme directory; examples assume the folder is `imet-theme`.
+This guide covers day-to-day work on the theme: running WordPress locally, editing source and seeing the result, checking a change, and building for delivery. Start here after [Getting Started](getting-started.md). Commands run from the theme directory; examples assume the folder is `zoctech`.
 
 ## Start and stop WordPress
 
 ```bash
 npm run wp-env start
-npm run wp-env run cli -- wp theme activate imet-theme
+npm run wp-env run cli -- wp theme activate zoctech
 ```
 
 The development site is `http://localhost:5890`. PHP tests use a separate environment, defined in `.wp-env.tests.json`, on `http://localhost:5891` with its own database; `npm run test:php` starts it when needed. Activation uses the mounted **folder name**, not the theme display name or text domain. When you finish, stop the environments with:
@@ -75,7 +75,7 @@ npm run test:js -- --runInBand --watch=false tests/js/webpack-config.test.js
 Use PHP compatible with the project's installed checks (PHP 8.2 is the wp-env baseline). To run PHPCS in that container instead:
 
 ```bash
-npm run wp-env -- run cli --env-cwd=/var/www/html/wp-content/themes/imet-theme -- vendor/bin/phpcs
+npm run wp-env -- run cli --env-cwd=/var/www/html/wp-content/themes/zoctech -- vendor/bin/phpcs
 ```
 
 The theme's PHP test command runs inside the test environment's `cli` container; its pretest hook starts that environment and installs Composer dependencies there without scripts. The test environment has `WP_DEBUG` on, which the logger tests need.
@@ -87,7 +87,7 @@ npm run test:php
 For a focused PHP test:
 
 ```bash
-npm run wp-env -- run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/imet-theme -- vendor/bin/phpunit --filter MenuTest
+npm run wp-env -- run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/zoctech -- vendor/bin/phpunit --filter MenuTest
 ```
 
 Replace `MenuTest` with the test you are working on. Keep smoke projects outside this repository so Jest does not discover another project's tests.

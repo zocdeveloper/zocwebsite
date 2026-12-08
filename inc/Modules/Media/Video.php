@@ -2,12 +2,12 @@
 /**
  * YouTube thumbnails for the video gallery, served from this site.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Media;
+namespace Zoctech\Theme\Modules\Media;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -15,7 +15,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class Video
  *
  * An Image block with the class "yt-auto" that links to a YouTube video shows that video's thumbnail, so editors only
- * paste the link (IMET Video gallery). Without a YouTube link, or without "yt-auto", the image chosen in the editor is
+ * paste the link (Zoctech Video gallery). Without a YouTube link, or without "yt-auto", the image chosen in the editor is
  * shown.
  *
  * Visitors' browsers never contact YouTube for a thumbnail (privacy, GDPR): the thumbnail is downloaded once into the
@@ -30,17 +30,17 @@ class Video implements Registrable {
 	/**
 	 * Option holding the downloaded thumbnails: "<video id>-<size>" => url, width, height (or a failed-at time).
 	 */
-	public const OPTION = 'imet_youtube_thumbnails';
+	public const OPTION = 'zoctech_youtube_thumbnails';
 
 	/**
 	 * Cron hook that downloads one thumbnail.
 	 */
-	public const CRON_HOOK = 'imet_fetch_youtube_thumbnail';
+	public const CRON_HOOK = 'zoctech_fetch_youtube_thumbnail';
 
 	/**
 	 * Option holding the thumbnails still to download: "<video id>-<size>" => [ id, size ].
 	 */
-	public const PENDING_OPTION = 'imet_youtube_thumbnails_pending';
+	public const PENDING_OPTION = 'zoctech_youtube_thumbnails_pending';
 
 	/**
 	 * Thumbnails downloaded per wp-admin page load, so the admin never slows down much.

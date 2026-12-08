@@ -1,13 +1,13 @@
 <?php
 /**
  * Title: Scrolling section
- * Slug: imet-theme/scrolling-section
+ * Slug: zoctech/scrolling-section
  * Description: A gradient band with a row of link cards that scrolls sideways (4 per view on desktop, 2 on phones).
- * Categories: imet-sections
- * Keywords: imet, section
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,8 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <!-- wp:group {"align":"full","className":"is-style-group-band-gradient","layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}} -->
 <div class="wp-block-group alignfull is-style-group-band-gradient">
-<!-- wp:group {"className":"imet-section-head","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--content-size)"}} -->
-<div class="wp-block-group imet-section-head">
+<!-- wp:group {"className":"zoctech-section-head","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--content-size)"}} -->
+<div class="wp-block-group zoctech-section-head">
 <!-- wp:paragraph {"className":"is-style-paragraph-eyebrow"} -->
 <p class="is-style-paragraph-eyebrow">Eyebrow</p>
 <!-- /wp:paragraph -->

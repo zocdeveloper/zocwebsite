@@ -2,14 +2,14 @@
 /**
  * Tests for NavWalker.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Tests\Modules\Menus;
+namespace Zoctech\Theme\Tests\Modules\Menus;
 
-use IMET\Theme\Modules\Menus\NavWalker;
+use Zoctech\Theme\Modules\Menus\NavWalker;
 use WP_UnitTestCase;
 
 /**

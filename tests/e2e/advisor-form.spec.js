@@ -14,17 +14,17 @@ for (const path of [
 	}) => {
 		await page.goto(path);
 
-		const form = page.locator('form.imet-advisor-form__form').first();
+		const form = page.locator('form.zoctech-advisor-form__form').first();
 		await form.scrollIntoViewIfNeeded();
 		await expect(form).toBeVisible();
 
-		for (const name of ['imet_name', 'imet_phone', 'imet_email']) {
+		for (const name of ['zoctech_name', 'zoctech_phone', 'zoctech_email']) {
 			await expect(form.locator(`[name="${name}"]`)).toBeVisible();
 		}
 
 		// The honeypot is there but hidden from people: a clipped 1px box, out of the accessibility tree.
-		const honeypot = form.locator('.imet-advisor-form__hp');
-		await expect(honeypot.locator('[name="imet_website"]')).toHaveCount(1);
+		const honeypot = form.locator('.zoctech-advisor-form__hp');
+		await expect(honeypot.locator('[name="zoctech_website"]')).toHaveCount(1);
 		await expect(honeypot).toHaveAttribute('aria-hidden', 'true');
 		const box = await honeypot.boundingBox();
 		expect(box.width <= 1 && box.height <= 1).toBe(true);
@@ -36,7 +36,7 @@ for (const path of [
 		await expect(page).toHaveURL(url);
 		expect(
 			await form
-				.locator('[name="imet_name"]')
+				.locator('[name="zoctech_name"]')
 				.evaluate((input) => input.validity.valid)
 		).toBe(false);
 	});

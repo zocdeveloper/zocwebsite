@@ -1,10 +1,10 @@
-/* Blog Page (pattern imet-theme/blog-page, also the posts page template). Every rule is scoped to the page's own bl-*
+/* Blog Page (pattern zoctech/blog-page, also the posts page template). Every rule is scoped to the page's own bl-*
    section classes: .bl-hero (photo with a light wash, breadcrumbs, title, the latest article button) and .bl-main
    (Doctorate / MBA tabs over three-column article cards, beside the advisor form, search and tags; tabs in the blank
    section's view.js). Tokens only. */
 
 /* ---------- Hero ---------- */
-.imet-section.bl-hero {
+.zoctech-section.bl-hero {
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
@@ -15,11 +15,11 @@
 /* The photo sits behind a white wash so the dark text reads on any picture. As the page's first section the hero has a
    transparent top border that clears the floating header (_header-footer.scss); photo and wash reach up through it,
    so the picture runs behind the header as in the design. */
-.imet-section .bl-hero-bg { position: absolute; inset: calc(-1 * var(--wp--custom--header--clearance)) 0 0; z-index: -2; margin: 0; }
+.zoctech-section .bl-hero-bg { position: absolute; inset: calc(-1 * var(--wp--custom--header--clearance)) 0 0; z-index: -2; margin: 0; }
 
-.imet-section .bl-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; } /* keeps both faces in view */
+.zoctech-section .bl-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; } /* keeps both faces in view */
 
-.imet-section.bl-hero::before {
+.zoctech-section.bl-hero::before {
 	content: "";
 	position: absolute;
 	inset: calc(-1 * var(--wp--custom--header--clearance)) 0 0;
@@ -32,17 +32,17 @@
 		linear-gradient(90deg, rgb(255 230 186 / 0.72), rgb(251 230 192 / 0.62) 35%, rgb(209 233 249 / 0.62) 68%, rgb(204 233 255 / 0.55)); /* token-ok: design wash (#FFE6BA, #FBE6C0, #D1E9F9, #CCE9FF) */
 }
 
-.imet-section .bl-hero-text { text-align: center; }
+.zoctech-section .bl-hero-text { text-align: center; }
 
-.imet-section .bl-crumbs { margin: 0 0 var(--wp--preset--spacing--10); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--medium); text-align: left; }
+.zoctech-section .bl-crumbs { margin: 0 0 var(--wp--preset--spacing--10); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--medium); text-align: left; }
 
-.imet-section .bl-crumbs a { color: inherit; text-decoration: none; }
+.zoctech-section .bl-crumbs a { color: inherit; text-decoration: none; }
 
-.imet-section .bl-crumbs a:hover { text-decoration: underline; }
+.zoctech-section .bl-crumbs a:hover { text-decoration: underline; }
 
-.imet-section.bl-hero .eyebrow-line { color: var(--wp--preset--color--navy); }
+.zoctech-section.bl-hero .eyebrow-line { color: var(--wp--preset--color--navy); }
 
-.imet-section.bl-hero h1 {
+.zoctech-section.bl-hero h1 {
 	margin: var(--wp--custom--eyebrow--gap) auto 0;
 	color: var(--wp--preset--color--ink);
 	font-size: var(--wp--preset--font-size--xx-large); /* 38px, one line on desktop as in the design */
@@ -50,7 +50,7 @@
 	line-height: 1.2;
 }
 
-.imet-section .bl-lead {
+.zoctech-section .bl-lead {
 	max-width: var(--wp--custom--size--826);
 	margin: var(--wp--preset--spacing--16) auto 0;
 	color: var(--wp--preset--color--ink);
@@ -59,11 +59,11 @@
 }
 
 /* "Read Latest Article": the newest post's read-more link, as a navy button with a gold arrow. */
-.imet-section .bl-latest { margin-top: var(--wp--preset--spacing--34); }
+.zoctech-section .bl-latest { margin-top: var(--wp--preset--spacing--34); }
 
-.imet-section .bl-latest .wp-block-post-template { margin: 0; padding: 0; list-style: none; }
+.zoctech-section .bl-latest .wp-block-post-template { margin: 0; padding: 0; list-style: none; }
 
-.imet-section .bl-latest-btn {
+.zoctech-section .bl-latest-btn {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--wp--preset--spacing--10);
@@ -77,40 +77,40 @@
 	text-decoration: none;
 }
 
-.imet-section .bl-latest-btn::after { content: "↗"; color: var(--wp--preset--color--gold); }
+.zoctech-section .bl-latest-btn::after { content: "↗"; color: var(--wp--preset--color--gold); }
 
-.imet-section .bl-latest-btn:is(:hover, :focus-visible) { background: var(--wp--preset--color--navy-deep); }
+.zoctech-section .bl-latest-btn:is(:hover, :focus-visible) { background: var(--wp--preset--color--navy-deep); }
 
 /* ---------- Articles and sidebar ---------- */
 
 /* The Blog page's columns run 1102px wide like the blog article's (design): breadcrumbs, cards and sidebar line up with
    the header's logo and Contact button. Only this page (its latest-article hero, its tab panels): the pages built on
    the same layout keep 1200px. */
-.imet-section.bl-hero:has(.bl-latest) .imet-container,
-.imet-section.bl-main:has(.bl-panel) .imet-container { width: min(var(--wp--custom--size--1102), 100% - 2 * var(--wp--preset--spacing--20)); }
+.zoctech-section.bl-hero:has(.bl-latest) .zoctech-container,
+.zoctech-section.bl-main:has(.bl-panel) .zoctech-container { width: min(var(--wp--custom--size--1102), 100% - 2 * var(--wp--preset--spacing--20)); }
 
 /* Desktop only: this rule is more specific than the one-column layout below 1100px (Tablet and phone, below), so without
    the query it kept the 313px sidebar on phones and squeezed the articles into a strip a few pixels wide. */
 @media (min-width: 1101px) {
 
-	.imet-section.bl-main:has(.bl-panel) .bl-layout { grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--313); gap: var(--wp--preset--spacing--26); }
+	.zoctech-section.bl-main:has(.bl-panel) .bl-layout { grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--313); gap: var(--wp--preset--spacing--26); }
 }
 
-.imet-section.bl-main { padding-block: var(--wp--preset--spacing--24) var(--wp--preset--spacing--54); background: var(--wp--preset--color--card); }
+.zoctech-section.bl-main { padding-block: var(--wp--preset--spacing--24) var(--wp--preset--spacing--54); background: var(--wp--preset--color--card); }
 
 /* Same, when the pattern is on a page (the page rhythm would give it 40px above). */
-:is(.wp-block-post-content, .imet-page-content):not(:has(> .imet-section.hero.is-style-home)) > .imet-section.bl-main { padding-top: var(--wp--preset--spacing--24); }
+:is(.wp-block-post-content, .zoctech-page-content):not(:has(> .zoctech-section.hero.is-style-home)) > .zoctech-section.bl-main { padding-top: var(--wp--preset--spacing--24); }
 
-.imet-section .bl-layout {
+.zoctech-section .bl-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--334);
 	gap: var(--wp--preset--spacing--30);
 	align-items: start;
 }
 
-.imet-section .bl-tabs { justify-content: center; gap: var(--wp--preset--spacing--10); margin-bottom: var(--wp--preset--spacing--30); }
+.zoctech-section .bl-tabs { justify-content: center; gap: var(--wp--preset--spacing--10); margin-bottom: var(--wp--preset--spacing--30); }
 
-.imet-section.bl-main .bl-tabs .wp-block-button__link {
+.zoctech-section.bl-main .bl-tabs .wp-block-button__link {
 	min-width: var(--wp--custom--size--135);
 	min-height: 0;
 	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--24);
@@ -123,13 +123,13 @@
 	line-height: 1.3;
 }
 
-.imet-section.bl-main .bl-tabs .is-active .wp-block-button__link { background: var(--wp--preset--color--navy); color: var(--wp--preset--color--white); }
+.zoctech-section.bl-main .bl-tabs .is-active .wp-block-button__link { background: var(--wp--preset--color--navy); color: var(--wp--preset--color--white); }
 
-.imet-section .bl-panel[hidden] { display: none; }
+.zoctech-section .bl-panel[hidden] { display: none; }
 
-.imet-section .bl-query .wp-block-post-template.bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wp--preset--spacing--9); margin: 0; padding: 0; }
+.zoctech-section .bl-query .wp-block-post-template.bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wp--preset--spacing--9); margin: 0; padding: 0; }
 
-.imet-section .bl-card {
+.zoctech-section .bl-card {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
@@ -141,24 +141,24 @@
 	background: var(--wp--preset--color--white);
 }
 
-.imet-section .bl-img { margin: 0; }
+.zoctech-section .bl-img { margin: 0; }
 
-.imet-section .bl-img img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
+.zoctech-section .bl-img img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
 
-.imet-section .bl-cats { margin: var(--wp--preset--spacing--12) var(--wp--preset--spacing--12) 0; color: var(--wp--preset--color--gold); font-size: var(--wp--preset--font-size--small); }
+.zoctech-section .bl-cats { margin: var(--wp--preset--spacing--12) var(--wp--preset--spacing--12) 0; color: var(--wp--preset--color--gold); font-size: var(--wp--preset--font-size--small); }
 
-.imet-section .bl-cats a { color: inherit; text-decoration: none; }
+.zoctech-section .bl-cats a { color: inherit; text-decoration: none; }
 
-.imet-section .bl-title { margin: var(--wp--preset--spacing--4) var(--wp--preset--spacing--12) 0; font-size: var(--wp--preset--font-size--body); font-weight: 700; line-height: 1.45; } /* 17px, about three lines (design) */
+.zoctech-section .bl-title { margin: var(--wp--preset--spacing--4) var(--wp--preset--spacing--12) 0; font-size: var(--wp--preset--font-size--body); font-weight: 700; line-height: 1.45; } /* 17px, about three lines (design) */
 
-.imet-section .bl-title a { color: var(--wp--preset--color--ink); text-decoration: none; }
+.zoctech-section .bl-title a { color: var(--wp--preset--color--ink); text-decoration: none; }
 
-.imet-section .bl-title a:hover { color: var(--wp--preset--color--navy); text-decoration: underline; }
+.zoctech-section .bl-title a:hover { color: var(--wp--preset--color--navy); text-decoration: underline; }
 
 /* Short excerpt (UI review: less text than the default), two lines at most. */
-.imet-section .bl-excerpt { margin: var(--wp--preset--spacing--8) var(--wp--preset--spacing--12) 0; padding-bottom: var(--wp--preset--spacing--10); border-bottom: 1px solid var(--wp--preset--color--line); }
+.zoctech-section .bl-excerpt { margin: var(--wp--preset--spacing--8) var(--wp--preset--spacing--12) 0; padding-bottom: var(--wp--preset--spacing--10); border-bottom: 1px solid var(--wp--preset--color--line); }
 
-.imet-section .bl-excerpt .wp-block-post-excerpt__excerpt {
+.zoctech-section .bl-excerpt .wp-block-post-excerpt__excerpt {
 	display: -webkit-box;
 	overflow: hidden;
 	margin: 0;
@@ -169,7 +169,7 @@
 	-webkit-box-orient: vertical;
 }
 
-.imet-section .bl-read {
+.zoctech-section .bl-read {
 	align-self: flex-end;
 	margin: auto var(--wp--preset--spacing--12) 0;
 	padding-top: var(--wp--preset--spacing--10);
@@ -179,22 +179,22 @@
 	text-decoration: underline;
 }
 
-.imet-section .bl-empty { padding: var(--wp--preset--spacing--40) 0; color: var(--wp--preset--color--muted); text-align: center; }
+.zoctech-section .bl-empty { padding: var(--wp--preset--spacing--40) 0; color: var(--wp--preset--color--muted); text-align: center; }
 
-.imet-section .bl-more { justify-content: center; margin-top: var(--wp--preset--spacing--32); }
+.zoctech-section .bl-more { justify-content: center; margin-top: var(--wp--preset--spacing--32); }
 
 /* Sidebar: the advisor form in an outlined card, then search and tags. */
-.imet-section .bl-aside { display: flex; flex-direction: column; gap: var(--wp--preset--spacing--32); }
+.zoctech-section .bl-aside { display: flex; flex-direction: column; gap: var(--wp--preset--spacing--32); }
 
 /* The sidebar (advisor form, search, tags) stays in view while the articles scroll, just below the floating header.
    It is never cut or scrolled inside: on a screen shorter than the sidebar its last tags come into view at the end of
    the articles. Desktop only: below 1100px it sits under the articles. */
 @media (min-width: 1101px) {
 
-	.imet-section .bl-aside { position: sticky; top: var(--wp--custom--header--main-clearance); }
+	.zoctech-section .bl-aside { position: sticky; top: var(--wp--custom--header--main-clearance); }
 }
 
-.imet-section .bl-form {
+.zoctech-section .bl-form {
 	padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--16) var(--wp--preset--spacing--20);
 	border: var(--wp--custom--size--2) solid var(--wp--preset--color--ink);
 	border-radius: var(--wp--preset--border-radius--16);
@@ -202,9 +202,9 @@
 	box-shadow: var(--wp--preset--shadow--soft);
 }
 
-.imet-section .bl-form h2 { margin: 0 0 var(--wp--preset--spacing--12); color: var(--wp--preset--color--navy); font-size: var(--wp--preset--font-size--body); font-weight: 700; text-align: center; }
+.zoctech-section .bl-form h2 { margin: 0 0 var(--wp--preset--spacing--12); color: var(--wp--preset--color--navy); font-size: var(--wp--preset--font-size--body); font-weight: 700; text-align: center; }
 
-.imet-section .bl-hub h3 {
+.zoctech-section .bl-hub h3 {
 	margin: 0 0 var(--wp--preset--spacing--12);
 	padding-bottom: var(--wp--preset--spacing--10);
 	border-bottom: 1px solid var(--wp--preset--color--line);
@@ -215,7 +215,7 @@
 }
 
 /* Search: a plain field with the magnifier on the left (the search button, moved before the field). */
-.imet-section .bl-search .wp-block-search__inside-wrapper {
+.zoctech-section .bl-search .wp-block-search__inside-wrapper {
 	flex-direction: row-reverse;
 	padding: var(--wp--preset--spacing--4) var(--wp--preset--spacing--8);
 	border: 1px solid var(--wp--preset--color--grey-300);
@@ -223,17 +223,17 @@
 	background: var(--wp--preset--color--white);
 }
 
-.imet-section .bl-search .wp-block-search__input { padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--6); border: 0; font-size: var(--wp--preset--font-size--small); }
+.zoctech-section .bl-search .wp-block-search__input { padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--6); border: 0; font-size: var(--wp--preset--font-size--small); }
 
-.imet-section .bl-search .wp-block-search__button { margin: 0; padding: var(--wp--preset--spacing--4); border: 0; background: transparent; color: var(--wp--preset--color--grey-light); }
+.zoctech-section .bl-search .wp-block-search__button { margin: 0; padding: var(--wp--preset--spacing--4); border: 0; background: transparent; color: var(--wp--preset--color--grey-light); }
 
-.imet-section .bl-search .wp-block-search__button:is(:hover, :focus-visible) { color: var(--wp--preset--color--navy); }
+.zoctech-section .bl-search .wp-block-search__button:is(:hover, :focus-visible) { color: var(--wp--preset--color--navy); }
 
-.imet-section .bl-search .wp-block-search__button svg { fill: currentcolor; }
+.zoctech-section .bl-search .wp-block-search__button svg { fill: currentcolor; }
 
-.imet-section .bl-tags { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--8); margin: var(--wp--preset--spacing--16) 0 0; }
+.zoctech-section .bl-tags { display: flex; flex-wrap: wrap; gap: var(--wp--preset--spacing--8); margin: var(--wp--preset--spacing--16) 0 0; }
 
-.imet-section .bl-tags a {
+.zoctech-section .bl-tags a {
 	padding: var(--wp--preset--spacing--6) var(--wp--preset--spacing--14);
 	border: 1px solid var(--wp--preset--color--grey-300);
 	border-radius: var(--wp--preset--border-radius--6);
@@ -243,27 +243,27 @@
 	text-decoration: none;
 }
 
-.imet-section .bl-tags a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); background: var(--wp--preset--color--sky); }
+.zoctech-section .bl-tags a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); background: var(--wp--preset--color--sky); }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 1100px) {
 
-	.imet-section .bl-layout { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bl-layout { grid-template-columns: minmax(0, 1fr); }
 
-	.imet-section .bl-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+	.zoctech-section .bl-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 
 @media (max-width: 900px) {
 
-	.imet-section .bl-query .wp-block-post-template.bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--16); }
+	.zoctech-section .bl-query .wp-block-post-template.bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--16); }
 }
 
 @media (max-width: 640px) {
 
-	.imet-section.bl-hero { padding-block: var(--wp--preset--spacing--24) var(--wp--preset--spacing--32); }
+	.zoctech-section.bl-hero { padding-block: var(--wp--preset--spacing--24) var(--wp--preset--spacing--32); }
 
-	.imet-section.bl-hero h1 { font-size: var(--wp--preset--font-size--x-large); }
+	.zoctech-section.bl-hero h1 { font-size: var(--wp--preset--font-size--x-large); }
 
-	.imet-section .bl-query .wp-block-post-template.bl-grid,
-	.imet-section .bl-aside { grid-template-columns: minmax(0, 1fr); }
+	.zoctech-section .bl-query .wp-block-post-template.bl-grid,
+	.zoctech-section .bl-aside { grid-template-columns: minmax(0, 1fr); }
 }

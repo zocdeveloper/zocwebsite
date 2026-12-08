@@ -2,13 +2,13 @@
 /**
  * Test the HMR / BrowserSync gating in the Assets class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Assets;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Assets;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class AssetsHmrTest
@@ -37,7 +37,7 @@ class AssetsHmrTest extends TestCase {
 		parent::set_up();
 
 		// Unique per test (parallel-safe); start with no file so defaults apply.
-		$this->env_file = tempnam( sys_get_temp_dir(), 'imet-hmr-env-' );
+		$this->env_file = tempnam( sys_get_temp_dir(), 'zoctech-hmr-env-' );
 		$this->clear_env();
 	}
 

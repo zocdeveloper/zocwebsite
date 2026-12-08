@@ -1,6 +1,6 @@
 # Development guide
 
-This guide shows how to extend the theme by hand: where new code belongs, which framework base class to start from, and a worked example of adding a class. Use it after [Getting Started](docs/getting-started.md). Run the commands from the theme directory (the directory containing `composer.json` and `package.json`). The theme's namespace is `IMET\Theme\` and its text domain is `imet-theme`.
+This guide shows how to extend the theme by hand: where new code belongs, which framework base class to start from, and a worked example of adding a class. Use it after [Getting Started](docs/getting-started.md). Run the commands from the theme directory (the directory containing `composer.json` and `package.json`). The theme's namespace is `Zoctech\Theme\` and its text domain is `zoctech`.
 
 The theme sits on two layers: `vendor/rtcamp/wp-primitives/` is the upstream framework — reusable scaffolding (the loader and abstract base classes) installed as a Composer dependency — and `inc/` is everything theme-specific, extending those framework abstracts and registering theme services. The `vendor/` boundary is enforced by convention, not code: anything edited there is overwritten on the next `composer install`.
 
@@ -18,7 +18,7 @@ The theme has a small set of locations with distinct responsibilities:
 | `templates/`, `parts/`, `patterns/`, `styles/`, `theme.json` | Block-theme markup and configuration. |
 | `vendor/` | Framework code, Composer-managed. Do not edit — `composer install` overwrites it; changes belong in the framework repository. |
 
-Read the `autoload.psr-4` entry in `composer.json` before creating a namespace. This theme uses `IMET\Theme\`, mapped to `inc/`. Keep directory segments and class names aligned with that mapping, and do not use `classmap` autoloading for namespaced classes — it works against this PSR-4 mapping. Keep the working tree clean enough to review the generated changes, and install dependencies before adding a class:
+Read the `autoload.psr-4` entry in `composer.json` before creating a namespace. This theme uses `Zoctech\Theme\`, mapped to `inc/`. Keep directory segments and class names aligned with that mapping, and do not use `classmap` autoloading for namespaced classes — it works against this PSR-4 mapping. Keep the working tree clean enough to review the generated changes, and install dependencies before adding a class:
 
 ```bash
 composer install
@@ -67,15 +67,15 @@ Start with `tests/php/inc/Modules/ReadingTimeTest.php`, extending the theme's `T
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Tests\inc\Modules;
+namespace Zoctech\Theme\Tests\inc\Modules;
 
-use IMET\Theme\Modules\ReadingTime;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\ReadingTime;
+use Zoctech\Theme\Tests\TestCase;
 
 final class ReadingTimeTest extends TestCase {
 	public function test_appends_the_notice(): void {
 		$this->assertSame(
-			'Article body<p class="imet-reading-time">Reading time: about one minute</p>',
+			'Article body<p class="zoctech-reading-time">Reading time: about one minute</p>',
 			( new ReadingTime() )->append_notice( 'Article body' )
 		);
 	}
@@ -93,7 +93,7 @@ Next create `inc/Modules/ReadingTime.php` from the class below, initially using 
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules;
+namespace Zoctech\Theme\Modules;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -107,8 +107,8 @@ final class ReadingTime implements Registrable {
 			return $content;
 		}
 
-		return $content . '<p class="imet-reading-time">'
-			. esc_html__( 'Reading time: about one minute', 'imet-theme' )
+		return $content . '<p class="zoctech-reading-time">'
+			. esc_html__( 'Reading time: about one minute', 'zoctech' )
 			. '</p>';
 	}
 }
@@ -118,7 +118,7 @@ Add the class to the existing registration list without replacing any entries:
 
 ```php
 // inc/Main.php
-use IMET\Theme\Modules\ReadingTime;
+use Zoctech\Theme\Modules\ReadingTime;
 
 public const CLASSES = [
 	// Keep every existing entry here.
@@ -133,7 +133,7 @@ The framework supplies the `Registrable` contract and loader. Its [contracts ref
 ## Content that outlives the theme
 
 Post types, taxonomies, structured data and anything else that must survive a theme switch belong in the companion
-plugin [`imet-core`](https://github.com/Anupkankale/imet-core), not in this theme or its `Main::CLASSES`. The framework's
+plugin [`zoctech-core`](https://github.com/Anupkankale/imet-core), not in this theme or its `Main::CLASSES`. The framework's
 [post-type and taxonomy reference](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/abstracts.md#content-registration)
 documents the base classes the plugin uses.
 

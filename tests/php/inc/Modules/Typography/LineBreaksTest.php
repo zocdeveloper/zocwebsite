@@ -2,14 +2,14 @@
 /**
  * Tests for LineBreaks.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Tests\Modules\Typography;
+namespace Zoctech\Theme\Tests\Modules\Typography;
 
-use IMET\Theme\Modules\Typography\LineBreaks;
+use Zoctech\Theme\Modules\Typography\LineBreaks;
 use WP_UnitTestCase;
 
 /**
@@ -27,7 +27,7 @@ class LineBreaksTest extends WP_UnitTestCase {
 	public function test_heading_break_is_marked(): void {
 		$out = ( new LineBreaks() )->mark_breaks( '<h2>Validated Doctorate<br>Programs</h2>', [ 'blockName' => 'core/heading' ] );
 
-		$this->assertSame( '<h2>Validated Doctorate <br class="imet-br">Programs</h2>', $out );
+		$this->assertSame( '<h2>Validated Doctorate <br class="zoctech-br">Programs</h2>', $out );
 	}
 
 	/**
@@ -55,6 +55,6 @@ class LineBreaksTest extends WP_UnitTestCase {
 			]
 		);
 
-		$this->assertSame( '<p class="sub">One <br class="imet-br">Two</p>', $out );
+		$this->assertSame( '<p class="sub">One <br class="zoctech-br">Two</p>', $out );
 	}
 }

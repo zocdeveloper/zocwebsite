@@ -2,12 +2,12 @@
 /**
  * An icon on every button.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blocks;
+namespace Zoctech\Theme\Modules\Blocks;
 
 use WP_HTML_Tag_Processor;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;

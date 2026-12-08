@@ -2,12 +2,12 @@
 /**
  * Default menu items, taken from the original header and footer.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Menus;
+namespace Zoctech\Theme\Modules\Menus;
 
 /**
  * Class DefaultMenus
@@ -138,7 +138,7 @@ class DefaultMenus {
 					[
 						'title'   => 'Contact Us',
 						'url'     => '/contact/',
-						'classes' => 'imet-nav-contact',
+						'classes' => 'zoctech-nav-contact',
 					],
 				],
 			],
@@ -151,7 +151,7 @@ class DefaultMenus {
 					],
 					[
 						'title' => 'Why Choose Us',
-						'url'   => '/why-choose-imet/',
+						'url'   => '/why-choose-zoctech/',
 					],
 					[
 						'title' => 'Blogs',

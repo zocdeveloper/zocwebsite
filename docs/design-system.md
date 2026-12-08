@@ -1,7 +1,7 @@
-# IMET design system
+# Zoctech design system
 
-The theme owns the design of the IMET section blocks (`src/blocks/`) and the finished pages built from them (DBA category
-page, DBA course page), so core blocks and the `imet/*` sections look the same. Home-page-only styles are not included.
+The theme owns the design of the Zoctech section blocks (`src/blocks/`) and the finished pages built from them (DBA category
+page, DBA course page), so core blocks and the `zoctech/*` sections look the same. Home-page-only styles are not included.
 
 **Where things live**
 
@@ -12,7 +12,7 @@ page, DBA course page), so core blocks and the `imet/*` sections look the same. 
 | Editor "Styles" options for blocks (tokens only) | `styles/blocks/*.json` (file name = slug, class `is-style-<slug>`) |
 | Layout and responsive behaviour of the components, button sizes, glass flash | `src/css/shared/_design-system.scss`, `_components.scss` |
 | Header and footer | `parts/header.html`, `patterns/footer.php`, `src/css/shared/_header-footer.scss` |
-| Ready-made sections (category **IMET Sections**) | `patterns/section-header.php`, `testimonials.php`, `video-section.php`, `scrolling-section.php` |
+| Ready-made sections (category **Zoctech Sections**) | `patterns/section-header.php`, `testimonials.php`, `video-section.php`, `scrolling-section.php` |
 
 WordPress's variation CSS cannot hold media queries or comma selectors, so a block style's JSON holds only tokens; anything
 responsive goes in `_components.scss` under the same `is-style-…` class.
@@ -23,7 +23,7 @@ responsive goes in `_components.scss` under the same `is-style-…` class.
   title (h2, `x-large`) 26→35** · **hero title (h1, `xx-large`) 28→38** · banner title (`huge`) 28→40. Headings are 600
   (h1 700) with line height 1.3.
 - **Spacing:** 6 · 10 · 16 · 24 · 36 · 48 (section padding) · 70.
-- **Radius:** 6 button · 8 tile · 10 card · 12 spec card · 14 IMET · 24 band. **Shadows:** soft, card, raised (video), offset.
+- **Radius:** 6 button · 8 tile · 10 card · 12 spec card · 14 Zoctech · 24 band. **Shadows:** soft, card, raised (video), offset.
 - **Buttons:** Inter 600, 6px radius, 2px border. Sizes `btn-sm` 48 / `btn-md` 60 (default) / `btn-lg` 72 px high (44 / 54 / 62 on
   phones). Colours are block styles: default Navy, White, Gold, Outline, Outline (on dark), Light grey, Text link. Extras:
   `btn-block`, `btn-icon-download`, `stack-mobile` (on the Buttons block).
@@ -38,12 +38,12 @@ responsive goes in `_components.scss` under the same `is-style-…` class.
 | Quote | Testimonial card |
 | Embed / Image | Video frame · Video thumbnail |
 
-Scrolling row: set `--imet-per-view` (phones, default 2) and `--imet-per-view-desktop` (default 4) in the block's CSS to change how
+Scrolling row: set `--zoctech-per-view` (phones, default 2) and `--zoctech-per-view-desktop` (default 4) in the block's CSS to change how
 many cards show.
 
 ## Changing a token
 
-Edit `theme.json` once; every component, the editor and the patterns follow. The section blocks' own `.imet-section` rules use
+Edit `theme.json` once; every component, the editor and the patterns follow. The section blocks' own `.zoctech-section` rules use
 the same values, so they stay visually identical to core blocks. The ported block SCSS still holds raw values that are being
 converted to tokens; `bin/audit-tokens-baseline.json` is the ratchet (counts only go down).
 
@@ -69,7 +69,7 @@ nothing). It is part of `npm run lint:all`.
 
 ### Deliberate exceptions
 
-The theme is pixel-matched to the live site and the IMET sections, so a few things differ from a generic 8px scale:
+The theme is pixel-matched to the live site and the Zoctech sections, so a few things differ from a generic 8px scale:
 
 - **Pixel-named steps, not an 8px scale.** Spacing steps are the live site's values (4, 5, 6, 8, 10, 12 … 80).
 - **Unequal padding where the live design is unequal:** the footer tabs (80 top / 0 bottom) and inner block (32 / 20), the
@@ -83,7 +83,7 @@ The theme is pixel-matched to the live site and the IMET sections, so a few thin
 
 ## Home pattern
 
-`patterns/home.php` ("Home (IMET)") reuses the Home block styles of `imet/hero`, `imet/highlights` and the global `imet/cost-banner`. Their Home
+`patterns/home.php` ("Home (Zoctech)") reuses the Home block styles of `zoctech/hero`, `zoctech/highlights` and the global `zoctech/cost-banner`. Their Home
 rules and the advisor form (`_advisor-form.scss`) are tokens only. New token: palette colour `danger` (`#b3261e`) for form errors; everything else is
 an existing preset. Gold pill icons are inline SVG data URIs (the only place a hex colour is allowed in CSS).
 

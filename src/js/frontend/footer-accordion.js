@@ -4,8 +4,8 @@
  *
  * The markup is core Details blocks, open by default, so without JavaScript every group simply shows its links.
  */
-const GROUPS = '.imet-footer-acc';
-const DROPDOWN = 'imet-footer-acc-countries';
+const GROUPS = '.zoctech-footer-acc';
+const DROPDOWN = 'zoctech-footer-acc-countries';
 const PHONE = window.matchMedia('(max-width: 767px)');
 
 const groups = document.querySelectorAll(GROUPS);

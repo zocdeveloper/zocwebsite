@@ -2,15 +2,15 @@
 /**
  * Test Logger service.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Logger;
-use IMET\Theme\Helpers\Util;
-use IMET\Theme\Main;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Logger;
+use Zoctech\Theme\Helpers\Util;
+use Zoctech\Theme\Main;
+use Zoctech\Theme\Tests\TestCase;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 
@@ -47,7 +47,7 @@ class LoggerTest extends TestCase {
 	public function set_up(): void {
 		parent::set_up();
 
-		$tmp = tempnam( sys_get_temp_dir(), 'imet-logger-' );
+		$tmp = tempnam( sys_get_temp_dir(), 'zoctech-logger-' );
 		$this->assertNotFalse( $tmp, 'Failed to create temp file for capturing error_log output.' );
 
 		$this->log_file           = $tmp;
@@ -125,11 +125,11 @@ class LoggerTest extends TestCase {
 
 		$contents = $this->captured();
 
-		// The theme logger is constructed with the 'imet-theme' prefix.
-		$this->assertStringContainsString( '[DEBUG] [imet-theme] d-msg', $contents );
-		$this->assertStringContainsString( '[INFO] [imet-theme] cache warmed {"items":42}', $contents );
-		$this->assertStringContainsString( '[WARNING] [imet-theme] w-msg', $contents );
-		$this->assertStringContainsString( '[ERROR] [imet-theme] e-msg', $contents );
+		// The theme logger is constructed with the 'zoctech' prefix.
+		$this->assertStringContainsString( '[DEBUG] [zoctech] d-msg', $contents );
+		$this->assertStringContainsString( '[INFO] [zoctech] cache warmed {"items":42}', $contents );
+		$this->assertStringContainsString( '[WARNING] [zoctech] w-msg', $contents );
+		$this->assertStringContainsString( '[ERROR] [zoctech] e-msg', $contents );
 	}
 
 	/**
@@ -139,7 +139,7 @@ class LoggerTest extends TestCase {
 		Util::logger()->info( 'plain-line-no-context' );
 
 		$contents = $this->captured();
-		$this->assertStringContainsString( '[INFO] [imet-theme] plain-line-no-context', $contents );
+		$this->assertStringContainsString( '[INFO] [zoctech] plain-line-no-context', $contents );
 		$this->assertStringNotContainsString( 'plain-line-no-context {', $contents );
 	}
 }

@@ -1,6 +1,6 @@
 {
-	"name": "anupkankale/imet-theme",
-	"description": "Block theme for IMET Worldwide: design system, section blocks, patterns and templates.",
+	"name": "anupkankale/zoctech",
+	"description": "Block theme for Zoctech: design system, section blocks, patterns and templates.",
 	"type": "wordpress-theme",
 	"homepage": "https://anupkankale.com",
 	"authors": [
@@ -39,12 +39,12 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"IMET\\Theme\\": "inc/"
+			"Zoctech\\Theme\\": "inc/"
 		}
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"IMET\\Theme\\Tests\\": "tests/php/"
+			"Zoctech\\Theme\\Tests\\": "tests/php/"
 		}
 	},
 	"scripts": {
@@ -54,7 +54,7 @@
 		"post-install-cmd": [
 			"npm i"
 		],
-		"pot": "wp i18n make-pot . ./languages/imet-theme.pot --domain=imet-theme --include=\"inc,patterns,assets/build/js\""
+		"pot": "wp i18n make-pot . ./languages/zoctech.pot --domain=zoctech --include=\"inc,patterns,assets/build/js\""
 	},
 	"extra": {
 		"phpstan/extension-installer": {

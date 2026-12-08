@@ -1,5 +1,5 @@
 /**
- * About Us, "What you gain with IMET": an interactive orbit (as on leadershipprograms.ca/about).
+ * About Us, "What you gain with Zoctech": an interactive orbit (as on leadershipprograms.ca/about).
  *
  * The markup is core blocks: a group of six panels (.ab-gain-panel, each a heading and a paragraph) and an empty orbit
  * (.ab-orbit) holding the site logo. This script adds a numbered card, a row of chips and six icons on a ring around the
@@ -59,7 +59,7 @@ document.querySelectorAll(SECTION).forEach((section, s) => {
 	const chips = document.createElement('div');
 	chips.className = 'ab-gain-chips';
 	chips.setAttribute('role', 'tablist');
-	chips.setAttribute('aria-label', 'What you gain with IMET');
+	chips.setAttribute('aria-label', 'What you gain with Zoctech');
 
 	const tabs = panels.map((panel, i) => {
 		const id = `ab-gain-${s}-${i}`;

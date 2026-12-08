@@ -2,12 +2,12 @@
 /**
  * Theme assets registration.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
 use rtCamp\WPPrimitives\AssetLoader;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
@@ -28,14 +28,14 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 * Asset handle prefix, namespacing this theme's handles. Overrides the
 	 * framework default; read by AssetLoader::handle().
 	 */
-	public const HANDLE_PREFIX = 'imet-';
+	public const HANDLE_PREFIX = 'zoctech-';
 
 	/**
 	 * Constructor.
 	 */
 	public function __construct() {
 		parent::__construct(
-			IMET_PATH,
+			ZOCTECH_PATH,
 			get_template_directory_uri(),
 			'assets/build'
 		);
@@ -45,27 +45,27 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 * Whether Tailwind CSS is enabled for this theme.
 	 *
 	 * Off by default. The scaffold's Tailwind feature flips
-	 * IMET_ENABLE_TAILWIND to true in functions.php when enabled.
+	 * ZOCTECH_ENABLE_TAILWIND to true in functions.php when enabled.
 	 *
 	 * Resolved at enqueue time (not in the constructor) so the
-	 * imet_tailwind_enabled filter can be added by child themes or
+	 * zoctech_tailwind_enabled filter can be added by child themes or
 	 * plugins that load after this one.
 	 *
 	 * To force-enable or disable before the theme loads, define the constant in
 	 * wp-config.php or a must-use plugin:
 	 *
-	 *   define( 'IMET_ENABLE_TAILWIND', true );
-	 *   define( 'IMET_ENABLE_TAILWIND', false );
+	 *   define( 'ZOCTECH_ENABLE_TAILWIND', true );
+	 *   define( 'ZOCTECH_ENABLE_TAILWIND', false );
 	 *
 	 * To override at runtime (e.g. from a child theme or plugin):
 	 *
-	 *   add_filter( 'imet_tailwind_enabled', '__return_true' );
-	 *   add_filter( 'imet_tailwind_enabled', '__return_false' );
+	 *   add_filter( 'zoctech_tailwind_enabled', '__return_true' );
+	 *   add_filter( 'zoctech_tailwind_enabled', '__return_false' );
 	 */
 	private function is_tailwind_enabled(): bool {
 		return (bool) apply_filters(
-			'imet_tailwind_enabled',
-			IMET_ENABLE_TAILWIND
+			'zoctech_tailwind_enabled',
+			ZOCTECH_ENABLE_TAILWIND
 		);
 	}
 
@@ -84,7 +84,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	}
 
 	/**
-	 * Print the IMET blocks' front-end scripts at the end of the page instead of in the head.
+	 * Print the Zoctech blocks' front-end scripts at the end of the page instead of in the head.
 	 *
 	 * WordPress registers a block's viewScript deferred, in the head. A deferred script doesn't block the first paint,
 	 * but its dependencies keep their own strategy and print in the head before it: the scripts import
@@ -101,7 +101,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$scripts = wp_scripts();
 
 		foreach ( array_keys( $scripts->registered ) as $handle ) {
-			if ( preg_match( '/^imet-.+-view-script(-\d+)?$/', (string) $handle ) ) {
+			if ( preg_match( '/^zoctech-.+-view-script(-\d+)?$/', (string) $handle ) ) {
 				$scripts->add_data( $handle, 'group', 1 );
 			}
 		}
@@ -112,7 +112,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 *
 	 * WordPress prints a block's stylesheet inline in the page (instead of a separate render-blocking request) while the
 	 * page's total stays under this budget; its default, 20 KB, is used up by the small core block styles, so every
-	 * IMET block stylesheet (2–21 KB each with core Navigation, ~100–140 KB on a program page) was a separate request in the head. Mobile
+	 * Zoctech block stylesheet (2–21 KB each with core Navigation, ~100–140 KB on a program page) was a separate request in the head. Mobile
 	 * Lighthouse showed ~12 of them on the critical path. Since 1.1.94 the shared section styles are four small parts
 	 * (~55 KB together) plus the page's own page-*.css (PageStyles), and the budget fits them too: at 160 KB the heaviest
 	 * pages (Home, the program pages, ~250 KB of CSS) still linked 2–3 of them; at 260 KB everything is inline and mobile
@@ -148,7 +148,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$this->register_script( $this->handle( 'core-navigation' ), 'js/frontend/core-navigation' );
 		$this->register_style( $this->handle( 'core-navigation' ), 'css/frontend/core-navigation' );
 		// Small (currently empty): with a path WordPress inlines it instead of a render-blocking request.
-		wp_style_add_data( $this->handle( 'core-navigation' ), 'path', IMET_PATH . '/assets/build/css/frontend/core-navigation.css' );
+		wp_style_add_data( $this->handle( 'core-navigation' ), 'path', ZOCTECH_PATH . '/assets/build/css/frontend/core-navigation.css' );
 		$this->register_script( $this->handle( 'footer-accordion' ), 'js/frontend/footer-accordion' );
 		$this->register_script( $this->handle( 'header-scroll' ), 'js/frontend/header-scroll' );
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
@@ -180,17 +180,17 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		}
 
 		// The footer's link groups are Details blocks that collapse on phones.
-		if ( ! empty( $block['blockName'] ) && 'core/details' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'imet-footer-acc' ) ) {
+		if ( ! empty( $block['blockName'] ) && 'core/details' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'zoctech-footer-acc' ) ) {
 			wp_enqueue_script( $this->handle( 'footer-accordion' ) );
 		}
 
-		// About Us, "What you gain with IMET": the interactive orbit (an IMET Section with the ab-gain-intro class).
-		if ( ! empty( $block['blockName'] ) && 'imet/section' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'ab-gain-intro' ) ) {
+		// About Us, "What you gain with Zoctech": the interactive orbit (an Zoctech Section with the ab-gain-intro class).
+		if ( ! empty( $block['blockName'] ) && 'zoctech/section' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'ab-gain-intro' ) ) {
 			wp_enqueue_script( $this->handle( 'gain-orbit' ) );
 		}
 
-		// About Us, "Study from anywhere": the interactive partner-centre map (an IMET Section with the ab-map class).
-		if ( ! empty( $block['blockName'] ) && 'imet/section' === $block['blockName'] && in_array( 'ab-map', explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) ), true ) ) {
+		// About Us, "Study from anywhere": the interactive partner-centre map (an Zoctech Section with the ab-map class).
+		if ( ! empty( $block['blockName'] ) && 'zoctech/section' === $block['blockName'] && in_array( 'ab-map', explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) ), true ) ) {
 			wp_enqueue_script( $this->handle( 'partner-map' ) );
 		}
 
@@ -218,7 +218,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 * Only runs in the `local` environment and when not disabled via DISABLE_BS
 	 * in .env.local. The client URL is derived from the site URL and the
 	 * BrowserSync port (BS_PORT in .env.local, default 3001), or taken verbatim
-	 * from the IMET_BROWSER_SYNC_URL constant when defined (for
+	 * from the ZOCTECH_BROWSER_SYNC_URL constant when defined (for
 	 * custom ports or remote/proxied setups).
 	 *
 	 * @since 1.0.0
@@ -230,8 +230,8 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 			return;
 		}
 
-		if ( defined( 'IMET_BROWSER_SYNC_URL' ) ) {
-			$bs_url = IMET_BROWSER_SYNC_URL;
+		if ( defined( 'ZOCTECH_BROWSER_SYNC_URL' ) ) {
+			$bs_url = ZOCTECH_BROWSER_SYNC_URL;
 		} else {
 			$scheme = is_ssl() ? 'https' : 'http';
 			$host   = wp_parse_url( home_url(), PHP_URL_HOST );
@@ -240,7 +240,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 			$bs_url = "{$scheme}://{$host}:{$port}/browser-sync/browser-sync-client.js";
 		}
 
-		wp_enqueue_script( $this->handle( 'browser-sync' ), $bs_url, [], IMET_VERSION, true );
+		wp_enqueue_script( $this->handle( 'browser-sync' ), $bs_url, [], ZOCTECH_VERSION, true );
 	}
 
 	/**

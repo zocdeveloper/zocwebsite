@@ -2,13 +2,13 @@
 /**
  * Test FaqLinks class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Blocks\FaqLinks;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blocks\FaqLinks;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class FaqLinksTest
@@ -25,7 +25,7 @@ class FaqLinksTest extends TestCase {
 	 * @return string HTML.
 	 */
 	private function faq( string $classes = '' ): string {
-		return '<section class="wp-block-imet-faq alignfull imet-section section faq ' . $classes . '" id="faq"><div class="wp-block-group sec-head"><h2>FAQs</h2></div><div class="wp-block-group faq-acc"><details><summary>Q</summary><p>A</p></details></div></section>';
+		return '<section class="wp-block-zoctech-faq alignfull zoctech-section section faq ' . $classes . '" id="faq"><div class="wp-block-group sec-head"><h2>FAQs</h2></div><div class="wp-block-group faq-acc"><details><summary>Q</summary><p>A</p></details></div></section>';
 	}
 
 	/**
@@ -39,10 +39,10 @@ class FaqLinksTest extends TestCase {
 		$this->assertLessThan( strpos( $html, 'faq-acc' ), strpos( $html, 'faq-links' ) );
 
 		$nav = $links->nav( '/about-us/' );
-		$this->assertStringNotContainsString( 'About IMET Worldwide', $nav );
+		$this->assertStringNotContainsString( 'About Zoctech', $nav );
 		$this->assertStringContainsString( 'DBA General Q&amp;A', $nav );
 		$this->assertStringContainsString( '/online-masters-mba-degree-programs/#faq', $nav );
-		$this->assertStringContainsString( 'About IMET Worldwide', $links->nav( '/' ) );
+		$this->assertStringContainsString( 'About Zoctech', $links->nav( '/' ) );
 	}
 
 	/**

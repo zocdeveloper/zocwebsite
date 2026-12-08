@@ -2,18 +2,18 @@
 /**
  * Test the Composer autoloader guard.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Autoloader;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Autoloader;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class AutoloaderTest
  *
- * The missing-autoloader branch needs IMET_PATH to point at a
+ * The missing-autoloader branch needs ZOCTECH_PATH to point at a
  * directory without vendor/, which a constant cannot do inside one process,
  * so only the installed path is covered here.
  *
@@ -26,7 +26,7 @@ class AutoloaderTest extends TestCase {
 	 * without raising the missing-autoloader notice.
 	 */
 	public function test_autoload_succeeds_when_vendor_is_installed(): void {
-		$this->assertFileIsReadable( IMET_PATH . '/vendor/autoload.php' );
+		$this->assertFileIsReadable( ZOCTECH_PATH . '/vendor/autoload.php' );
 
 		$this->assertTrue( Autoloader::autoload() );
 		$this->assertFalse( $this->has_missing_autoloader_notice() );

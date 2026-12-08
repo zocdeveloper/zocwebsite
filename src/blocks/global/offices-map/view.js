@@ -1,5 +1,5 @@
 /*
- * IMET Offices Map: turns the editable office list (.om-office.om-<key>: heading = tab name, paragraph = address) into
+ * Zoctech Offices Map: turns the editable office list (.om-office.om-<key>: heading = tab name, paragraph = address) into
  * tabs, a world map and an address card. When the address is a link (Google Maps), the card's address links there too,
  * with an "Open in Google Maps" link under it. The map (map.svg, made by bin/build-world-map.mjs) loads only when the
  * section comes near the screen; its pins, arcs and countries carry data-office="<key>" to match the list.
@@ -54,7 +54,7 @@ function setup(section) {
 		'<p class="om-card-kicker"></p><p class="om-card-title"></p><p class="om-card-link"><a target="_blank" rel="noopener"></a></p>';
 	const [kicker, title, more] = card.children;
 	const moreLink = more.firstChild;
-	moreLink.textContent = __('Open in Google Maps', 'imet-theme');
+	moreLink.textContent = __('Open in Google Maps', 'zoctech');
 
 	const buttons = offices.map((o, i) => {
 		const b = document.createElement('button');
@@ -200,4 +200,4 @@ function setup(section) {
 	}, CYCLE_MS);
 }
 
-each('.wp-block-imet-offices-map', setup);
+each('.wp-block-zoctech-offices-map', setup);

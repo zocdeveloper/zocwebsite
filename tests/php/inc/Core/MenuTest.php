@@ -2,13 +2,13 @@
 /**
  * Test Menu class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Menu;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Menu;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class MenuTest

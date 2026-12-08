@@ -1,29 +1,29 @@
 @use "breakpoints" as *;
 
-// IMET design system: what theme.json can't express. Values are shared with the IMET section blocks (src/blocks-shared/base.scss, _buttons.scss)
-// so core blocks look the same as the IMET sections. Tokens come from theme.json (--wp--custom--...).
-// Buttons: classes on .wp-block-button, set from the editor's "IMET button" panel (src/blocks-shared/button-panel.js) or typed as Additional CSS:
+// Zoctech design system: what theme.json can't express. Values are shared with the Zoctech section blocks (src/blocks-shared/base.scss, _buttons.scss)
+// so core blocks look the same as the Zoctech sections. Tokens come from theme.json (--wp--custom--...).
+// Buttons: classes on .wp-block-button, set from the editor's "Zoctech button" panel (src/blocks-shared/button-panel.js) or typed as Additional CSS:
 //   size    btn-sm · btn-md (default) · btn-lg
 //   extras  btn-block (full width) · btn-icon-download · stack-mobile (on .wp-block-buttons)
 // Colours are block styles: White, Gold, Outline, Outline (on dark), Light grey, Text link.
 
 :root {
-	--imet-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17m-6-7 7 7-7 7' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-	--imet-quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 26'%3E%3Cpath fill='%239a93c6' d='M5.6 26C2.3 26 0 23.4 0 19.6 0 11.9 4.4 4.6 11.3 0l1.5 2.2C8.9 5.5 6.6 9 6.3 13.2c.3 0 .7-.1 1-.1 3.2 0 5.6 2.3 5.6 5.9 0 3.9-2.9 7-7.3 7Zm14 0c-3.3 0-5.6-2.6-5.6-6.4 0-7.7 4.4-15 11.3-19.6l1.5 2.2c-3.9 3.3-6.2 6.8-6.5 11 .3 0 .7-.1 1-.1 3.2 0 5.6 2.3 5.6 5.9 0 3.9-2.9 7-7.3 7Z'/%3E%3C/svg%3E");
-	--imet-btn-h: var(--wp--custom--button--medium--height);
-	--imet-btn-px: var(--wp--custom--button--medium--padding-x);
-	--imet-btn-fs: var(--wp--custom--button--medium--size);
+	--zoctech-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17m-6-7 7 7-7 7' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	--zoctech-quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 26'%3E%3Cpath fill='%239a93c6' d='M5.6 26C2.3 26 0 23.4 0 19.6 0 11.9 4.4 4.6 11.3 0l1.5 2.2C8.9 5.5 6.6 9 6.3 13.2c.3 0 .7-.1 1-.1 3.2 0 5.6 2.3 5.6 5.9 0 3.9-2.9 7-7.3 7Zm14 0c-3.3 0-5.6-2.6-5.6-6.4 0-7.7 4.4-15 11.3-19.6l1.5 2.2c-3.9 3.3-6.2 6.8-6.5 11 .3 0 .7-.1 1-.1 3.2 0 5.6 2.3 5.6 5.9 0 3.9-2.9 7-7.3 7Z'/%3E%3C/svg%3E");
+	--zoctech-btn-h: var(--wp--custom--button--medium--height);
+	--zoctech-btn-px: var(--wp--custom--button--medium--padding-x);
+	--zoctech-btn-fs: var(--wp--custom--button--medium--size);
 
 	@media (max-width: #{$bp-phone}) {
-		--imet-btn-h: var(--wp--custom--button--medium-mobile--height);
-		--imet-btn-px: var(--wp--custom--button--medium-mobile--padding-x);
-		--imet-btn-fs: var(--wp--custom--button--medium-mobile--size);
+		--zoctech-btn-h: var(--wp--custom--button--medium-mobile--height);
+		--zoctech-btn-px: var(--wp--custom--button--medium-mobile--padding-x);
+		--zoctech-btn-fs: var(--wp--custom--button--medium-mobile--size);
 	}
 }
 
-// Page content and the editor canvas only: the header and footer have their own, smaller buttons. The IMET section
+// Page content and the editor canvas only: the header and footer have their own, smaller buttons. The Zoctech section
 // blocks use the same button values (src/blocks-shared/_buttons.scss adds the older size aliases).
-$content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):not(.imet-footer *, .imet-promo *, .imet-pill *)';
+$content: ':is(.wp-block-post-content, .zoctech-page-content, .is-root-container):not(.zoctech-footer *, .zoctech-promo *, .zoctech-pill *)';
 
 #{$content} .wp-block-button__link {
 	display: inline-flex;
@@ -31,9 +31,9 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 	justify-content: center;
 	gap: var(--wp--preset--spacing--10);
 	box-sizing: border-box;
-	min-height: var(--imet-btn-h);
-	padding-inline: var(--imet-btn-px);
-	font-size: var(--imet-btn-fs);
+	min-height: var(--zoctech-btn-h);
+	padding-inline: var(--zoctech-btn-px);
+	font-size: var(--zoctech-btn-fs);
 	text-align: center;
 	letter-spacing: normal;
 	text-transform: none;
@@ -47,28 +47,28 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 
 // Sizes
 #{$content} .btn-sm .wp-block-button__link {
-	--imet-btn-h: var(--wp--custom--button--small--height);
-	--imet-btn-px: var(--wp--custom--button--small--padding-x);
-	--imet-btn-fs: var(--wp--custom--button--small--size);
+	--zoctech-btn-h: var(--wp--custom--button--small--height);
+	--zoctech-btn-px: var(--wp--custom--button--small--padding-x);
+	--zoctech-btn-fs: var(--wp--custom--button--small--size);
 }
 
 #{$content} .btn-lg .wp-block-button__link {
-	--imet-btn-h: var(--wp--custom--button--large--height);
-	--imet-btn-px: var(--wp--custom--button--large--padding-x);
-	--imet-btn-fs: var(--wp--custom--button--large--size);
+	--zoctech-btn-h: var(--wp--custom--button--large--height);
+	--zoctech-btn-px: var(--wp--custom--button--large--padding-x);
+	--zoctech-btn-fs: var(--wp--custom--button--large--size);
 }
 
 @media (max-width: #{$bp-phone}) {
 	#{$content} .btn-sm .wp-block-button__link {
-		--imet-btn-h: var(--wp--custom--button--small-mobile--height);
-		--imet-btn-px: var(--wp--custom--button--small-mobile--padding-x);
-		--imet-btn-fs: var(--wp--custom--button--small-mobile--size);
+		--zoctech-btn-h: var(--wp--custom--button--small-mobile--height);
+		--zoctech-btn-px: var(--wp--custom--button--small-mobile--padding-x);
+		--zoctech-btn-fs: var(--wp--custom--button--small-mobile--size);
 	}
 
 	#{$content} .btn-lg .wp-block-button__link {
-		--imet-btn-h: var(--wp--custom--button--large-mobile--height);
-		--imet-btn-px: var(--wp--custom--button--large-mobile--padding-x);
-		--imet-btn-fs: var(--wp--custom--button--large-mobile--size);
+		--zoctech-btn-h: var(--wp--custom--button--large-mobile--height);
+		--zoctech-btn-px: var(--wp--custom--button--large-mobile--padding-x);
+		--zoctech-btn-fs: var(--wp--custom--button--large-mobile--size);
 	}
 
 	#{$content} .wp-block-buttons.stack-mobile > .wp-block-button,
@@ -77,7 +77,7 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 	}
 }
 
-// Text link: text, not a box. The core "Link" button style, and the IMET sections' older .btn-link ("View More"), which is underlined.
+// Text link: text, not a box. The core "Link" button style, and the Zoctech sections' older .btn-link ("View More"), which is underlined.
 #{$content} :is(.is-style-button-link, .btn-link) .wp-block-button__link {
 	min-height: 0;
 	padding-block: var(--wp--preset--spacing--4);
@@ -107,18 +107,18 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 	bottom: calc(var(--wp--preset--spacing--2) * -1);
 	left: 0;
 	width: 45%;
-	background: linear-gradient(100deg, transparent 0%, var(--imet-flash, color-mix(in srgb, var(--wp--preset--color--white) 50%, transparent)) 50%, transparent 100%);
+	background: linear-gradient(100deg, transparent 0%, var(--zoctech-flash, color-mix(in srgb, var(--wp--preset--color--white) 50%, transparent)) 50%, transparent 100%);
 	transform: translateX(-180%) skewX(-20deg);
 	pointer-events: none;
-	animation: imet-btn-flash 9s ease-in-out var(--imet-flash-delay, 1.5s) infinite;
+	animation: zoctech-btn-flash 9s ease-in-out var(--zoctech-flash-delay, 1.5s) infinite;
 }
 
 #{$content} .wp-block-button__link:is(:hover, :focus-visible)::after {
-	animation: imet-btn-flash-now 2s ease-in-out;
+	animation: zoctech-btn-flash-now 2s ease-in-out;
 }
 
 #{$content} :is(.is-style-button-white, .is-style-button-outline) .wp-block-button__link {
-	--imet-flash: color-mix(in srgb, var(--wp--preset--color--navy) 14%, transparent);
+	--zoctech-flash: color-mix(in srgb, var(--wp--preset--color--navy) 14%, transparent);
 }
 
 #{$content} .is-style-button-link .wp-block-button__link::after {
@@ -126,14 +126,14 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 }
 
 #{$content} .wp-block-button:nth-child(2n) .wp-block-button__link {
-	--imet-flash-delay: 2.6s;
+	--zoctech-flash-delay: 2.6s;
 }
 
 #{$content} .wp-block-button:nth-child(3n) .wp-block-button__link {
-	--imet-flash-delay: 3.7s;
+	--zoctech-flash-delay: 3.7s;
 }
 
-@keyframes imet-btn-flash {
+@keyframes zoctech-btn-flash {
 
 	0% {
 		transform: translateX(-180%) skewX(-20deg);
@@ -145,7 +145,7 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 	}
 }
 
-@keyframes imet-btn-flash-now {
+@keyframes zoctech-btn-flash-now {
 
 	from {
 		transform: translateX(-180%) skewX(-20deg);
@@ -173,19 +173,19 @@ $content: ':is(.wp-block-post-content, .imet-page-content, .is-root-container):n
 	}
 }
 
-// Focus ring: the gold ring the IMET sections use
-:is(.wp-block-post-content, .imet-page-content, .is-root-container) :is(a, button, summary, [tabindex]):focus-visible {
+// Focus ring: the gold ring the Zoctech sections use
+:is(.wp-block-post-content, .zoctech-page-content, .is-root-container) :is(a, button, summary, [tabindex]):focus-visible {
 	outline: var(--wp--custom--border-width--3) solid var(--wp--preset--color--gold);
 	outline-offset: var(--wp--preset--spacing--3);
 	border-radius: var(--wp--preset--border-radius--4);
 }
 
-// Section rhythm: an IMET section built from core blocks (Group, class "imet-section-band") has the same vertical
-// padding as the IMET section blocks; "-tall" is the 70px variant.
-.imet-section-band {
+// Section rhythm: an Zoctech section built from core blocks (Group, class "zoctech-section-band") has the same vertical
+// padding as the Zoctech section blocks; "-tall" is the 70px variant.
+.zoctech-section-band {
 	padding-block: var(--wp--custom--section--padding);
 }
 
-.imet-section-band-tall {
+.zoctech-section-band-tall {
 	padding-block: var(--wp--custom--section--padding-tall);
 }

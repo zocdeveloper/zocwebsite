@@ -2,12 +2,12 @@
 /**
  * Create the starting menus once.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Menus;
+namespace Zoctech\Theme\Modules\Menus;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -29,7 +29,7 @@ class MenuSeeder implements Registrable {
 	 *
 	 * @var string
 	 */
-	public const OPTION = 'imet_menus_seeded';
+	public const OPTION = 'zoctech_menus_seeded';
 
 	/**
 	 * Version of the default menus.

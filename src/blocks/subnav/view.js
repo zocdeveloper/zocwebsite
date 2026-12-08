@@ -9,7 +9,7 @@ const find = (hash) => {
 	}
 };
 
-each('.wp-block-imet-subnav', (subnav) => {
+each('.wp-block-zoctech-subnav', (subnav) => {
 	const links = subnav.querySelectorAll('.subnav-links a');
 	if (links[0]) {
 		links[0].classList.add('active');
@@ -67,8 +67,8 @@ each('.wp-block-imet-subnav', (subnav) => {
 		}
 	});
 
-	// Every in-page link inside the IMET sections scrolls to just below the bar (and the admin bar when logged in).
-	document.querySelectorAll('.imet-section a[href^="#"]').forEach((a) => {
+	// Every in-page link inside the Zoctech sections scrolls to just below the bar (and the admin bar when logged in).
+	document.querySelectorAll('.zoctech-section a[href^="#"]').forEach((a) => {
 		a.addEventListener('click', (e) => {
 			const target = find(a.getAttribute('href'));
 			if (!target) {

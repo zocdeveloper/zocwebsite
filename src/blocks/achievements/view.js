@@ -34,4 +34,4 @@ const io = new window.IntersectionObserver(
 	{ threshold: 0.4 }
 );
 
-each('.wp-block-imet-achievements .count', (c) => io.observe(c));
+each('.wp-block-zoctech-achievements .count', (c) => io.observe(c));

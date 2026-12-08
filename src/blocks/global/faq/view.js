@@ -5,7 +5,7 @@ import {
 	reduceMotion,
 } from '../../../blocks-shared/view-helpers';
 
-each('.wp-block-imet-faq .faq-acc', (group) =>
+each('.wp-block-zoctech-faq .faq-acc', (group) =>
 	accordion(group, { openFirst: true })
 );
 
@@ -16,7 +16,7 @@ let uid = 0;
 // (.is-card) show 5, and the .is-peek one 1, and their See More shows the rest and goes away. The CSS only hides
 // questions (and only shows the button) once this script has marked the block .is-enhanced, so without JavaScript
 // every question is visible.
-each('.wp-block-imet-faq', (faq) => {
+each('.wp-block-zoctech-faq', (faq) => {
 	const group = faq.querySelector('.faq-acc');
 	const more = faq.querySelector('.faq-more');
 	if (!group || !more) {
@@ -39,20 +39,20 @@ each('.wp-block-imet-faq', (faq) => {
 		return;
 	}
 	if (!group.id) {
-		group.id = 'imet-faq-list-' + ++uid;
+		group.id = 'zoctech-faq-list-' + ++uid;
 	}
 	link.setAttribute('role', 'button');
 	link.setAttribute('aria-controls', group.id);
 	link.setAttribute('aria-expanded', 'false');
 	if (card) {
-		link.textContent = __('View More', 'imet-theme');
+		link.textContent = __('View More', 'zoctech');
 	}
 	link.addEventListener('click', (e) => {
 		e.preventDefault();
 		if (card && group.classList.contains('is-expanded')) {
 			group.classList.remove('is-expanded');
 			link.setAttribute('aria-expanded', 'false');
-			link.textContent = __('View More', 'imet-theme');
+			link.textContent = __('View More', 'zoctech');
 			// Back to the top of the section (its scroll margin clears the sticky header).
 			faq.scrollIntoView({
 				behavior: reduceMotion() ? 'auto' : 'smooth',
@@ -63,7 +63,7 @@ each('.wp-block-imet-faq', (faq) => {
 		group.classList.add('is-expanded');
 		link.setAttribute('aria-expanded', 'true');
 		if (card) {
-			link.textContent = __('View Less', 'imet-theme');
+			link.textContent = __('View Less', 'zoctech');
 		} else {
 			more.classList.add('is-hidden');
 		}

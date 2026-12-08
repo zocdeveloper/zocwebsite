@@ -983,7 +983,7 @@
 			"lineHeight": "1.6",
 			"letterSpacing": "-0.1px"
 		},
-		"css": "/* Header, content and footer sit flush: the page is built from full-width IMET sections that carry their own spacing. */\n.wp-site-blocks > * { margin-block: 0; }"
+		"css": "/* Header, content and footer sit flush: the page is built from full-width Zoctech sections that carry their own spacing. */\n.wp-site-blocks > * { margin-block: 0; }"
 	},
 	"templateParts": [
 		{

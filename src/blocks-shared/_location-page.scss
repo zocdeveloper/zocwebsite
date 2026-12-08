@@ -1,10 +1,10 @@
-/* Location page variants (imet-theme/location-page). Each is opt-in through a class on the section, so the other pages keep
-   their own look: .is-card (FAQ as one soft card), .is-light (achievements on a pale gradient), .is-band (About IMET on
+/* Location page variants (zoctech/location-page). Each is opt-in through a class on the section, so the other pages keep
+   their own look: .is-card (FAQ as one soft card), .is-light (achievements on a pale gradient), .is-band (About Zoctech on
    a navy band) and .is-wide (the "Publish your research" banner edge to edge). Tokens only. */
 
 /* ---------- FAQ in one card (.faq.is-card): every question on one soft peach card with a drop shadow, left-aligned;
    the open question gets a full-width line between it and its answer. One answer open at a time (view.js). ---------- */
-.imet-section.faq.is-card .faq-acc {
+.zoctech-section.faq.is-card .faq-acc {
 	width: min(var(--wp--custom--size--916), 100%);
 	padding: var(--wp--preset--spacing--8) 0;
 	border-radius: var(--wp--preset--border-radius--16);
@@ -12,31 +12,31 @@
 	box-shadow: var(--wp--preset--shadow--soft);
 }
 
-.imet-section.faq.is-card .faq-acc details { border-bottom: 0; }
+.zoctech-section.faq.is-card .faq-acc details { border-bottom: 0; }
 
 /* The card lifts under the pointer (UI review) */
-.imet-section.faq.is-card .faq-acc { transition: box-shadow .2s ease; }
+.zoctech-section.faq.is-card .faq-acc { transition: box-shadow .2s ease; }
 
 @media (hover: hover) {
 
-	.imet-section.faq.is-card .faq-acc:hover { box-shadow: var(--wp--preset--shadow--dropdown); }
+	.zoctech-section.faq.is-card .faq-acc:hover { box-shadow: var(--wp--preset--shadow--dropdown); }
 }
 
 /* A second card FAQ on the page gets its own colour, so the two don't read as one (UI review) */
-.imet-section.faq.is-card.is-alt .faq-acc { background: var(--wp--preset--color--lavender); }
+.zoctech-section.faq.is-card.is-alt .faq-acc { background: var(--wp--preset--color--lavender); }
 
 /* A short list on one card: every question shows, so no "See More" */
-:where(body:not(.editor-styles-wrapper)) .imet-section.faq.is-card.is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: block; }
+:where(body:not(.editor-styles-wrapper)) .zoctech-section.faq.is-card.is-enhanced .faq-acc:not(.is-expanded) details:nth-of-type(n+6) { display: block; }
 
-.imet-section.faq.is-card .faq-more { display: none; }
+.zoctech-section.faq.is-card .faq-more { display: none; }
 
-.imet-section.faq.is-card .faq-acc summary { padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30); text-align: left; }
+.zoctech-section.faq.is-card .faq-acc summary { padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30); text-align: left; }
 
-.imet-section.faq.is-card .faq-acc summary::after { align-self: center; margin-left: var(--wp--preset--spacing--16); }
+.zoctech-section.faq.is-card .faq-acc summary::after { align-self: center; margin-left: var(--wp--preset--spacing--16); }
 
-.imet-section.faq.is-card .faq-acc details[open] summary { border-bottom: 1px solid var(--wp--preset--color--ink); }
+.zoctech-section.faq.is-card .faq-acc details[open] summary { border-bottom: 1px solid var(--wp--preset--color--ink); }
 
-.imet-section.faq.is-card .faq-acc details p {
+.zoctech-section.faq.is-card .faq-acc details p {
 	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30) var(--wp--preset--spacing--24);
 	color: var(--wp--preset--color--ink); /* black, like every FAQ answer (UI review) */
 	font-family: var(--ui);
@@ -49,112 +49,112 @@
    Skipped for people who ask for less motion. */
 @media (prefers-reduced-motion: no-preference) {
 
-	.imet-section.faq.is-card .faq-acc details[open]:not(.is-closing) .acc-body > * { animation: imet-faq-pop .38s cubic-bezier(.34, 1.56, .64, 1) both; }
+	.zoctech-section.faq.is-card .faq-acc details[open]:not(.is-closing) .acc-body > * { animation: zoctech-faq-pop .38s cubic-bezier(.34, 1.56, .64, 1) both; }
 }
 
-@keyframes imet-faq-pop {
+@keyframes zoctech-faq-pop {
 
 	from { opacity: 0; transform: translateY(calc(-1 * var(--wp--preset--spacing--6))) scale(.97); }
 }
 
 /* ---------- Achievements, pale (.achieve.is-light) ---------- */
-.imet-section.achieve.is-light {
+.zoctech-section.achieve.is-light {
 	background: linear-gradient(90deg, var(--wp--preset--color--cream), var(--wp--preset--color--sky));
 	border-radius: 0;
 	color: var(--wp--preset--color--navy);
 }
 
-.imet-section.achieve.is-light :is(h2, .count, .count-label) { color: var(--wp--preset--color--navy); }
+.zoctech-section.achieve.is-light :is(h2, .count, .count-label) { color: var(--wp--preset--color--navy); }
 
 /* On the pale band: rounded like the other cards, and a dark divider after the title (UI review) */
-.imet-section.achieve.is-light { border-radius: var(--wp--preset--border-radius--16); }
+.zoctech-section.achieve.is-light { border-radius: var(--wp--preset--border-radius--16); }
 
-.imet-section.achieve.is-light h2 { border-right-color: var(--wp--preset--color--ink); }
+.zoctech-section.achieve.is-light h2 { border-right-color: var(--wp--preset--color--ink); }
 
-.imet-section.achieve.is-light::before,
-.imet-section.achieve.is-light::after { content: none; }
+.zoctech-section.achieve.is-light::before,
+.zoctech-section.achieve.is-light::after { content: none; }
 
-/* ---------- About IMET on a navy band (.about-card.is-band) ---------- */
-.imet-section.about-card.is-band {
+/* ---------- About Zoctech on a navy band (.about-card.is-band) ---------- */
+.zoctech-section.about-card.is-band {
 	background: var(--wp--preset--color--navy-band);
 	color: var(--wp--preset--color--white);
 }
 
-.imet-section.about-card.is-band :is(.eyebrow-line, .title, .sub) { color: var(--wp--preset--color--white); }
+.zoctech-section.about-card.is-band :is(.eyebrow-line, .title, .sub) { color: var(--wp--preset--color--white); }
 
-.imet-section.about-card.is-band .eyebrow-line { color: var(--wp--preset--color--gold); }
+.zoctech-section.about-card.is-band .eyebrow-line { color: var(--wp--preset--color--gold); }
 
-.imet-section.about-card.is-band .about-box { display: block; width: min(var(--wp--custom--size--1102), 100%); padding: 0; background: none; }
+.zoctech-section.about-card.is-band .about-box { display: block; width: min(var(--wp--custom--size--1102), 100%); padding: 0; background: none; }
 
-.imet-section.about-card.is-band .about-ticks { columns: 2; column-gap: var(--wp--preset--spacing--40); }
+.zoctech-section.about-card.is-band .about-ticks { columns: 2; column-gap: var(--wp--preset--spacing--40); }
 
-.imet-section.about-card.is-band .about-box li { color: var(--wp--preset--color--white); break-inside: avoid; }
+.zoctech-section.about-card.is-band .about-box li { color: var(--wp--preset--color--white); break-inside: avoid; }
 
-.imet-section.about-card.is-band .about-key { display: none; }
+.zoctech-section.about-card.is-band .about-key { display: none; }
 
 @media (max-width: 640px) {
 
-	.imet-section.about-card.is-band .about-ticks { columns: 1; }
+	.zoctech-section.about-card.is-band .about-ticks { columns: 1; }
 }
 
 /* ---------- "Publish your research" as a navy card at the content width (.cta-wrap.is-publish.is-wide): a large bulb,
    a gold eyebrow with its line, a bold three-line title and the intro, then the journals graphic (Figma). ---------- */
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .imet-container { width: min(var(--wp--style--global--wide-size), 100% - var(--wp--preset--spacing--40)); }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .zoctech-container { width: min(var(--wp--style--global--wide-size), 100% - var(--wp--preset--spacing--40)); }
 
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta { gap: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--32) var(--wp--preset--spacing--40); border-radius: var(--wp--preset--border-radius--16); /* rounded like the other cards (UI review) */ background: var(--wp--preset--color--navy-footer); }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta { gap: var(--wp--preset--spacing--40); padding: var(--wp--preset--spacing--32) var(--wp--preset--spacing--40); border-radius: var(--wp--preset--border-radius--16); /* rounded like the other cards (UI review) */ background: var(--wp--preset--color--navy-footer); }
 
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta-bulb { flex: 0 0 var(--wp--custom--size--155); }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta-bulb { flex: 0 0 var(--wp--custom--size--155); }
 
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta-text { flex: 1 1 auto; max-width: var(--wp--custom--size--380); margin: 0; }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta-text { flex: 1 1 auto; max-width: var(--wp--custom--size--380); margin: 0; }
 
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta h2 { font-size: var(--wp--preset--font-size--29); font-weight: 700; line-height: 1.3; }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta h2 { font-size: var(--wp--preset--font-size--29); font-weight: 700; line-height: 1.3; }
 
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta-sub { margin-top: var(--wp--preset--spacing--16); font-size: var(--wp--preset--font-size--small); line-height: 1.6; }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta-sub { margin-top: var(--wp--preset--spacing--16); font-size: var(--wp--preset--font-size--small); line-height: 1.6; }
 
-.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta-photo { flex: 0 1 var(--wp--custom--size--380); width: auto; margin: 0 0 0 auto; }
+.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta-photo { flex: 0 1 var(--wp--custom--size--380); width: auto; margin: 0 0 0 auto; }
 
 @media (max-width: 900px) {
 
-	.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta { padding: var(--wp--preset--spacing--32) var(--wp--preset--spacing--20); }
+	.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta { padding: var(--wp--preset--spacing--32) var(--wp--preset--spacing--20); }
 
-	.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta-text { max-width: none; text-align: center; } /* stacked: centred under the bulb, like the eyebrow */
+	.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta-text { max-width: none; text-align: center; } /* stacked: centred under the bulb, like the eyebrow */
 
-	.imet-section.cta-wrap.is-style-home.is-publish.is-wide .cta-photo { flex: none; margin: 0; } /* stacked, a flex basis would turn into a fixed height */
+	.zoctech-section.cta-wrap.is-style-home.is-publish.is-wide .cta-photo { flex: none; margin: 0; } /* stacked, a flex basis would turn into a fixed height */
 }
 
 /* ---------- Tab panels of cards (.tabs.is-cards): laid out like the DBA and MBA pages' tabs. One grey panel per tab
    (the plain .tab-panel, tabs/style.scss), its cards side by side in two columns, each opening with a ticked lead
    line, the whole text shown. ---------- */
-.imet-section.tabs.is-cards .tab-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--24) var(--wp--preset--spacing--40); align-items: start; }
+.zoctech-section.tabs.is-cards .tab-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--24) var(--wp--preset--spacing--40); align-items: start; }
 
-.imet-section.tabs.is-cards .tab-panel[hidden] { display: none; }
+.zoctech-section.tabs.is-cards .tab-panel[hidden] { display: none; }
 
 /* The text hangs off the tick: every line in the card starts where the lead's text starts. */
-.imet-section.tabs.is-cards .tab-card { padding-left: var(--wp--preset--spacing--30); color: var(--wp--preset--color--grey-900); font-family: var(--wp--preset--font-family--montserrat); font-size: var(--wp--preset--font-size--normal); line-height: 1.56; }
+.zoctech-section.tabs.is-cards .tab-card { padding-left: var(--wp--preset--spacing--30); color: var(--wp--preset--color--grey-900); font-family: var(--wp--preset--font-family--montserrat); font-size: var(--wp--preset--font-size--normal); line-height: 1.56; }
 
-.imet-section.tabs.is-cards .tab-card > :first-child { margin-top: 0; }
+.zoctech-section.tabs.is-cards .tab-card > :first-child { margin-top: 0; }
 
-.imet-section.tabs.is-cards .tab-card > * + * { margin-top: var(--wp--preset--spacing--4); }
+.zoctech-section.tabs.is-cards .tab-card > * + * { margin-top: var(--wp--preset--spacing--4); }
 
-.imet-section.tabs.is-cards .tab-card-lead { position: relative; }
+.zoctech-section.tabs.is-cards .tab-card-lead { position: relative; }
 
-.imet-section.tabs.is-cards .tab-card-lead::before { content: ""; position: absolute; left: calc(-1 * var(--wp--preset--spacing--30)); top: var(--wp--preset--spacing--4); width: var(--wp--preset--spacing--17); height: var(--wp--preset--spacing--17); background: url(../../../images/imet/tick-green.svg) /* this file builds to assets/build/blocks/shared/ */ center / contain no-repeat; }
+.zoctech-section.tabs.is-cards .tab-card-lead::before { content: ""; position: absolute; left: calc(-1 * var(--wp--preset--spacing--30)); top: var(--wp--preset--spacing--4); width: var(--wp--preset--spacing--17); height: var(--wp--preset--spacing--17); background: url(../../../images/zoctech/tick-green.svg) /* this file builds to assets/build/blocks/shared/ */ center / contain no-repeat; }
 
-.imet-section.tabs.is-cards .tab-card-lead strong { color: var(--wp--preset--color--ink); font-weight: 600; }
+.zoctech-section.tabs.is-cards .tab-card-lead strong { color: var(--wp--preset--color--ink); font-weight: 600; }
 
 /* Lists inside a card: plain numbers and bullets, not the panel's ticked two-column list. */
-.imet-section.tabs.is-cards .tab-card :is(ol, ul) { display: block; margin: 0; padding-left: var(--wp--preset--spacing--20); }
+.zoctech-section.tabs.is-cards .tab-card :is(ol, ul) { display: block; margin: 0; padding-left: var(--wp--preset--spacing--20); }
 
-.imet-section.tabs.is-cards .tab-card ol { list-style: decimal; }
+.zoctech-section.tabs.is-cards .tab-card ol { list-style: decimal; }
 
-.imet-section.tabs.is-cards .tab-card ul { list-style: disc; }
+.zoctech-section.tabs.is-cards .tab-card ul { list-style: disc; }
 
-.imet-section.tabs.is-cards .tab-card li { min-height: 0; margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; }
+.zoctech-section.tabs.is-cards .tab-card li { min-height: 0; margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; }
 
-.imet-section.tabs.is-cards .tab-card li::before { content: none; }
+.zoctech-section.tabs.is-cards .tab-card li::before { content: none; }
 
 @media (max-width: 900px) {
 
-	.imet-section.tabs.is-cards .tab-panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--wp--preset--spacing--18); }
+	.zoctech-section.tabs.is-cards .tab-panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--wp--preset--spacing--18); }
 }
 

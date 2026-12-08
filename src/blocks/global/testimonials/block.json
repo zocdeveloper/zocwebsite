@@ -1,20 +1,20 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/testimonials",
-	"title": "IMET Testimonials",
-	"category": "imet",
+	"name": "zoctech/testimonials",
+	"title": "Zoctech Testimonials",
+	"category": "zoctech",
 	"icon": "format-quote",
 	"description": "Header, quote cards with a LinkedIn link, and a View More link. Duplicate a card to add one; set each LinkedIn link to the person's profile.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section",
 		"testimonials",
 		"reviews",
 		"clients"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false,
@@ -28,14 +28,14 @@
 			"default": "full"
 		}
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "section testimonials",
 		"anchor": ""
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"viewScript": "file:./view.js",

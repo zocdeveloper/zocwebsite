@@ -2,13 +2,13 @@
 /**
  * Test LinkPhotoSections class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Patterns\LinkPhotoSections;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Patterns\LinkPhotoSections;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class LinkPhotoSectionsTest
@@ -34,13 +34,13 @@ class LinkPhotoSectionsTest extends TestCase {
 	 * An image block as the page patterns saved it.
 	 *
 	 * @param string $slot Wrapper class.
-	 * @param string $file Image file in assets/images/imet.
+	 * @param string $file Image file in assets/images/zoctech.
 	 *
 	 * @return string Block markup.
 	 */
 	private function image( string $slot, string $file ): string {
 		return '<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"' . $slot . '"} -->' . "\n"
-			. '<figure class="wp-block-image size-full ' . $slot . '"><img src="https://example.com/wp-content/themes/imet-theme/assets/images/imet/' . $file . '" alt="x"/></figure>' . "\n"
+			. '<figure class="wp-block-image size-full ' . $slot . '"><img src="https://example.com/wp-content/themes/zoctech/assets/images/zoctech/' . $file . '" alt="x"/></figure>' . "\n"
 			. '<!-- /wp:image -->';
 	}
 
@@ -111,7 +111,7 @@ class LinkPhotoSectionsTest extends TestCase {
 	public function test_reports_a_section_it_cannot_match(): void {
 		// A raw "&" in the block attributes: WordPress would write it as \u0026, so the saved text is not found as is.
 		$content = '<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"join-photo","metadata":{"name":"A & B"}} -->' . "\n"
-			. '<figure class="wp-block-image size-full join-photo"><img src="https://example.com/wp-content/themes/imet-theme/assets/images/imet/course-requirements.webp" alt="x"/></figure>' . "\n"
+			. '<figure class="wp-block-image size-full join-photo"><img src="https://example.com/wp-content/themes/zoctech/assets/images/zoctech/course-requirements.webp" alt="x"/></figure>' . "\n"
 			. '<!-- /wp:image -->';
 
 		$result = LinkPhotoSections::link( $content, self::IDS );

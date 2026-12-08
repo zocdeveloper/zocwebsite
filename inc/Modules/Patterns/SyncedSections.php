@@ -2,12 +2,12 @@
 /**
  * Shared sections as synced patterns: fix once, shown everywhere.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Patterns;
+namespace Zoctech\Theme\Modules\Patterns;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 use WP_Block_Patterns_Registry;
@@ -23,7 +23,7 @@ use WP_Block_Patterns_Registry;
  *
  * The first time an administrator opens wp-admin, this creates each one from the theme's hidden source pattern. It
  * never updates or duplicates them afterwards (the team owns them from then on), and only recreates one that was
- * deleted for good. The page patterns use block() to place them. They are filed under "IMET: Shared Sections
+ * deleted for good. The page patterns use block() to place them. They are filed under "Zoctech: Shared Sections
  * (reusable)" in the inserter and in Patterns.
  *
  * @since 1.1.5
@@ -36,7 +36,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.5
 	 * @var string
 	 */
-	public const OPTION = 'imet_synced_sections';
+	public const OPTION = 'zoctech_synced_sections';
 
 	/**
 	 * Option holding the version of the setup that last ran (bumped when existing sections need a one-time update).
@@ -44,7 +44,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.6
 	 * @var string
 	 */
-	public const VERSION_OPTION = 'imet_synced_sections_version';
+	public const VERSION_OPTION = 'zoctech_synced_sections_version';
 
 	/**
 	 * Setup version: 2 files every section under the shared category; 3 adds the photo sections; 4 adds the MBA and DBA
@@ -61,7 +61,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.6
 	 * @var string
 	 */
-	public const CATEGORY = 'imet-shared';
+	public const CATEGORY = 'zoctech-shared';
 
 	/**
 	 * Post meta that marks a synced pattern as a theme section (its value is the section key).
@@ -69,7 +69,7 @@ class SyncedSections implements Registrable {
 	 * @since 1.1.5
 	 * @var string
 	 */
-	public const META = '_imet_section';
+	public const META = '_zoctech_section';
 
 	/**
 	 * The shared sections: key => title of the synced pattern and the theme pattern it starts from. Optional:
@@ -83,103 +83,103 @@ class SyncedSections implements Registrable {
 	public const SECTIONS = [
 		'offer-banner'         => [
 			'title'   => 'Offer Banner',
-			'pattern' => 'imet-theme/offer-banner',
+			'pattern' => 'zoctech/offer-banner',
 		],
 		'clients-testimonials' => [
 			'title'   => 'Testimonials – Global',
-			'pattern' => 'imet-theme/clients-testimonials',
+			'pattern' => 'zoctech/clients-testimonials',
 			'was'     => 'Clients Testimonials',
 		],
 		'mba-testimonials'     => [
 			'title'   => 'Testimonials – MBA',
-			'pattern' => 'imet-theme/mba-testimonials',
+			'pattern' => 'zoctech/mba-testimonials',
 			'copy'    => 'clients-testimonials',
 			'replace' => [ 'during their DBA doctor of business administration online experience' => 'during their online MBA experience' ],
 		],
 		'dba-testimonials'     => [
 			'title'   => 'Testimonials – DBA',
-			'pattern' => 'imet-theme/dba-testimonials',
+			'pattern' => 'zoctech/dba-testimonials',
 			'copy'    => 'clients-testimonials',
 		],
 		'cta-next-chapter'     => [
 			'title'   => 'CTA: Step Into Your Next Chapter',
-			'pattern' => 'imet-theme/cta-next-chapter',
+			'pattern' => 'zoctech/cta-next-chapter',
 		],
 		'achievements'         => [
 			'title'   => 'Our Achievements',
-			'pattern' => 'imet-theme/achievements',
+			'pattern' => 'zoctech/achievements',
 		],
 		'career-table'         => [
 			'title'   => 'Career Table',
-			'pattern' => 'imet-theme/career-table',
+			'pattern' => 'zoctech/career-table',
 		],
 		'offices-map'          => [
 			'title'   => 'Offices Map',
-			'pattern' => 'imet-theme/offices-map',
+			'pattern' => 'zoctech/offices-map',
 		],
 		'photo-dba-requirements'        => [
 			'title'   => 'Photo: DBA Eligibility Criteria',
-			'pattern' => 'imet-theme/photo-dba-requirements',
+			'pattern' => 'zoctech/photo-dba-requirements',
 		],
 		'photo-dba-benefits'            => [
 			'title'   => 'Photo: DBA Benefits',
-			'pattern' => 'imet-theme/photo-dba-benefits',
+			'pattern' => 'zoctech/photo-dba-benefits',
 		],
 		'photo-dba-highlights'          => [
 			'title'   => 'Photo: DBA Category Highlights',
-			'pattern' => 'imet-theme/photo-dba-highlights',
+			'pattern' => 'zoctech/photo-dba-highlights',
 		],
 		'photo-dba-graduate'            => [
 			'title'   => 'Photo: DBA Category Graduate',
-			'pattern' => 'imet-theme/photo-dba-graduate',
+			'pattern' => 'zoctech/photo-dba-graduate',
 		],
 		'photo-mba-highlights'          => [
 			'title'   => 'Photo: MBA Highlights',
-			'pattern' => 'imet-theme/photo-mba-highlights',
+			'pattern' => 'zoctech/photo-mba-highlights',
 		],
 		'photo-mba-usp'                 => [
 			'title'   => 'Photo: MBA USP',
-			'pattern' => 'imet-theme/photo-mba-usp',
+			'pattern' => 'zoctech/photo-mba-usp',
 		],
 		'photo-mba-course-highlights'   => [
 			'title'   => 'Photo: MBA Course Highlights',
-			'pattern' => 'imet-theme/photo-mba-course-highlights',
+			'pattern' => 'zoctech/photo-mba-course-highlights',
 		],
 		'photo-mba-course-requirements' => [
 			'title'   => 'Photo: MBA Course Requirements',
-			'pattern' => 'imet-theme/photo-mba-course-requirements',
+			'pattern' => 'zoctech/photo-mba-course-requirements',
 		],
 		'photo-mba-course-benefits'     => [
 			'title'   => 'Photo: MBA Course Benefits',
-			'pattern' => 'imet-theme/photo-mba-course-benefits',
+			'pattern' => 'zoctech/photo-mba-course-benefits',
 		],
 		'photo-location'                => [
 			'title'   => 'Photo: Location Highlights',
-			'pattern' => 'imet-theme/photo-location',
+			'pattern' => 'zoctech/photo-location',
 		],
 		'photo-home-doctorate'          => [
 			'title'   => 'Photo: Home Doctorate Tab',
-			'pattern' => 'imet-theme/photo-home-doctorate',
+			'pattern' => 'zoctech/photo-home-doctorate',
 		],
 		'photo-home-mba'                => [
 			'title'   => 'Photo: Home MBA Tab',
-			'pattern' => 'imet-theme/photo-home-mba',
+			'pattern' => 'zoctech/photo-home-mba',
 		],
 		'photo-why-1'                   => [
 			'title'   => 'Photo: Why Choose 1 (Research-Driven)',
-			'pattern' => 'imet-theme/photo-why-1',
+			'pattern' => 'zoctech/photo-why-1',
 		],
 		'photo-why-2'                   => [
 			'title'   => 'Photo: Why Choose 2 (Affordable)',
-			'pattern' => 'imet-theme/photo-why-2',
+			'pattern' => 'zoctech/photo-why-2',
 		],
 		'photo-why-3'                   => [
 			'title'   => 'Photo: Why Choose 3 (100% Online)',
-			'pattern' => 'imet-theme/photo-why-3',
+			'pattern' => 'zoctech/photo-why-3',
 		],
 		'photo-why-4'                   => [
 			'title'   => 'Photo: Why Choose 4 (Mentoring)',
-			'pattern' => 'imet-theme/photo-why-4',
+			'pattern' => 'zoctech/photo-why-4',
 		],
 	];
 
@@ -368,7 +368,7 @@ class SyncedSections implements Registrable {
 			return (int) $term->term_id;
 		}
 
-		$made = wp_insert_term( __( 'IMET: Shared Sections (reusable)', 'imet-theme' ), 'wp_pattern_category', [ 'slug' => self::CATEGORY ] );
+		$made = wp_insert_term( __( 'Zoctech: Shared Sections (reusable)', 'zoctech' ), 'wp_pattern_category', [ 'slug' => self::CATEGORY ] );
 
 		return is_wp_error( $made ) ? 0 : (int) $made['term_id'];
 	}

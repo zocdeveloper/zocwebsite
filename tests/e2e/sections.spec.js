@@ -135,7 +135,7 @@ test.describe('Home success stories', () => {
 	});
 });
 
-test.describe('About Us, What you gain with IMET', () => {
+test.describe('About Us, What you gain with Zoctech', () => {
 	test('hovering a chip or an orbit icon switches the card', async ({
 		page,
 	}, testInfo) => {

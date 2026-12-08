@@ -1,7 +1,7 @@
 /* Benefit cards as tabs: the first card is open; clicking (or Enter/Space on) another opens it and closes the rest. */
 import { each } from '../../blocks-shared/view-helpers';
 
-each('.wp-block-imet-overview .benefit-list', (list) => {
+each('.wp-block-zoctech-overview .benefit-list', (list) => {
 	const cards = [...list.querySelectorAll('.ben-item')];
 	if (cards.length < 2) {
 		return;

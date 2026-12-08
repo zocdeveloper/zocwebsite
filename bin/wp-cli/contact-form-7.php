@@ -3,14 +3,14 @@
  * WP-CLI: create or update the theme's Contact Form 7 forms: "Contact Us" (the Contact page; the same fields as the
  * theme's advisor form) and "Newsletter" (the footer's "Get tech news": an email field and Submit).
  *
- * Usage (Contact Form 7 active): wp eval 'require "wp-content/themes/imet-theme/bin/wp-cli/contact-form-7.php";'
+ * Usage (Contact Form 7 active): wp eval 'require "wp-content/themes/zoctech/bin/wp-cli/contact-form-7.php";'
  * (not `wp eval-file`, which rejects the strict_types declaration). Contact Form 7 6.2+ needs PHP 8.3: where the
  * command line's PHP is older (Hostinger: 8.2), run WP-CLI with /opt/alt/php83/usr/bin/php.
  * Running it again updates the same forms. It prints their shortcodes (the theme places them by title, so the ids
- * don't matter). The styles are in src/blocks-shared/_contact-form-7.scss, keyed to the imet-cf7-* classes used here;
+ * don't matter). The styles are in src/blocks-shared/_contact-form-7.scss, keyed to the zoctech-cf7-* classes used here;
  * the footer's colours for the newsletter in _header-footer.scss.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
@@ -27,7 +27,7 @@ if ( ! defined( 'WP_CLI' ) || ! class_exists( 'WPCF7_ContactForm' ) ) {
  * @param array<string, mixed>  $mail     Mail settings (merged over the plugin's defaults).
  * @param array<string, string> $messages Messages to replace (e.g. mail_sent_ok), merged over the plugin's.
  */
-function imet_theme_cli_cf7_save( string $title, string $form, array $mail, array $messages = [] ): void {
+function zoctech_theme_cli_cf7_save( string $title, string $form, array $mail, array $messages = [] ): void {
 	$existing = get_posts(
 		[
 			'post_type'   => 'wpcf7_contact_form',
@@ -70,7 +70,7 @@ function imet_theme_cli_cf7_save( string $title, string $form, array $mail, arra
  *
  * @param string $recipient Where messages are emailed.
  */
-function imet_theme_cli_contact_form_7( string $recipient ): void {
+function zoctech_theme_cli_contact_form_7( string $recipient ): void {
 	$codes        = [
 		'🇦🇪 +971|+971',
 		'🇮🇳 +91|+91',
@@ -95,13 +95,13 @@ function imet_theme_cli_contact_form_7( string $recipient ): void {
 	$form = implode(
 		"\n",
 		[
-			'<label class="imet-cf7-field"><span class="imet-cf7-label">Full Name</span>[text* your-name autocomplete:name placeholder "Full Name"]</label>',
-			'<div class="imet-cf7-phone"><label class="imet-cf7-code"><span class="imet-cf7-label">Country code</span>[select your-code autocomplete:tel-country-code ' . $code_options . ']</label><label class="imet-cf7-field"><span class="imet-cf7-label">Phone Number</span>[tel* your-phone autocomplete:tel-national placeholder "Phone Number"]</label></div>',
-			'<label class="imet-cf7-field"><span class="imet-cf7-label">Email</span>[email* your-email autocomplete:email placeholder "Email"]</label>',
-			'<label class="imet-cf7-field"><span class="imet-cf7-label">LinkedIn URL</span>[url your-linkedin placeholder "LinkedIn URL"]</label>',
-			'<label class="imet-cf7-field"><span class="imet-cf7-label">Message</span>[textarea your-message x3 placeholder "Message"]</label>',
-			'<div class="imet-cf7-consent">[checkbox your-consent use_label_element "I signup to receive promotional notification on WhatsApp & messages|yes"]</div>',
-			'<div class="imet-cf7-actions">[submit "Submit"]</div>',
+			'<label class="zoctech-cf7-field"><span class="zoctech-cf7-label">Full Name</span>[text* your-name autocomplete:name placeholder "Full Name"]</label>',
+			'<div class="zoctech-cf7-phone"><label class="zoctech-cf7-code"><span class="zoctech-cf7-label">Country code</span>[select your-code autocomplete:tel-country-code ' . $code_options . ']</label><label class="zoctech-cf7-field"><span class="zoctech-cf7-label">Phone Number</span>[tel* your-phone autocomplete:tel-national placeholder "Phone Number"]</label></div>',
+			'<label class="zoctech-cf7-field"><span class="zoctech-cf7-label">Email</span>[email* your-email autocomplete:email placeholder "Email"]</label>',
+			'<label class="zoctech-cf7-field"><span class="zoctech-cf7-label">LinkedIn URL</span>[url your-linkedin placeholder "LinkedIn URL"]</label>',
+			'<label class="zoctech-cf7-field"><span class="zoctech-cf7-label">Message</span>[textarea your-message x3 placeholder "Message"]</label>',
+			'<div class="zoctech-cf7-consent">[checkbox your-consent use_label_element "I signup to receive promotional notification on WhatsApp & messages|yes"]</div>',
+			'<div class="zoctech-cf7-actions">[submit "Submit"]</div>',
 		]
 	);
 
@@ -121,7 +121,7 @@ function imet_theme_cli_contact_form_7( string $recipient ): void {
 		]
 	);
 
-	imet_theme_cli_cf7_save(
+	zoctech_theme_cli_cf7_save(
 		'Contact Us',
 		$form,
 		[
@@ -138,14 +138,14 @@ function imet_theme_cli_contact_form_7( string $recipient ): void {
  *
  * @param string $recipient Where sign-ups are emailed.
  */
-function imet_theme_cli_newsletter_form( string $recipient ): void {
-	imet_theme_cli_cf7_save(
+function zoctech_theme_cli_newsletter_form( string $recipient ): void {
+	zoctech_theme_cli_cf7_save(
 		'Newsletter',
 		implode(
 			"\n",
 			[
-				'<label class="imet-cf7-field"><span class="imet-cf7-label">Email</span>[email* your-email autocomplete:email placeholder "Your email address"]</label>',
-				'<div class="imet-cf7-actions">[submit "Submit"]</div>',
+				'<label class="zoctech-cf7-field"><span class="zoctech-cf7-label">Email</span>[email* your-email autocomplete:email placeholder "Your email address"]</label>',
+				'<div class="zoctech-cf7-actions">[submit "Submit"]</div>',
 			]
 		),
 		[
@@ -158,5 +158,5 @@ function imet_theme_cli_newsletter_form( string $recipient ): void {
 	);
 }
 
-imet_theme_cli_contact_form_7( 'zocdeveloper@gmail.com' );
-imet_theme_cli_newsletter_form( 'zocdeveloper@gmail.com' );
+zoctech_theme_cli_contact_form_7( 'zocdeveloper@gmail.com' );
+zoctech_theme_cli_newsletter_form( 'zocdeveloper@gmail.com' );

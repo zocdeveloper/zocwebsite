@@ -43,7 +43,7 @@ const side = ({ left, width }) =>
 		: `left: ${left}%;`;
 
 const rules = Object.entries(spec).map(([key, s]) => {
-	const sel = `.imet-section .photo-chips.is-pc-${key}`;
+	const sel = `.zoctech-section .photo-chips.is-pc-${key}`;
 	return [
 		`${sel} { --pc-ratio: ${s.ratio}; --pc-fs: ${s.fontSize}cqi; }`,
 		...s.chips.map(

@@ -2,12 +2,12 @@
 /**
  * Theme setup configuration.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Core;
+namespace Zoctech\Theme\Core;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -43,7 +43,7 @@ class ThemeSetup implements Registrable {
 		add_theme_support( 'editor-styles' ); // Without it add_editor_style() is ignored in the iframed editor.
 
 		// The header and footer styles, so the editors see them as they are on the site.
-		if ( file_exists( IMET_PATH . '/assets/build/css/editor/editor.css' ) ) {
+		if ( file_exists( ZOCTECH_PATH . '/assets/build/css/editor/editor.css' ) ) {
 			add_editor_style( 'assets/build/css/editor/editor.css' );
 		}
 	}
@@ -54,7 +54,7 @@ class ThemeSetup implements Registrable {
 	 * @since 1.0.0
 	 */
 	public function register_image_sizes(): void {
-		add_image_size( 'imet-featured', 1200, 630, true );
+		add_image_size( 'zoctech-featured', 1200, 630, true );
 	}
 
 	/**
@@ -66,7 +66,7 @@ class ThemeSetup implements Registrable {
 	 */
 	public function load_textdomain(): void {
 		load_theme_textdomain(
-			'imet-theme',
+			'zoctech',
 			get_template_directory() . '/languages'
 		);
 	}
@@ -96,24 +96,24 @@ class ThemeSetup implements Registrable {
 	 * own category, see SyncedSections).
 	 *
 	 * @since 1.0.0
-	 * @since 1.1.6 Adds "IMET: Full Pages".
+	 * @since 1.1.6 Adds "Zoctech: Full Pages".
 	 *
 	 * @action init
 	 */
 	public function register_pattern_categories(): void {
 		register_block_pattern_category(
-			'imet-pages',
+			'zoctech-pages',
 			[
-				'label'       => __( 'IMET: Full Pages', 'imet-theme' ),
-				'description' => __( 'Whole pages in the IMET design (Home, DBA, MBA, Location, Alumni, Blog). Insert one into an empty page.', 'imet-theme' ),
+				'label'       => __( 'Zoctech: Full Pages', 'zoctech' ),
+				'description' => __( 'Whole pages in the Zoctech design (Home, DBA, MBA, Location, Alumni, Blog). Insert one into an empty page.', 'zoctech' ),
 			]
 		);
 
 		register_block_pattern_category(
-			'imet-sections',
+			'zoctech-sections',
 			[
-				'label'       => __( 'IMET: Sections', 'imet-theme' ),
-				'description' => __( 'Single sections in the IMET design to add to a page; each copy is edited on its own page.', 'imet-theme' ),
+				'label'       => __( 'Zoctech: Sections', 'zoctech' ),
+				'description' => __( 'Single sections in the Zoctech design to add to a page; each copy is edited on its own page.', 'zoctech' ),
 			]
 		);
 	}

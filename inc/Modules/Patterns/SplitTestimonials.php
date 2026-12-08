@@ -2,12 +2,12 @@
 /**
  * One-time switch of the MBA and DBA pages to their own testimonials.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Patterns;
+namespace Zoctech\Theme\Modules\Patterns;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -30,7 +30,7 @@ class SplitTestimonials implements Registrable {
 	 * @since 1.1.20
 	 * @var string
 	 */
-	public const OPTION = 'imet_testimonials_split';
+	public const OPTION = 'zoctech_testimonials_split';
 
 	/**
 	 * Version of the switch.

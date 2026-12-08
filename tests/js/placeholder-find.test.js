@@ -3,7 +3,7 @@ import {
 	PLACEHOLDER,
 } from '../../src/blocks-shared/placeholder-find';
 
-const ph = `https://example.com/wp-content/themes/imet-theme/assets/images/imet/${PLACEHOLDER}`;
+const ph = `https://example.com/wp-content/themes/zoctech/assets/images/zoctech/${PLACEHOLDER}`;
 const synced = {
 	7: { html: `<img src="${ph}"/>`, name: 'Photo: MBA USP' },
 	8: { html: '<img src="real.jpg"/>', name: 'Photo: Location Highlights' },

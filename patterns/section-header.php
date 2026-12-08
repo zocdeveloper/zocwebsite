@@ -1,21 +1,21 @@
 <?php
 /**
  * Title: Section header
- * Slug: imet-theme/section-header
- * Description: Eyebrow, section title and subtitle, centred, as every IMET section opens.
- * Categories: imet-sections
- * Keywords: imet, section
+ * Slug: zoctech/section-header
+ * Description: Eyebrow, section title and subtitle, centred, as every Zoctech section opens.
+ * Categories: zoctech-sections
+ * Keywords: zoctech, section
  * Viewport Width: 1440
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:group {"className":"imet-section-head","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--content-size)"}} -->
-<div class="wp-block-group imet-section-head">
+<!-- wp:group {"className":"zoctech-section-head","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","contentSize":"var(--wp--style--global--content-size)"}} -->
+<div class="wp-block-group zoctech-section-head">
 <!-- wp:paragraph {"className":"is-style-paragraph-eyebrow"} -->
 <p class="is-style-paragraph-eyebrow">Eyebrow</p>
 <!-- /wp:paragraph -->

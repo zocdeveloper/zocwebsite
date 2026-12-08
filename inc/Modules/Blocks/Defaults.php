@@ -1,13 +1,13 @@
 <?php
 /**
- * Default inner content of the IMET section blocks.
+ * Default inner content of the Zoctech section blocks.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blocks;
+namespace Zoctech\Theme\Modules\Blocks;
 
 /**
  * Class Defaults
@@ -33,18 +33,18 @@ class Defaults {
 	 * @param string|null $blocks_dir Built blocks directory; defaults to the theme's assets/build/blocks.
 	 */
 	public function __construct( ?string $blocks_dir = null ) {
-		$this->blocks_dir = $blocks_dir ?? IMET_PATH . '/assets/build/blocks/';
+		$this->blocks_dir = $blocks_dir ?? ZOCTECH_PATH . '/assets/build/blocks/';
 	}
 
 	/**
 	 * Default content of one block.
 	 *
-	 * @param string $block_name Block name, e.g. `imet/hero`.
+	 * @param string $block_name Block name, e.g. `zoctech/hero`.
 	 *
 	 * @return string Block markup, or an empty string when the block has none.
 	 */
 	public function get( string $block_name ): string {
-		$file = Blocks::block_dir( rtrim( $this->blocks_dir, '/' ), substr( $block_name, strlen( 'imet/' ) ) ) . '/default.html';
+		$file = Blocks::block_dir( rtrim( $this->blocks_dir, '/' ), substr( $block_name, strlen( 'zoctech/' ) ) ) . '/default.html';
 
 		if ( ! is_readable( $file ) ) {
 			return '';
@@ -89,7 +89,7 @@ class Defaults {
 
 		return (string) preg_replace_callback(
 			'/\{\{URL:([^}]*)\}\}/',
-			static fn ( array $token ): string => esc_url( get_theme_file_uri( 'assets/images/imet/' . $token[1] ) ),
+			static fn ( array $token ): string => esc_url( get_theme_file_uri( 'assets/images/zoctech/' . $token[1] ) ),
 			$html
 		);
 	}

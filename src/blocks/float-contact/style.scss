@@ -1,5 +1,5 @@
-/* IMET Floating Contact (imet/float-contact). Root element: .imet-section.float-contact */
-.imet-section.float-contact {
+/* Zoctech Floating Contact (zoctech/float-contact). Root element: .zoctech-section.float-contact */
+.zoctech-section.float-contact {
 	position: fixed;
 	left: 0;
 	bottom: 30px;
@@ -7,7 +7,7 @@
 }
 
 /* The link text is the white label; the green WhatsApp circle sits to its left. */
-.imet-section .wa-link a {
+.zoctech-section .wa-link a {
 	position: relative;
 	display: inline-block;
 	margin-left: 40px;
@@ -21,7 +21,7 @@
 	box-shadow: 0 1px 6px rgba(0,0,0,.15);
 }
 
-.imet-section .wa-link a::before {
+.zoctech-section .wa-link a::before {
 	content: "";
 	position: absolute;
 	left: -52px;
@@ -37,5 +37,5 @@
 /* Phones: just the WhatsApp circle (the label covered page text); the text stays for screen readers */
 @media (max-width: 640px) {
 
-	.imet-section .wa-link a { width: 0; height: 42px; margin-left: 66px; padding: 0; overflow: visible; background: transparent; box-shadow: none; color: transparent; font-size: 0; } /* circle 14px from the edge */
+	.zoctech-section .wa-link a { width: 0; height: 42px; margin-left: 66px; padding: 0; overflow: visible; background: transparent; box-shadow: none; color: transparent; font-size: 0; } /* circle 14px from the edge */
 }

@@ -2,12 +2,12 @@
 /**
  * One-time link of saved pages to the synced photo sections.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Patterns;
+namespace Zoctech\Theme\Modules\Patterns;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -15,7 +15,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class LinkPhotoSections
  *
  * Pages saved before the photo sections were synced keep their own copy: an old photo with labels drawn into it, or an
- * inline copy of the labelled section. `wp imet-theme link-photo-sections` swaps exactly those blocks for a reference to
+ * inline copy of the labelled section. `wp zoctech link-photo-sections` swaps exactly those blocks for a reference to
  * the synced section, so later edits of that section reach the page. Everything else on the page stays as saved.
  *
  * It only reports by default; `--yes` saves (each page gets a revision, so a page can be rolled back on its own). It is
@@ -25,14 +25,14 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Such sections are listed as waiting; replace the photo in the synced pattern (Patterns > My patterns), then run again.
  *
  * The command lives in the theme because it links pages to the theme's own synced sections. If other data migrations
- * are added later, move it next to `wp imet migrate` in the imet-core plugin.
+ * are added later, move it next to `wp zoctech migrate` in the zoctech-core plugin.
  *
  * @since 1.1.11
  */
 class LinkPhotoSections implements Registrable {
 
 	/**
-	 * Old photos (file in assets/images/imet) => the synced section that replaces them. A file used in two places is
+	 * Old photos (file in assets/images/zoctech) => the synced section that replaces them. A file used in two places is
 	 * keyed by its wrapper class as well (`slot:file`).
 	 *
 	 * @since 1.1.11
@@ -98,7 +98,7 @@ class LinkPhotoSections implements Registrable {
 	 */
 	public function register_hooks(): void {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
-			\WP_CLI::add_command( 'imet-theme link-photo-sections', [ $this, 'run' ] );
+			\WP_CLI::add_command( 'zoctech link-photo-sections', [ $this, 'run' ] );
 		}
 	}
 
@@ -115,8 +115,8 @@ class LinkPhotoSections implements Registrable {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imet-theme link-photo-sections
-	 *     wp imet-theme link-photo-sections 247 --yes
+	 *     wp zoctech link-photo-sections
+	 *     wp zoctech link-photo-sections 247 --yes
 	 *
 	 * @since 1.1.11
 	 *
@@ -300,7 +300,7 @@ class LinkPhotoSections implements Registrable {
 		$classes = preg_split( '/\s+/', (string) ( $block['attrs']['className'] ?? '' ) ) ?: [];
 		$slot    = (string) ( $classes[0] ?? '' );
 
-		if ( 'core/image' === $block['blockName'] && preg_match( '#/images/imet/([A-Za-z0-9._-]+)"#', (string) $block['innerHTML'], $m ) ) {
+		if ( 'core/image' === $block['blockName'] && preg_match( '#/images/zoctech/([A-Za-z0-9._-]+)"#', (string) $block['innerHTML'], $m ) ) {
 			return self::PHOTOS[ $slot . ':' . $m[1] ] ?? self::PHOTOS[ $m[1] ] ?? '';
 		}
 

@@ -2,7 +2,7 @@
  * About Us, "Study from anywhere": an interactive map of the partner centres (as on leadershipprograms.ca).
  *
  * The markup is core blocks: the partner-centre cards (.ab-loc) and a map picture (.ab-map-img). This script swaps the
- * picture for the theme's world map (assets/images/imet/world-map.svg, loaded next to the picture), with a pin for every
+ * picture for the theme's world map (assets/images/zoctech/world-map.svg, loaded next to the picture), with a pin for every
  * centre and dashed routes from Dubai. Hovering, focusing or clicking a pin or a partner-centre card selects its region:
  * its countries turn navy and its pins are labelled. The map also steps through the regions every few seconds until
  * someone interacts (not with reduced motion). Without JavaScript, or if the map can't load, the picture stays.
@@ -15,7 +15,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 // Shown part of the 950 x 620 map: no Antarctica, so the inhabited world fills the card.
 const VIEW = '40 45 880 450';
 
-// Where the routes start: IMET's Dubai office.
+// Where the routes start: Zoctech's Dubai office.
 const HUB = [604, 262];
 
 /*

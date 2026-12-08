@@ -2,17 +2,17 @@
 /**
  * Test the Util helpers.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Components;
-use IMET\Theme\Core\Logger;
-use IMET\Theme\Core\Templates;
-use IMET\Theme\Helpers\Util;
-use IMET\Theme\Main;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Components;
+use Zoctech\Theme\Core\Logger;
+use Zoctech\Theme\Core\Templates;
+use Zoctech\Theme\Helpers\Util;
+use Zoctech\Theme\Main;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class UtilTest
@@ -133,7 +133,7 @@ class UtilTest extends TestCase {
 	 * @param string $php Component template source.
 	 */
 	private function write_component( string $php ): void {
-		$dir = untrailingslashit( IMET_PATH ) . '/src/components/' . self::COMPONENT;
+		$dir = untrailingslashit( ZOCTECH_PATH ) . '/src/components/' . self::COMPONENT;
 		$this->write( $dir, self::COMPONENT . '.php', $php );
 	}
 
@@ -143,7 +143,7 @@ class UtilTest extends TestCase {
 	 * @param string $php Template source.
 	 */
 	private function write_template( string $php ): void {
-		$this->write( untrailingslashit( IMET_PATH ) . '/template-parts', self::TEMPLATE . '.php', $php );
+		$this->write( untrailingslashit( ZOCTECH_PATH ) . '/template-parts', self::TEMPLATE . '.php', $php );
 	}
 
 	/**

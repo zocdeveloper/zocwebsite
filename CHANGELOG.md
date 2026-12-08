@@ -12,7 +12,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- FAQ sections redesigned (every IMET FAQ block except the country pages' FAQ cards, `.is-card`): a light grey band with the heading centred, an "Other FAQs" row of gold pill links under it (About IMET Worldwide, DBA General Q&A, MBA General Q&A, leaving out the page the visitor is on; `Modules\Blocks\FaqLinks`, added at render), the questions as rounded cards 12px apart with a round chevron that turns navy and flips when open (the open card gets a navy border and a shadow), the first 7 questions shown instead of 5, and the button under them a navy pill that toggles View More / View Less (View Less returns to the top of the section). Every page keeps its own questions and answers: no content changed.
+- FAQ sections redesigned (every Zoctech FAQ block except the country pages' FAQ cards, `.is-card`): a light grey band with the heading centred, an "Other FAQs" row of gold pill links under it (About Zoctech, DBA General Q&A, MBA General Q&A, leaving out the page the visitor is on; `Modules\Blocks\FaqLinks`, added at render), the questions as rounded cards 12px apart with a round chevron that turns navy and flips when open (the open card gets a navy border and a shadow), the first 7 questions shown instead of 5, and the button under them a navy pill that toggles View More / View Less (View Less returns to the top of the section). Every page keeps its own questions and answers: no content changed.
 
 ## 1.1.120 - 2026-12-06
 
@@ -28,13 +28,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- DBA course pages, Curriculum section: a "Download Brochure" button under the terms (pattern `imet-theme/dba-course-page`; the live DBA pages got the same button in their saved content). The button links to the DBA brochure PDF and carries the class `imet-brochure`, so IMET Core opens its brochure popup instead: the visitor gives their name, email and phone and gets the brochure by email (and a download link straight away). Without JavaScript the link opens the PDF. The accordion's last-item rule is now `details:last-of-type`, so the button after the terms doesn't change their borders.
+- DBA course pages, Curriculum section: a "Download Brochure" button under the terms (pattern `zoctech/dba-course-page`; the live DBA pages got the same button in their saved content). The button links to the DBA brochure PDF and carries the class `zoctech-brochure`, so Zoctech Core opens its brochure popup instead: the visitor gives their name, email and phone and gets the brochure by email (and a download link straight away). Without JavaScript the link opens the PDF. The accordion's last-item rule is now `details:last-of-type`, so the button after the terms doesn't change their borders.
 
 ## 1.1.118 - 2026-12-03
 
 ### Fixed
 
-- Home, "Why IMET Worldwide?" cards: less space between the text and the photo. The cards no longer have a fixed 426px minimum height: they are all as tall as the tallest card's text and photo, and the text keeps 16px under it instead of 48px, so the gap above the photos is about 40px smaller. The 48px room under the text for the row's pause button stays on phones only, where the button can sit over a card.
+- Home, "Why Zoctech?" cards: less space between the text and the photo. The cards no longer have a fixed 426px minimum height: they are all as tall as the tallest card's text and photo, and the text keeps 16px under it instead of 48px, so the gap above the photos is about 40px smaller. The 48px room under the text for the row's pause button stays on phones only, where the button can sit over a card.
 
 ## 1.1.117 - 2026-12-03
 
@@ -52,13 +52,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- Offices map: each office's address links to Google Maps. When an address paragraph in the office list is a link, the map's address card shows the address as that link and an "Open in Google Maps" link under it (both open in a new tab); hovering the card stops the auto-tour so the link doesn't change under the pointer. The source pattern `imet-theme/offices-map` links all five addresses; the live "Offices Map" synced pattern got the same links.
+- Offices map: each office's address links to Google Maps. When an address paragraph in the office list is a link, the map's address card shows the address as that link and an "Open in Google Maps" link under it (both open in a new tab); hovering the card stops the auto-tour so the link doesn't change under the pointer. The source pattern `zoctech/offices-map` links all five addresses; the live "Offices Map" synced pattern got the same links.
 
 ## 1.1.114 - 2026-12-02
 
 ### Changed
 
-- The offices map ("A global presence across 5 countries", `imet/offices-map`) is now a shared section: one synced pattern, "Offices Map" (Patterns > My patterns, under "IMET: Shared Sections (reusable)"), that the Home, About Us and Contact pages all show. Editing it on any of those pages, or in Patterns, changes it on all three. The theme creates it once from the hidden source pattern `imet-theme/offices-map` (`SyncedSections`, setup version 5), and the Home, About Us and Contact page patterns place it with `SyncedSections::block( 'offices-map' )`. Its anchor is `#offices` on every page (no links used `#centers`). Existing pages keep their saved copies, so the live pages were switched to the synced pattern separately.
+- The offices map ("A global presence across 5 countries", `zoctech/offices-map`) is now a shared section: one synced pattern, "Offices Map" (Patterns > My patterns, under "Zoctech: Shared Sections (reusable)"), that the Home, About Us and Contact pages all show. Editing it on any of those pages, or in Patterns, changes it on all three. The theme creates it once from the hidden source pattern `zoctech/offices-map` (`SyncedSections`, setup version 5), and the Home, About Us and Contact page patterns place it with `SyncedSections::block( 'offices-map' )`. Its anchor is `#offices` on every page (no links used `#centers`). Existing pages keep their saved copies, so the live pages were switched to the synced pattern separately.
 
 ## 1.1.113 - 2026-12-02
 
@@ -69,20 +69,20 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- About Us pattern: the "Study from anywhere" partner map (`ab-map`, a static map with Canada, Singapore and Australia pins) is replaced by the offices map from the Contact and Home pages (`imet/offices-map`, "A global presence across 5 countries", with the Dubai, USA, India, UK and Germany tabs). It keeps the `#centers` anchor. The live About page (post 329) keeps its saved copy, so it needs the same swap in its content.
+- About Us pattern: the "Study from anywhere" partner map (`ab-map`, a static map with Canada, Singapore and Australia pins) is replaced by the offices map from the Contact and Home pages (`zoctech/offices-map`, "A global presence across 5 countries", with the Dubai, USA, India, UK and Germany tabs). It keeps the `#centers` anchor. The live About page (post 329) keeps its saved copy, so it needs the same swap in its content.
 
 ## 1.1.112 - 2026-12-01
 
 ### Changed
 
-- Mobile page speed: the IMET blocks' front-end scripts (`imet-*-view-script`) print at the end of the page instead of in the head (`Assets::view_scripts_in_footer`). They were already deferred, but every one depends on `wp-i18n` (and so `wp-hooks`), and WordPress printed those two in the head ahead of them as render-blocking requests (mobile Lighthouse: ~1 s each on the critical path). The view scripts still run after the page is parsed, as before.
+- Mobile page speed: the Zoctech blocks' front-end scripts (`zoctech-*-view-script`) print at the end of the page instead of in the head (`Assets::view_scripts_in_footer`). They were already deferred, but every one depends on `wp-i18n` (and so `wp-hooks`), and WordPress printed those two in the head ahead of them as render-blocking requests (mobile Lighthouse: ~1 s each on the critical path). The view scripts still run after the page is parsed, as before.
 - Gliding rows (`marquee()`, `src/blocks-shared/view-helpers.js`): the animation frame no longer reads layout. The loop width, the copies and whether the row overflows are measured on setup and when the row or an item changes size (ResizeObserver), not every frame; reading `offsetLeft`/`scrollWidth` right after another row wrote its `scrollLeft` forced a layout per row per frame (Lighthouse "Forced reflow", ~1.3 s of style and layout on the Home page). A row asks for no frames while it is off screen, paused, stopped or static, and the rows start gliding once the page has loaded instead of during the first paint. What visitors see is unchanged.
 
 ## 1.1.111 - 2026-12-01
 
 ### Fixed
 
-- Footer on phones: the India and Germany offices show their own flags (classes `imet-footer-office-in` and `imet-footer-office-de`, new `flag-de.svg`); they showed Singapore's and the UK's.
+- Footer on phones: the India and Germany offices show their own flags (classes `zoctech-footer-office-in` and `zoctech-footer-office-de`, new `flag-de.svg`); they showed Singapore's and the UK's.
 
 ## 1.1.110 - 2026-12-01
 
@@ -112,7 +112,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- Program card rows ("Our Master's (MBA) Specializations", "Related Programs", every `imet/specializations` row) now always glide. With few programs (three on the MBA page), one set of copies only filled the row, so it sat still showing each card twice; `marquee()` (`src/blocks-shared/view-helpers.js`) now adds copies until the row can scroll a full loop, and rechecks when the width changes.
+- Program card rows ("Our Master's (MBA) Specializations", "Related Programs", every `zoctech/specializations` row) now always glide. With few programs (three on the MBA page), one set of copies only filled the row, so it sat still showing each card twice; `marquee()` (`src/blocks-shared/view-helpers.js`) now adds copies until the row can scroll a full loop, and rechecks when the width changes.
 
 ### Changed
 
@@ -127,9 +127,9 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Footer: "Follow Us" (LinkedIn) and "Refer & Earn" move from the about column to where the newsletter was, under the Doctorate (DBA) list (`.imet-footer-connect`). On phones they come after the link groups.
+- Footer: "Follow Us" (LinkedIn) and "Refer & Earn" move from the about column to where the newsletter was, under the Doctorate (DBA) list (`.zoctech-footer-connect`). On phones they come after the link groups.
 - Footer: the five offices (Dubai, USA, India, UK, Germany) are one row across the full footer width, under both columns, with the dividing rule above them; tablets keep two per row, phones the boxed list.
-- Footer: "Doctorate Programs by Country" is a dropdown on every screen. It starts closed; from 768px up its heading is an uppercase toggle with a caret that opens a rounded box of six columns, one per country (USA, UK, Canada, UAE, Nigeria, Kenya; three per row on tablets), each a heading over its links, one per line. Each country is now its own group (`.imet-footer-country`) inside `.imet-footer-country-grid`; `footer-accordion.js` no longer keeps this group open.
+- Footer: "Doctorate Programs by Country" is a dropdown on every screen. It starts closed; from 768px up its heading is an uppercase toggle with a caret that opens a rounded box of six columns, one per country (USA, UK, Canada, UAE, Nigeria, Kenya; three per row on tablets), each a heading over its links, one per line. Each country is now its own group (`.zoctech-footer-country`) inside `.zoctech-footer-country-grid`; `footer-accordion.js` no longer keeps this group open.
 
 ### Fixed
 
@@ -139,7 +139,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- New block "IMET Offices Map" (`imet/offices-map`): a world map of the offices with one tab per office (Dubai, USA, India, UK, Germany) and each office's full street address. The chosen office's country turns navy, its pin shows a label and a dashed arc runs to it from Dubai; a card in the lower-left corner shows "0N · Office" and the address. Tabs, pins and countries are clickable, arrow keys move between tabs, and the map tours the offices by itself until someone uses it (not with "reduce motion"). On phones the tabs scroll sideways and the card sits under the map.
+- New block "Zoctech Offices Map" (`zoctech/offices-map`): a world map of the offices with one tab per office (Dubai, USA, India, UK, Germany) and each office's full street address. The chosen office's country turns navy, its pin shows a label and a dashed arc runs to it from Dubai; a card in the lower-left corner shows "0N · Office" and the address. Tabs, pins and countries are clickable, arrow keys move between tabs, and the map tours the offices by itself until someone uses it (not with "reduce motion"). On phones the tabs scroll sideways and the card sits under the map.
 - The office names and addresses are an ordinary editable list in the block (`.om-office.om-<key>`: heading = tab, paragraph = address); the tabs and card are built from it. Without JavaScript, and in the editor, the list shows as cards.
 - The map (`map.svg`, 27 KB gzipped) is a separate file loaded only when the section comes near the screen, so it adds nothing to the page's first load; its space is reserved to avoid a layout shift. `Blocks::add_map_url` puts its URL on the section. `bin/build-world-map.mjs` rebuilds it (needed only for a new office location).
 
@@ -166,7 +166,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- Footer newsletter form ("Get tech news") on the blog category archives, search results and the 404 page: it showed the browser's plain field and button, and at tablet width (1024px) the email field ran out of its column so the page scrolled sideways. The form's styles are part of the shared section styles, which only loaded on pages built with IMET blocks; they now load on every page (`PageStyles::enqueue_base`). Everything else in them is scoped to IMET sections, so those pages are otherwise unchanged; pages that already loaded them are unchanged.
+- Footer newsletter form ("Get tech news") on the blog category archives, search results and the 404 page: it showed the browser's plain field and button, and at tablet width (1024px) the email field ran out of its column so the page scrolled sideways. The form's styles are part of the shared section styles, which only loaded on pages built with Zoctech blocks; they now load on every page (`PageStyles::enqueue_base`). Everything else in them is scoped to Zoctech sections, so those pages are otherwise unchanged; pages that already loaded them are unchanged.
 
 ## 1.1.101 - 2026-11-25
 
@@ -197,14 +197,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Case Studies page: lists the new Case Study post type (from the imet-core plugin) instead of blog posts in the "Case Studies" category, which was empty, so the page showed the latest blog posts. Each card shows the photo, the name, the summary and Read More, which opens the case study PDF in a new tab (a Button bound to the PDF field with the core/post-meta block binding); a case study without a PDF shows no Read More. The hero's "Read Latest Case Study" opens the newest case study's PDF. Below the Related Programs band the page lists every other case study (the View More button went: there is no archive page to send it to).
+- Case Studies page: lists the new Case Study post type (from the zoctech-core plugin) instead of blog posts in the "Case Studies" category, which was empty, so the page showed the latest blog posts. Each card shows the photo, the name, the summary and Read More, which opens the case study PDF in a new tab (a Button bound to the PDF field with the core/post-meta block binding); a case study without a PDF shows no Read More. The hero's "Read Latest Case Study" opens the newest case study's PDF. Below the Related Programs band the page lists every other case study (the View More button went: there is no archive page to send it to).
 
 ## 1.1.94 - 2026-11-23
 
 ### Changed
 
-- Mobile page speed: the shared section stylesheet (`base.css`, ~180 KB, on every page) no longer carries the styles of single pages. About, Alumni, Blog, the blog article, Contact, Accreditation, the text pages, Testimonials, Success Stories, Case Studies, Convocation and the photo chips are each their own file (`page-<name>.css`), loaded only on pages whose IMET blocks use that page's class prefix (`ab-`, `bp-`, ...; `Modules\Blocks\PageStyles`). The shared styles are four small parts (~55 KB together).
-- The cascade is unchanged: the shared parts are split at the places where the page styles used to be included, and the `imet-base` handle gets its dependencies in that original order, so each page's styles print exactly where they used to. Checked with before/after screenshots of every page that uses them (desktop and phone): identical apart from animation timing and anti-aliasing.
+- Mobile page speed: the shared section stylesheet (`base.css`, ~180 KB, on every page) no longer carries the styles of single pages. About, Alumni, Blog, the blog article, Contact, Accreditation, the text pages, Testimonials, Success Stories, Case Studies, Convocation and the photo chips are each their own file (`page-<name>.css`), loaded only on pages whose Zoctech blocks use that page's class prefix (`ab-`, `bp-`, ...; `Modules\Blocks\PageStyles`). The shared styles are four small parts (~55 KB together).
+- The cascade is unchanged: the shared parts are split at the places where the page styles used to be included, and the `zoctech-base` handle gets its dependencies in that original order, so each page's styles print exactly where they used to. Checked with before/after screenshots of every page that uses them (desktop and phone): identical apart from animation timing and anti-aliasing.
 - The block editor loads every page stylesheet.
 - The inline stylesheet budget is raised from 160 KB to 260 KB (`Assets::INLINE_STYLES_LIMIT`), so the heaviest pages (Home, the program pages) inline the shared parts too instead of linking 2–3 of them.
 
@@ -213,7 +213,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Changed
 
 - Mobile page speed (Largest Contentful Paint): the block stylesheets are now printed inside the page instead of loading as separate files that hold back the first paint. WordPress does this for stylesheets up to a total size, raised from 20 KB to 160 KB (`Assets::INLINE_STYLES_LIMIT`). Every page now links 3 stylesheets (the shared `base.css`, `styles.css` and Contact Form 7's) instead of up to 16. The empty `core-navigation.css` is no longer a request.
-- Images: the section that opens a page loads its images straight away, like the hero. Blog, About, Contact and the other pages that open with a plain IMET Section had their top image set to load lazily; on the Blog that image is the Largest Contentful Paint element.
+- Images: the section that opens a page loads its images straight away, like the hero. Blog, About, Contact and the other pages that open with a plain Zoctech Section had their top image set to load lazily; on the Blog that image is the Largest Contentful Paint element.
 
 ## 1.1.92 - 2026-11-22
 
@@ -238,18 +238,18 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Blog article, to the "DBA file 16/10" design at 1440px: the columns are 1102px wide, lined up with the header's logo and Contact button (article 769px, 20px gap, 313px sidebar; before 1200px). "IMET BLOG" is in the serif font on the darker footer navy, the category links in Montserrat 15px with a thin gold underline. The title starts level with the top of the photo, and its column reaches a little past the sidebar so "Detection & Prevention" keeps one line. The tag chips are smaller and sit on one row. The share icon sits on a light pink square. The article text is 16px on 24px lines with 24px between paragraphs (headings stay 25px). The advisor form card in the sidebar is tighter (rounder corners, fields 9px apart).
+- Blog article, to the "DBA file 16/10" design at 1440px: the columns are 1102px wide, lined up with the header's logo and Contact button (article 769px, 20px gap, 313px sidebar; before 1200px). "Zoctech BLOG" is in the serif font on the darker footer navy, the category links in Montserrat 15px with a thin gold underline. The title starts level with the top of the photo, and its column reaches a little past the sidebar so "Detection & Prevention" keeps one line. The tag chips are smaller and sit on one row. The share icon sits on a light pink square. The article text is 16px on 24px lines with 24px between paragraphs (headings stay 25px). The advisor form card in the sidebar is tighter (rounder corners, fields 9px apart).
 - Blog article, "Our Related Blogs": under the article and the sidebar, 916px wide as in the design, so each title takes about three lines instead of five or six.
-- Blog article: every post now shows the design's article parts without anyone editing it. The TL;DR box at the top is built from the post's excerpt (each line of the excerpt is a numbered point; one sentence fills the width). The "Doctorate in Business Administration for IT Leaders" card goes before the 2nd heading, the "Build job-ready skills with IMET" banner before the 4th, and "Recommended Blog/Reading" (the newest other post, with its title and image) before the 6th; at the end of a shorter post. A post that already has one of these parts keeps its own and doesn't get a second.
+- Blog article: every post now shows the design's article parts without anyone editing it. The TL;DR box at the top is built from the post's excerpt (each line of the excerpt is a numbered point; one sentence fills the width). The "Doctorate in Business Administration for IT Leaders" card goes before the 2nd heading, the "Build job-ready skills with Zoctech" banner before the 4th, and "Recommended Blog/Reading" (the newest other post, with its title and image) before the 6th; at the end of a shorter post. A post that already has one of these parts keeps its own and doesn't get a second.
 - Blog article: a post without tags shows its categories as the coloured chips under the title, so the chips are never missing.
-- Blog article parts to the design: "TL;DR" and "Build job-ready skills with IMET" in the serif font, the banner blue to lighter blue, the program card 620px wide on light blue with a 198px photo.
+- Blog article parts to the design: "TL;DR" and "Build job-ready skills with Zoctech" in the serif font, the banner blue to lighter blue, the program card 620px wide on light blue with a 198px photo.
 - New size tokens `313` and `620`.
 
 ## 1.1.88 - 2026-11-21
 
 ### Changed
 
-- About Us, "What you gain with IMET": the six cards follow the design. Each photo sits on the right at its own shape and fades into the card (grey or navy) from its left edge, with the text running over the faded part; headings fit on one line; 12px corners. Research publication: the logo collage sits low on the right, crisp, with the design's "ResearchGate" and "Web of Science" badges added (hidden on phones, where they would cover the text). A short gold line under "Gain with IMET", and a narrower intro.
+- About Us, "What you gain with Zoctech": the six cards follow the design. Each photo sits on the right at its own shape and fades into the card (grey or navy) from its left edge, with the text running over the faded part; headings fit on one line; 12px corners. Research publication: the logo collage sits low on the right, crisp, with the design's "ResearchGate" and "Web of Science" badges added (hidden on phones, where they would cover the text). A short gold line under "Gain with Zoctech", and a narrower intro.
 
 ## 1.1.87 - 2026-11-21
 
@@ -266,7 +266,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Removed
 
 - About Us, "Study from anywhere": the five partner-centre cards beside the map (Dubai, Singapore, Australia, Canada, Netherlands). They repeated what the map already shows. The map works without them.
-- About Us pattern: the "Global Map" label above "Study from anywhere". The live About Us page was edited directly too (backup on the server in `~/imet-backups/`).
+- About Us pattern: the "Global Map" label above "Study from anywhere". The live About Us page was edited directly too (backup on the server in `~/zoctech-backups/`).
 
 ## 1.1.85 - 2026-11-21
 
@@ -279,7 +279,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Changed
 
 - Blog article, author box: restyled to the design. Light-blue background, the author's name in a blue serif font (new "Serif" font family in `theme.json`: Georgia, nothing to download), a larger photo, more padding, and a slightly larger sideways LinkedIn logo.
-- Blog article, author box: the LinkedIn logo and its divider always show. When the author's Website field isn't a LinkedIn address, the logo links to IMET's LinkedIn page. Before, the logo was missing for authors without a LinkedIn link.
+- Blog article, author box: the LinkedIn logo and its divider always show. When the author's Website field isn't a LinkedIn address, the logo links to Zoctech's LinkedIn page. Before, the logo was missing for authors without a LinkedIn link.
 - Blog article, sidebar: while the header is slid away (scrolling down), the advisor form moves up to 16px from the top of the screen instead of keeping the 110px header gap, and slides back down with the header. The sidebar's height changes with it, so the bottom doesn't jump.
 
 ### Removed
@@ -298,7 +298,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- Section bar (imet/subnav), laptops and tablets: below 1200px the links are slimmer (14px padding, 15px text), so all seven fit at 1024px. Before, the last one was cut off at the edge. Where the bar still scrolls sideways (tablets, phones), the edge with more links behind it fades out, and the active link scrolls into view. When two links point at the same section (location pages: "Our Programs" and "Specializations"), only the first lights up.
+- Section bar (zoctech/subnav), laptops and tablets: below 1200px the links are slimmer (14px padding, 15px text), so all seven fit at 1024px. Before, the last one was cut off at the edge. Where the bar still scrolls sideways (tablets, phones), the edge with more links behind it fades out, and the active link scrolls into view. When two links point at the same section (location pages: "Our Programs" and "Specializations"), only the first lights up.
 - About Us, "Study from anywhere": on laptops (900–1199px) the two columns are even again and long web addresses wrap, so the partner cards' addresses stay inside the cards. They ran past the edges at 1024px.
 - Buttons that went nowhere (`href="#"`) in the theme's patterns and block defaults:
   - View Case Studies → `/case-studies/`
@@ -315,7 +315,7 @@ All notable changes to this project are documented in this file. The format is b
   - The "Doctorate (DBA) Programs" column has bulleted, underlined links again, with the POPULAR badge on the heading's line (no asterisk).
   - "Doctorate Programs by Country" is a heading per country (USA, UK, Canada, UAE, West Africa) over its row of links, instead of one combined list.
   - A new "Get tech news" sign-up under the Doctorate column: an email field and a white Submit button (Contact Form 7 form "Newsletter", created by `bin/wp-cli/contact-form-7.php`; sign-ups are emailed to zocdeveloper@gmail.com). On phones it sits after the link groups.
-  - More compact type: tabs and links 14–15px, column and office headings 16px, "IMET Worldwide" 24px.
+  - More compact type: tabs and links 14–15px, column and office headings 16px, "Zoctech" 24px.
   - Copyright: "© 2018 to <year> imetworldwide.com. All rights reserved".
   - The footer template part has a saved copy on each site, which needs the new markup.
 - Browser test for the footer sign-up (renders, needs an email, never sends).
@@ -341,7 +341,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Contact Us page redesigned (new pattern `imet-theme/contact-page`, styles in `src/blocks-shared/_contact-page.scss`). It was a text page with bulleted office lists, the same email four times, an empty "24×7 Support" heading and a bold intro. Now:
+- Contact Us page redesigned (new pattern `zoctech/contact-page`, styles in `src/blocks-shared/_contact-page.scss`). It was a text page with bulleted office lists, the same email four times, an empty "24×7 Support" heading and a bold intro. Now:
   - a "24×7 Support" header with the title and intro;
   - email and phone cards, with clickable `mailto:` and `tel:` links;
   - the four offices (Dubai, Singapore, USA, UK) as cards with their round flags;
@@ -393,7 +393,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- About Us, "What you gain with IMET": an interactive section in the style of leadershipprograms.ca/about. Six icons on a ring around the IMET logo, a numbered card and a row of chips (The Dr. title, Research publication, Public speaking, Flexible online study, EMI and scholarships, Personal branding). Hovering, focusing or clicking a chip or an icon shows its card. The card steps through all six every 4 seconds until someone interacts, and never with reduced motion. The chips are a keyboard tab list (arrow keys, Home, End). Without JavaScript all six cards show. The script (`src/js/frontend/gain-orbit.js`) loads only on a page with this section. It replaces the static circle picture and the single "The Dr. title" card. Saved copies of the About Us page need the new section content.
+- About Us, "What you gain with Zoctech": an interactive section in the style of leadershipprograms.ca/about. Six icons on a ring around the Zoctech logo, a numbered card and a row of chips (The Dr. title, Research publication, Public speaking, Flexible online study, EMI and scholarships, Personal branding). Hovering, focusing or clicking a chip or an icon shows its card. The card steps through all six every 4 seconds until someone interacts, and never with reduced motion. The chips are a keyboard tab list (arrow keys, Home, End). Without JavaScript all six cards show. The script (`src/js/frontend/gain-orbit.js`) loads only on a page with this section. It replaces the static circle picture and the single "The Dr. title" card. Saved copies of the About Us page need the new section content.
 - About Us, "Study from anywhere": an interactive partner-centre map in the style of leadershipprograms.ca. Region chips (North America, Europe, Middle East, Asia Pacific) sit above the theme's world map. Partner countries are tinted, the selected region's countries turn navy with labelled, pulsing pins, and dashed routes run from Dubai. A label card shows the region, its countries and its centres. Hovering, focusing or clicking a chip, a pin or a partner-centre card selects its region. The map steps through the regions every 4.5 seconds until someone interacts, and never with reduced motion. The script (`src/js/frontend/partner-map.js`) swaps out the existing map picture, so the page's saved content needs no change. Without JavaScript the picture stays. On desktop the map takes the wider column, and on phones the label card sits under the map.
 - Browser tests for both About Us sections.
 
@@ -435,29 +435,29 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- Fee banner (`imet/cost-banner`) on desktop: the cap-and-diploma picture stays inside the card's fee side; it no longer rises above the card's top edge or shows through the "45%" ribbon and the scholarship text. The scholarship side is centred top-to-bottom with even room on both sides, and its heading tops out at 32px so it fits on one line beside the ribbon.
+- Fee banner (`zoctech/cost-banner`) on desktop: the cap-and-diploma picture stays inside the card's fee side; it no longer rises above the card's top edge or shows through the "45%" ribbon and the scholarship text. The scholarship side is centred top-to-bottom with even room on both sides, and its heading tops out at 32px so it fits on one line beside the ribbon.
 
 ## 1.1.69 - 2026-11-17
 
 ### Added
 
-- `home-why-online.webp`: the new picture for the "Online, Flexible & Affordable Program" card in the Home page's "Why Choose IMET Worldwide" section (the page's own content points at it).
+- `home-why-online.webp`: the new picture for the "Online, Flexible & Affordable Program" card in the Home page's "Why Choose Zoctech" section (the page's own content points at it).
 
 ## 1.1.68 - 2026-11-17
 
 ### Added
 
-- `home-why-brand.webp`: the new picture for the "Digital Presence & Brand Visibility" card in the Home page's "Why Choose IMET Worldwide" section (the page's own content points at it).
+- `home-why-brand.webp`: the new picture for the "Digital Presence & Brand Visibility" card in the Home page's "Why Choose Zoctech" section (the page's own content points at it).
 
 ### Fixed
 
-- Home, "Why Choose IMET Worldwide" cards on phones: the pictures are shown whole. A generic rule held them to 180px high, which cut the bottom (and the labels drawn in the picture) off the taller new pictures.
+- Home, "Why Choose Zoctech" cards on phones: the pictures are shown whole. A generic rule held them to 180px high, which cut the bottom (and the labels drawn in the picture) off the taller new pictures.
 
 ## 1.1.67 - 2026-11-17
 
 ### Added
 
-- `home-why-research.webp`: the new picture for the "Personalized Research Guidance" card in the Home page's "Why Choose IMET Worldwide" section (the page's own content points at it).
+- `home-why-research.webp`: the new picture for the "Personalized Research Guidance" card in the Home page's "Why Choose Zoctech" section (the page's own content points at it).
 
 ## 1.1.66 - 2026-11-17
 
@@ -481,14 +481,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- "Executive Growth Pathways" cards (`imet/usp-bento`), on tablets and phones: the Flexibility and Executive Guidance text no longer runs over the photo (the text keeps clear of the photo's width, and the photos are 110px wide under 1000px); the Industry-Focused, Global Recognition and Executive Guidance titles wrap instead of being cut off at the card's edge under 1000px.
+- "Executive Growth Pathways" cards (`zoctech/usp-bento`), on tablets and phones: the Flexibility and Executive Guidance text no longer runs over the photo (the text keeps clear of the photo's width, and the photos are 110px wide under 1000px); the Industry-Focused, Global Recognition and Executive Guidance titles wrap instead of being cut off at the card's edge under 1000px.
 - Industry-Focused card: the tags behind the text fade out towards the text, so it stays readable.
 
 ## 1.1.62 - 2026-11-17
 
 ### Fixed
 
-- "Executive Growth Pathways" cards (`imet/usp-bento`): the Flexibility card's photo fills the card from top to bottom again (it kept its own height and left a gap above it).
+- "Executive Growth Pathways" cards (`zoctech/usp-bento`): the Flexibility card's photo fills the card from top to bottom again (it kept its own height and left a gap above it).
 
 ## 1.1.61 - 2026-11-17
 
@@ -510,15 +510,15 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- "Testimonials Page" pattern (IMET: Full Pages) and `_testimonials-page.scss`: a centred heading (eyebrow, title, lead) on a lavender-to-cream band and a full-width row of learner cards (photo, name, role, LinkedIn badge, quote) that glides sideways and loops (the shared `marquee`, with its pause button; hover, focus or touch pauses it; scrolls by hand without JavaScript or with reduced motion). Duplicate a card to add a learner. Four learner photos (`testimonial-*.webp`).
+- "Testimonials Page" pattern (Zoctech: Full Pages) and `_testimonials-page.scss`: a centred heading (eyebrow, title, lead) on a lavender-to-cream band and a full-width row of learner cards (photo, name, role, LinkedIn badge, quote) that glides sideways and loops (the shared `marquee`, with its pause button; hover, focus or touch pauses it; scrolls by hand without JavaScript or with reduced motion). Duplicate a card to add a learner. Four learner photos (`testimonial-*.webp`).
 - Tokens: gradient `learners`, shadow `float`, sizes `304` and `416`.
 
 ## 1.1.58 - 2026-11-15
 
 ### Added
 
-- "Text Page" pattern (IMET: Full Pages) and `_text-page.scss`: the Accreditation hero (breadcrumb, title, lead) with room below its text, then the text on a white card styled like a blog article (headings, lists, tables, questions as `core/details`) beside the sticky advisor form. Testimonial cards keep their own look inside it. Used for the pages rebuilt from the live site: Privacy Policy, Why Choose IMET, Contact, Assessment, Resources, Refer & Earn, Testimonials.
-- Advisor form: a note naming the requested file for gated downloads (`.imet-advisor-form__download`, imet-core).
+- "Text Page" pattern (Zoctech: Full Pages) and `_text-page.scss`: the Accreditation hero (breadcrumb, title, lead) with room below its text, then the text on a white card styled like a blog article (headings, lists, tables, questions as `core/details`) beside the sticky advisor form. Testimonial cards keep their own look inside it. Used for the pages rebuilt from the live site: Privacy Policy, Why Choose Zoctech, Contact, Assessment, Resources, Refer & Earn, Testimonials.
+- Advisor form: a note naming the requested file for gated downloads (`.zoctech-advisor-form__download`, zoctech-core).
 
 ## 1.1.57 - 2026-11-15
 
@@ -530,7 +530,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Alumni page, matched to the design ("IMET Worldwide Main file (22)"):
+- Alumni page, matched to the design ("Zoctech Main file (22)"):
   - "Case Studies of our Alumni" box (also on Convocation and Success Stories): the design's proportions. A wide text column and a narrow (300px) column of compact case rows; the heading one size smaller (x-large); row text at caption size; the cut-out photos fill their row's height plus 12px, so the head always rises above the row.
   - Related Programs band: the standard heading size (the Alumni-only smaller size is removed) and narrow (214px) bold links whose text wraps to two lines, as in the design; on tablets and phones the links still span the band.
   - Side buttons: "Accreditation" is the gold one again, as in the design ("Alumni Speak" keeps `aria-current`).
@@ -574,19 +574,19 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- Program fee / scholarship band (imet/cost-banner: Home, DBA and MBA category and course pages): the "45%" ribbon now sits in the middle. The fee and scholarship sides are the same width (they were 402px and the rest, so the ribbon sat 95px left of centre on desktop), with the same 20px padding on both sides of the scholarship text (it was 22px / 40px). The ribbon stretches with the card, so its point stays 30px above the bottom when the text wraps.
+- Program fee / scholarship band (zoctech/cost-banner: Home, DBA and MBA category and course pages): the "45%" ribbon now sits in the middle. The fee and scholarship sides are the same width (they were 402px and the rest, so the ribbon sat 95px left of centre on desktop), with the same 20px padding on both sides of the scholarship text (it was 22px / 40px). The ribbon stretches with the card, so its point stays 30px above the bottom when the text wraps.
 
 ## 1.1.49 - 2026-11-14
 
 ### Changed
 
-- Location pages' "Program Insights" tabs (imet/tabs, `.is-cards`): laid out like the DBA and MBA pages' tabs. One grey panel per tab with its two cards side by side as columns, each opening with a green-ticked lead line, in Montserrat, the whole text shown. The cards' own grey boxes, the fold and the "Read More" / "Read Less" button (and its script in tabs/view.js) are gone. CSS only for the content: every location page keeps its saved text.
+- Location pages' "Program Insights" tabs (zoctech/tabs, `.is-cards`): laid out like the DBA and MBA pages' tabs. One grey panel per tab with its two cards side by side as columns, each opening with a green-ticked lead line, in Montserrat, the whole text shown. The cards' own grey boxes, the fold and the "Read More" / "Read Less" button (and its script in tabs/view.js) are gone. CSS only for the content: every location page keeps its saved text.
 
 ## 1.1.48 - 2026-11-14
 
 ### Fixed
 
-- Hero laurels: the light laurel (`laurel-light.png`) is drawn the other way round from the old one (its bottom curves left), so the wreaths splayed outward. The left half is now the mirrored one, and both halves curve in under the text (imet/hero block and `.al-stat`).
+- Hero laurels: the light laurel (`laurel-light.png`) is drawn the other way round from the old one (its bottom curves left), so the wreaths splayed outward. The left half is now the mirrored one, and both halves curve in under the text (zoctech/hero block and `.al-stat`).
 - Alumni and Convocation stats on phones: they no longer squeeze into equal thirds, which pushed the labels onto the laurels; they keep their width and wrap, as the DBA hero does. Laurels are 24px there, inside the padding.
 
 ## 1.1.47 - 2026-11-13
@@ -599,13 +599,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Hero laurels ("wings" beside the stats): the old site's lighter gold laurel (`laurel-light.png`) replaces the darker `laurel.png`, on every page that has them: the DBA, MBA and location heroes (imet/hero block) and the Alumni and Convocation heroes (`.al-stat`).
+- Hero laurels ("wings" beside the stats): the old site's lighter gold laurel (`laurel-light.png`) replaces the darker `laurel.png`, on every page that has them: the DBA, MBA and location heroes (zoctech/hero block) and the Alumni and Convocation heroes (`.al-stat`).
 
 ## 1.1.45 - 2026-11-13
 
 ### Added
 
-- Convocation page (pattern "Convocation Page", IMET: Full Pages), from the design ("IMET Worldwide Main file (18)"): a hero on the blurred ceremony photo, navy to gold, with the speaker (`cv-hero-speaker.webp`), "Celebrating Achievement Convocation Ceremony", the laurel stats (18+, 450+, 98%) and Download Brochure; a "Convocation Highlights" card over its edge (five items with gold icons); "A Milestone Worth Celebrating" with a filter (All, Video, Photos and a "Video by city" menu with Dubai, London, Singapore, India) over the four ceremony videos from the old page (YouTube plays in place) and four ceremony photos, the Related Programs band, See More and the alumni case studies; the Alumni page's sidebar (Follow Us, the sticky advisor form, the page tabs). Reuses the Alumni, Success Stories and Blog components; `_convocation-page.scss` adds only the new parts.
+- Convocation page (pattern "Convocation Page", Zoctech: Full Pages), from the design ("Zoctech Main file (18)"): a hero on the blurred ceremony photo, navy to gold, with the speaker (`cv-hero-speaker.webp`), "Celebrating Achievement Convocation Ceremony", the laurel stats (18+, 450+, 98%) and Download Brochure; a "Convocation Highlights" card over its edge (five items with gold icons); "A Milestone Worth Celebrating" with a filter (All, Video, Photos and a "Video by city" menu with Dubai, London, Singapore, India) over the four ceremony videos from the old page (YouTube plays in place) and four ceremony photos, the Related Programs band, See More and the alumni case studies; the Alumni page's sidebar (Follow Us, the sticky advisor form, the page tabs). Reuses the Alumni, Success Stories and Blog components; `_convocation-page.scss` adds only the new parts.
 
 ## 1.1.44 - 2026-11-13
 
@@ -629,13 +629,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Alumni page redesigned from the design ("IMET Worldwide Main file (17)"): a rounded navy hero box with "Our Alumni Shaping Global Leadership", "Driving Leadership Across Global Institutions", the laurel stats, Download Brochure and three graduate cards (cut-outs on pastel, `al-grad-1..3.webp`); then "A Milestone Worth Celebrating" with the three podcast cards (YouTube plays in place), the Related Programs band, the three success-story cards, See More and the alumni case studies box; beside them Follow Us with the LinkedIn logo, the sticky advisor form and the page tabs (Accreditation in gold). The topic chips, the "More Ways to Explore" section and the closing banner are gone, as in the design. Styles under `.is-v2`, so a page saved before keeps its look until it is rebuilt.
+- Alumni page redesigned from the design ("Zoctech Main file (17)"): a rounded navy hero box with "Our Alumni Shaping Global Leadership", "Driving Leadership Across Global Institutions", the laurel stats, Download Brochure and three graduate cards (cut-outs on pastel, `al-grad-1..3.webp`); then "A Milestone Worth Celebrating" with the three podcast cards (YouTube plays in place), the Related Programs band, the three success-story cards, See More and the alumni case studies box; beside them Follow Us with the LinkedIn logo, the sticky advisor form and the page tabs (Accreditation in gold). The topic chips, the "More Ways to Explore" section and the closing banner are gone, as in the design. Styles under `.is-v2`, so a page saved before keeps its look until it is rebuilt.
 
 ## 1.1.40 - 2026-11-12
 
 ### Added
 
-- Case Studies page (pattern "Case Studies Page", IMET: Full Pages), from the design: a light hero (lavender to cream, dashed arc) with six alumni avatars floating around the text (anchored to the text column so they never cover it; two below 1240px, none on phones) and "Read Latest Case Study"; person cards (photo, name, short text, Read More: posts in the "Case Studies" category) beside the sticky advisor form; the Related Programs band; three more case studies with View More; a Success Stories banner. Images cropped from the design (`cs-card.webp`, `cs-avatar-1..6.webp`).
+- Case Studies page (pattern "Case Studies Page", Zoctech: Full Pages), from the design: a light hero (lavender to cream, dashed arc) with six alumni avatars floating around the text (anchored to the text column so they never cover it; two below 1240px, none on phones) and "Read Latest Case Study"; person cards (photo, name, short text, Read More: posts in the "Case Studies" category) beside the sticky advisor form; the Related Programs band; three more case studies with View More; a Success Stories banner. Images cropped from the design (`cs-card.webp`, `cs-avatar-1..6.webp`).
 
 ### Changed
 
@@ -659,19 +659,19 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
-- Success Stories page: while the "Success Stories" category has no published post, the story rows show the latest posts instead of collapsing (`SuccessStories`, Query Loops flagged `imetStories`); the first story filed in the category takes over.
+- Success Stories page: while the "Success Stories" category has no published post, the story rows show the latest posts instead of collapsing (`SuccessStories`, Query Loops flagged `zoctechStories`); the first story filed in the category takes over.
 
 ## 1.1.37 - 2026-11-12
 
 ### Added
 
-- Accreditation page (pattern "Accreditation Page", IMET: Full Pages), from the design: "Our Accreditation Framework" hero on the navy-to-gold gradient with "Speak to Career Advisor" and a strip of the five recognition logos over its bottom edge; "Globally Recognized. Credible. Career-Ready."; one section per accreditation (WES, MOFA UAE, MCA India, Ministry of Education India, MOFA Qatar: title with its gold part, logo, description); a "Ready to Get Globally Recognized?" band; a Contact Us card (email and contact page), which the hero button scrolls to. Uses the logos already in the theme (`_accreditation-page.scss`). Type kept compact (UI review): hero title 35px, headings 29px (24px on phones), text 17px.
+- Accreditation page (pattern "Accreditation Page", Zoctech: Full Pages), from the design: "Our Accreditation Framework" hero on the navy-to-gold gradient with "Speak to Career Advisor" and a strip of the five recognition logos over its bottom edge; "Globally Recognized. Credible. Career-Ready."; one section per accreditation (WES, MOFA UAE, MCA India, Ministry of Education India, MOFA Qatar: title with its gold part, logo, description); a "Ready to Get Globally Recognized?" band; a Contact Us card (email and contact page), which the hero button scrolls to. Uses the logos already in the theme (`_accreditation-page.scss`). Type kept compact (UI review): hero title 35px, headings 29px (24px on phones), text 17px.
 
 ## 1.1.36 - 2026-11-12
 
 ### Added
 
-- Success Stories page (pattern "Success Stories Page", IMET: Full Pages), from the design: hero with the convocation photo under the blog's gradient wash and "Read Latest Article"; story cards (posts in the "Success Stories" category, every post until that category exists) with the author in gold ("by: …"), beside the sticky advisor form; a "Related Programs" band with links to the DBA and MBA programs; three more stories and View More; a "Case Studies of our Alumni" box with three alumni cards (photos cropped from the design, `ss-case-1..3.webp`). Built on the Blog page's layout (`_success-stories.scss` adds only the new parts).
+- Success Stories page (pattern "Success Stories Page", Zoctech: Full Pages), from the design: hero with the convocation photo under the blog's gradient wash and "Read Latest Article"; story cards (posts in the "Success Stories" category, every post until that category exists) with the author in gold ("by: …"), beside the sticky advisor form; a "Related Programs" band with links to the DBA and MBA programs; three more stories and View More; a "Case Studies of our Alumni" box with three alumni cards (photos cropped from the design, `ss-case-1..3.webp`). Built on the Blog page's layout (`_success-stories.scss` adds only the new parts).
 
 ## 1.1.35 - 2026-11-12
 
@@ -750,7 +750,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- New footer from the design ("IMET Worldwide Main file (12)"): darker navy band (new colour `navy-night`); five page tabs left-aligned with Accreditation in gold (adds Success Stories); the about column with Follow Us + the LinkedIn logo and Refer & Earn; link columns Main Menu · Courses by Category + Master's (MBA) Programs · Doctorate (DBA) Programs with a Popular badge and underlined links; the four offices with phone numbers over a faint world map (`world-map.svg`, public domain); doctorate programs grouped by country (USA, UK, Canada, UAE, West Africa) with a heading each. The "Book Free Mentorship Session" block is gone, as in the design.
+- New footer from the design ("Zoctech Main file (12)"): darker navy band (new colour `navy-night`); five page tabs left-aligned with Accreditation in gold (adds Success Stories); the about column with Follow Us + the LinkedIn logo and Refer & Earn; link columns Main Menu · Courses by Category + Master's (MBA) Programs · Doctorate (DBA) Programs with a Popular badge and underlined links; the four offices with phone numbers over a faint world map (`world-map.svg`, public domain); doctorate programs grouped by country (USA, UK, Canada, UAE, West Africa) with a heading each. The "Book Free Mentorship Session" block is gone, as in the design.
 - Footer on phones follows the phone design: logo beside the name, about text, Follow Us; "Quick Links" as boxed rows (Main Menu, Courses by Category, Doctorate (DBA), Master's (MBA), Doctorate Programs by Country); "Our Presence" as boxed rows with round flags; the referral centred; the page tabs as a list with Accreditation as a gold bar; the copyright on navy over one row of recognition logos. Same content as desktop, reordered in CSS.
 - Menus: "Footer: Doctorate Programs by Country" becomes five locations, one per country heading (`footer-usa`, `footer-uk`, `footer-canada`, `footer-uae`, `footer-west-africa`), seeded on the next wp-admin visit (MenuSeeder version 3).
 
@@ -758,7 +758,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Blog addresses follow the old site: articles at `/blogs/<article>/` (Settings > Permalinks: `/blogs/%postname%/`), categories at `/blogs/category/<category>/`. The IMET BLOG bar's built-in links and the seeded "Blog Categories" menu point to `/blogs/category/…`.
+- Blog addresses follow the old site: articles at `/blogs/<article>/` (Settings > Permalinks: `/blogs/%postname%/`), categories at `/blogs/category/<category>/`. The Zoctech BLOG bar's built-in links and the seeded "Blog Categories" menu point to `/blogs/category/…`.
 
 ## 1.1.21 - 2026-11-11
 
@@ -775,7 +775,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- LinkedIn testimonials ("What Our Clients Say") come in three shared versions that writers edit separately in Patterns > My patterns (IMET: Shared Sections): **Testimonials – Global** (the old "Clients Testimonials", renamed; used on Home), **Testimonials – MBA** and **Testimonials – DBA**. The MBA and DBA ones start as a copy of the Global one as it is today (the MBA intro says "online MBA experience"); after that each changes only its own pages. A title the team already changed is kept.
+- LinkedIn testimonials ("What Our Clients Say") come in three shared versions that writers edit separately in Patterns > My patterns (Zoctech: Shared Sections): **Testimonials – Global** (the old "Clients Testimonials", renamed; used on Home), **Testimonials – MBA** and **Testimonials – DBA**. The MBA and DBA ones start as a copy of the Global one as it is today (the MBA intro says "online MBA experience"); after that each changes only its own pages. A title the team already changed is kept.
 - The MBA page patterns (MBA category, MBA course) place the MBA version, the DBA page patterns (DBA landing, DBA course) the DBA version.
 - Existing pages switch once, automatically, the first time an administrator opens wp-admin after the update (`SplitTestimonials`): pages whose address has "mba" in it move to the MBA version, "dba" or "doctorate" to the DBA version, every other page (Home) keeps the Global one. Only that block changes, and each page gets a revision.
 
@@ -789,9 +789,9 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- Blog article template (`templates/single.html`), from the "DBA file 16/10" design: a navy "IMET BLOG" category bar (new menu location "Blog: Category bar", seeded with Cybersecurity, AI & Data, Doctorate, MBA, Career Growth and Leadership; the article's own categories are underlined), breadcrumbs and "Back to all Blogs", the featured image beside the title, byline, "Share this Resource" on LinkedIn and coloured tag chips; then the article beside the advisor form, a table of contents built from the article's H2 headings (the one being read is marked) and Follow Us; under the article an author box (avatar, name, bio, and their LinkedIn when the Website field of their profile is a LinkedIn address) and "Our Related Blogs" (three articles from the same categories).
-- Article parts for editors (patterns in IMET: Sections): Blog: TL;DR box, Blog: Program card, Blog: Contact banner, Blog: Recommended reading; a "Comparison" style for tables; quotes and tables in articles follow the design.
-- `SinglePost` (`[imet_share_linkedin]`, `[imet_author_linkedin]`, related-articles query).
+- Blog article template (`templates/single.html`), from the "DBA file 16/10" design: a navy "Zoctech BLOG" category bar (new menu location "Blog: Category bar", seeded with Cybersecurity, AI & Data, Doctorate, MBA, Career Growth and Leadership; the article's own categories are underlined), breadcrumbs and "Back to all Blogs", the featured image beside the title, byline, "Share this Resource" on LinkedIn and coloured tag chips; then the article beside the advisor form, a table of contents built from the article's H2 headings (the one being read is marked) and Follow Us; under the article an author box (avatar, name, bio, and their LinkedIn when the Website field of their profile is a LinkedIn address) and "Our Related Blogs" (three articles from the same categories).
+- Article parts for editors (patterns in Zoctech: Sections): Blog: TL;DR box, Blog: Program card, Blog: Contact banner, Blog: Recommended reading; a "Comparison" style for tables; quotes and tables in articles follow the design.
+- `SinglePost` (`[zoctech_share_linkedin]`, `[zoctech_author_linkedin]`, related-articles query).
 - Design review (Figma notes): larger featured image (603×290 beside a 485px title column), byline and tags on the left with "Share this Resource" over the LinkedIn logo on the right, the official LinkedIn logo (`linkedin-logo.svg`), a table of contents with a slim always-visible scrollbar that fades out while more items wait below.
 - Responsive: from 1100px down the title block stacks its byline, tags and share, the table of contents moves above the article and the advisor form follows it; "Back to all Blogs" has a 44px tap area. Checked at 1440, 1280, 1100, 1024, 900, 768, 640, 390 and 320px with no horizontal overflow.
 
@@ -811,7 +811,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- New pattern **About Us Page** (`imet-theme/about-page`, under IMET: Full Pages), from the design: hero with logo card and labels as text, main USPs, mission and vision, what you gain, partner centres with the world map, six photo cards, the Dubai convocation gallery, mentors and FAQs. Built from IMET Section blocks and the FAQ block; styles in `_about-page.scss`, scoped to its own section classes. 25 photos cut from the design (`about-*.webp`).
+- New pattern **About Us Page** (`zoctech/about-page`, under Zoctech: Full Pages), from the design: hero with logo card and labels as text, main USPs, mission and vision, what you gain, partner centres with the world map, six photo cards, the Dubai convocation gallery, mentors and FAQs. Built from Zoctech Section blocks and the FAQ block; styles in `_about-page.scss`, scoped to its own section classes. 25 photos cut from the design (`about-*.webp`).
 
 ## 1.1.14 - 2026-11-09
 
@@ -835,8 +835,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- The photo section labels and alt text are translatable (`imet-theme`); the English output is unchanged.
-- `wp imet-theme link-photo-sections` reports a section it found but could not match as saved, instead of skipping it silently.
+- The photo section labels and alt text are translatable (`zoctech`); the English output is unchanged.
+- `wp zoctech link-photo-sections` reports a section it found but could not match as saved, instead of skipping it silently.
 - No specificity hacks left in the photo and MBA Course styles: each conflict is settled in the block that owns the slot (highlights, tabs, overview, who-can-join). The Home tab photo now fills its cell on desktop and keeps the tabs block's 370px / 207px size on tablets and phones; on very narrow photos only the short labels show.
 - MBA Course styles use the theme's tokens wherever one matches (77 values); the remaining raw values are design-only sizes.
 
@@ -844,8 +844,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- **Photo sections are synced patterns: change once, every page follows.** The 16 photos with labels (DBA Course eligibility and benefits, DBA Category, MBA Category, MBA Course, Location, Home tabs and "Why choose" cards) are synced patterns under "IMET: Shared Sections (reusable)", created on the next administrator visit. Their layout and design are shared; each page can still swap the photo and the label text (pattern overrides). The page patterns place them by reference.
-- New command `wp imet-theme link-photo-sections` links pages saved earlier to these synced sections: it swaps only the old photo block (everything else on the page stays), reports by default and saves with `--yes` (one revision per page).
+- **Photo sections are synced patterns: change once, every page follows.** The 16 photos with labels (DBA Course eligibility and benefits, DBA Category, MBA Category, MBA Course, Location, Home tabs and "Why choose" cards) are synced patterns under "Zoctech: Shared Sections (reusable)", created on the next administrator visit. Their layout and design are shared; each page can still swap the photo and the label text (pattern overrides). The page patterns place them by reference.
+- New command `wp zoctech link-photo-sections` links pages saved earlier to these synced sections: it swaps only the old photo block (everything else on the page stays), reports by default and saves with `--yes` (one revision per page).
 - The link command never swaps a real photo for a section that still shows the placeholder: it keeps the page's photo, lists the section as waiting, and links it once the synced pattern has a real photo.
 
 ### Fixed
@@ -864,7 +864,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- New pattern **MBA Course Page** (`imet-theme/mba-course-page`): the Online MBA in Cybersecurity course page from the design, built from existing IMET blocks on the light hero, with four new photos (`mba-course-*.webp`).
+- New pattern **MBA Course Page** (`zoctech/mba-course-page`): the Online MBA in Cybersecurity course page from the design, built from existing Zoctech blocks on the light hero, with four new photos (`mba-course-*.webp`).
 
 ### Fixed
 
@@ -874,20 +874,20 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- New pattern **DBA Location Page UI Doctorate Cybersecurity in USA** (`imet-theme/dba-location-usa`), built from existing IMET blocks to the 1440 design. Its design details are scoped to the pattern (`is-dba-usa`), so other pages keep their look. FAQ cards can now start with one question and a "+" that shows the rest (`is-peek`).
+- New pattern **DBA Location Page UI Doctorate Cybersecurity in USA** (`zoctech/dba-location-usa`), built from existing Zoctech blocks to the 1440 design. Its design details are scoped to the pattern (`is-dba-usa`), so other pages keep their look. FAQ cards can now start with one question and a "+" that shows the rest (`is-peek`).
 ## 1.1.7 - 2026-11-07
 
 ### Changed
 
 - Testimonials glide on their own on every page: "What Our Clients Say" everywhere, and Home's "Our Success Stories" flip cards now move in one row too (four in view, two on tablets, one on phones; hover flips a card and pauses the row).
 - Program cards (Related Programs / Other Doctorate Concentrations, Our Programs) glide on their own at every width in every style, also when all the cards fit on desktop (the five- and six-per-row styles stood still). Hover, focus or the pause button stops them.
-- A new **IMET Testimonials** block (Blocks tab) starts with the real client quotes of "What Our Clients Say" (names, roles, LinkedIn) instead of the old placeholder text. To show the same testimonials on every page, insert the synced **Clients Testimonials** from Patterns > IMET: Shared Sections (reusable).
+- A new **Zoctech Testimonials** block (Blocks tab) starts with the real client quotes of "What Our Clients Say" (names, roles, LinkedIn) instead of the old placeholder text. To show the same testimonials on every page, insert the synced **Clients Testimonials** from Patterns > Zoctech: Shared Sections (reusable).
 
 ## 1.1.6 - 2026-11-07
 
 ### Changed
 
-- Patterns are filed in three categories in the inserter and in Patterns: **IMET: Full Pages** (Home, DBA Category, DBA Course, MBA, Location, Alumni, Blog), **IMET: Sections** (single sections, a separate copy on each page) and **IMET: Shared Sections (reusable)** (the synced Offer Banner, Clients Testimonials, CTA, Achievements and Career Table; edit once, shown everywhere). Synced sections made before this get the category on the next administrator visit to wp-admin.
+- Patterns are filed in three categories in the inserter and in Patterns: **Zoctech: Full Pages** (Home, DBA Category, DBA Course, MBA, Location, Alumni, Blog), **Zoctech: Sections** (single sections, a separate copy on each page) and **Zoctech: Shared Sections (reusable)** (the synced Offer Banner, Clients Testimonials, CTA, Achievements and Career Table; edit once, shown everywhere). Synced sections made before this get the category on the next administrator visit to wp-admin.
 
 ## 1.1.5 - 2026-11-07
 
@@ -897,27 +897,27 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Removed
 
-- The seven IMET page templates from 1.1.4. A page on one of them ignored what the team wrote in the page; synced patterns share sections without that. No live page used them.
+- The seven Zoctech page templates from 1.1.4. A page on one of them ignored what the team wrote in the page; synced patterns share sections without that. No live page used them.
 
 ## 1.1.4 - 2026-11-07
 
 ### Added
 
-- **Auto-updating page templates**: IMET: Home, IMET: DBA Category, IMET: DBA Course, IMET: MBA Category, IMET: Location, IMET: Alumni and IMET: Blog (Page → Template in the editor). A page that uses one shows its page pattern straight from the theme on every visit, so every theme update reaches it with no editor step; the page's own saved content is not shown. Pick the template once per page. Editing the template in the Site Editor saves a copy that stops the updates until "Clear customizations".
+- **Auto-updating page templates**: Zoctech: Home, Zoctech: DBA Category, Zoctech: DBA Course, Zoctech: MBA Category, Zoctech: Location, Zoctech: Alumni and Zoctech: Blog (Page → Template in the editor). A page that uses one shows its page pattern straight from the theme on every visit, so every theme update reaches it with no editor step; the page's own saved content is not shown. Pick the template once per page. Editing the template in the Site Editor saves a copy that stops the updates until "Clear customizations".
 - Shortcode blocks run their shortcode wherever they render (`ShortcodeBlock`), so the advisor form also appears inside a pattern shown by a template.
-- The page spacing, header clearance and content styles that looked for the page content now also apply to the templates' content area (`.imet-page-content`).
+- The page spacing, header clearance and content styles that looked for the page content now also apply to the templates' content area (`.zoctech-page-content`).
 
 ## 1.1.3 - 2026-11-06
 
 ### Added
 
-- **Blog Page** pattern (`imet-theme/blog-page`), also used by the posts page template (`templates/home.html`): a hero with breadcrumbs and a "Read Latest Article" button (the newest post), the six newest articles of the Doctorate (`doctorate-blogs`) and MBA (`mba`) categories under two tabs with View More to each category, short card excerpts, and a sidebar with the advisor form, article search and the tag cloud. The categories are found by slug, so it works on any site that has them; without one, its tab lists every article. The hero photo is an Image block (swap it in the editor).
+- **Blog Page** pattern (`zoctech/blog-page`), also used by the posts page template (`templates/home.html`): a hero with breadcrumbs and a "Read Latest Article" button (the newest post), the six newest articles of the Doctorate (`doctorate-blogs`) and MBA (`mba`) categories under two tabs with View More to each category, short card excerpts, and a sidebar with the advisor form, article search and the tag cloud. The categories are found by slug, so it works on any site that has them; without one, its tab lists every article. The hero photo is an Image block (swap it in the editor).
 
 ## 1.1.2 - 2026-11-06
 
 ### Added
 
-- **Alumni Page** pattern (`imet-theme/alumni-page`): a navy hero with three graduate portraits and laurel stats; alumni podcasts (played in place after the YouTube consent notice) and success stories, filtered by topic chips (Doctorate Journey, Leadership Insights, Life After Doctorate); a sidebar with the advisor form, program links and community stats that stays in view on desktop; "More Ways to Explore" link cards; and a closing "Join a Community of Change-Makers" banner. Styles in `src/blocks-shared/_alumni-page.scss`, behaviour in the blank section block's `view.js`.
+- **Alumni Page** pattern (`zoctech/alumni-page`): a navy hero with three graduate portraits and laurel stats; alumni podcasts (played in place after the YouTube consent notice) and success stories, filtered by topic chips (Doctorate Journey, Leadership Insights, Life After Doctorate); a sidebar with the advisor form, program links and community stats that stays in view on desktop; "More Ways to Explore" link cards; and a closing "Join a Community of Change-Makers" banner. Styles in `src/blocks-shared/_alumni-page.scss`, behaviour in the blank section block's `view.js`.
 - The YouTube consent notice styles moved from the video gallery block to the shared base (`_video-consent.scss`), so any block that plays a video can use them.
 
 ## 1.1.1 - 2026-11-06
@@ -926,56 +926,56 @@ All notable changes to this project are documented in this file. The format is b
 
 - Eyebrow labels look the same on every page: their font, size (18px, 16px on phones), weight, colour and the 4px gap to the heading come from theme.json (`settings.custom.eyebrow`), used by both the `.eyebrow-line` class and the editor's **Eyebrow** block style. The per-page and per-section eyebrow overrides are gone.
 - DBA Course Page: the Program Highlights chips ("AI Ethics & Security", "+30% Salary Growth Potential") are real text over a plain photo instead of being part of the image.
-- "What Our Clients Say" is one pattern, **Clients Testimonials** (`imet-theme/clients-testimonials`), used by the Home, DBA Category, DBA Course and MBA page patterns, and insertable on its own from the IMET sections. Existing pages keep their saved copy until the pattern is inserted.
+- "What Our Clients Say" is one pattern, **Clients Testimonials** (`zoctech/clients-testimonials`), used by the Home, DBA Category, DBA Course and MBA page patterns, and insertable on its own from the Zoctech sections. Existing pages keep their saved copy until the pattern is inserted.
 
 ## 1.1.0 - 2026-10-29
 
 ### Added
 
 - Removed 10 theme images that nothing used (alumni-video, avatar-1..3, bento-clock, bento-flex, bento-mentor, certificate, join-photo, video-thumb) and the "Verify Accreditations & Global Standing" button, which is not in the Home Figma.
-- Home page matched to the new Home Figma (file 4): the "Internationally Validated" row shows the six embassy emblems with captions (UAE, Bahrain, United States, Qatar, New Zealand, Singapore), the "Why choose" header is centred with Personalized Research Guidance first, the alumni videos use the main-video-plus-thumbnails gallery under "What Our Clients Say", the hero lead and photo cards fill the 1186px row, and the publish banner and world map are wider. Existing pages keep their old blocks until the **Home (IMET)** pattern is inserted again.
+- Home page matched to the new Home Figma (file 4): the "Internationally Validated" row shows the six embassy emblems with captions (UAE, Bahrain, United States, Qatar, New Zealand, Singapore), the "Why choose" header is centred with Personalized Research Guidance first, the alumni videos use the main-video-plus-thumbnails gallery under "What Our Clients Say", the hero lead and photo cards fill the 1186px row, and the publish banner and world map are wider. Existing pages keep their old blocks until the **Home (Zoctech)** pattern is inserted again.
 - The header hides when scrolling down and returns on any scroll up (`header-scroll.js`); it stays visible near the top, while a menu is open and while focus is inside it, and respects reduced motion. Also fixes the header's sticky offset, which was an invalid `calc()` without an admin bar (so the header never stuck for visitors).
-- Menus are managed in **Appearance > Menus**: six locations (Header menu, and the five footer link columns) with starting menus created from the original links the first time an administrator opens wp-admin (`MenuSeeder`, never replaces an assigned menu). The header Navigation block and the footer lists carry an `imet-menu-<location>` class and print the assigned menu (`MenuRenderer`, `NavWalker` keeps the core Navigation markup, dropdowns and mobile overlay); with no menu assigned they print as saved. The same menus are available over the REST API (`/wp/v2/menus`, `/menu-items`, `/menu-locations`). Footer text, contact blocks and the offer bar stay editable in the Site Editor.
+- Menus are managed in **Appearance > Menus**: six locations (Header menu, and the five footer link columns) with starting menus created from the original links the first time an administrator opens wp-admin (`MenuSeeder`, never replaces an assigned menu). The header Navigation block and the footer lists carry an `zoctech-menu-<location>` class and print the assigned menu (`MenuRenderer`, `NavWalker` keeps the core Navigation markup, dropdowns and mobile overlay); with no menu assigned they print as saved. The same menus are available over the REST API (`/wp/v2/menus`, `/menu-items`, `/menu-locations`). Footer text, contact blocks and the offer bar stay editable in the Site Editor.
 - The gold underline below section eyebrow labels is removed on every page (the `::after` line under `.eyebrow-line` and `.alumni-eyebrow`).
 - Phone spacing on every page: one 32px room above and below each content section (course, MBA, location and landing pages were 48px or mixed), one header-to-content gap, one gap for stacked cards, highlight lists share one text size and gap, more room above the fee banner heading.
 - Location Page: the "Institutional Recognition & Credential Evaluation" card now sits under the dark hero, overlapping its bottom edge as in the Figma.
 - Phone and tablet consistency on every page: section titles share one weight (600) and size, eyebrows one weight, forced line breaks in headings and lead text no longer leave a lone word (new `LineBreaks` module marks them, CSS hides them on phones), FAQ rows and "View More" links are 44px tall, and the "Publish your research" banner is centred. New `_responsive.scss`.
-- New pattern **Location Page** (`imet-theme/location-page`): the DBA city/country page from the Figma, built from existing blocks plus four opt-in variants: FAQ card (`is-card`), pale achievements (`is-light`), navy About band (`is-band`) and an edge-to-edge publish banner (`is-wide`). Replace `[City]` in the heading with the place. New image `loc-highlights.jpg`.
+- New pattern **Location Page** (`zoctech/location-page`): the DBA city/country page from the Figma, built from existing blocks plus four opt-in variants: FAQ card (`is-card`), pale achievements (`is-light`), navy About band (`is-band`) and an edge-to-edge publish banner (`is-wide`). Replace `[City]` in the heading with the place. New image `loc-highlights.jpg`.
 - MBA Category Page matched closer to the Figma: six specialization cards in one row (`is-style-six`), the overview section as one photo (`is-visual`), a narrower four-column table, the real Highlights and Qatar-logo images, a compact advisor form, two alumni thumbnails without on-image captions, semi-bold eyebrows (scope class `is-style-mba` on the hero).
-- New pattern **MBA Category Page** (`imet-theme/mba-category-page`): the Online Master's (MBA) category page from the Figma, built entirely from existing blocks (hero, subnav, highlights, specializations, cost banner, overview, achievements, who-can-join, embassy, career table, analytics, alumni video, cyber banner, testimonials, certificate, FAQ, CTA). The career table gets a four-column variant (`is-four`). New images `mba-usp.jpg`, `mba-certificate.jpg`.
-- Pattern **Home (IMET)** (`patterns/home.php`): the Home hero (badge, heading, lead, button, graduate cards), the "Why choose IMET Worldwide?" section with the advisor form, and the fee / scholarship offer banner.
-- `[imet_advisor_form]` styles (`src/blocks-shared/_advisor-form.scss`); the form itself ships in the `imet-core` plugin.
+- New pattern **MBA Category Page** (`zoctech/mba-category-page`): the Online Master's (MBA) category page from the Figma, built entirely from existing blocks (hero, subnav, highlights, specializations, cost banner, overview, achievements, who-can-join, embassy, career table, analytics, alumni video, cyber banner, testimonials, certificate, FAQ, CTA). The career table gets a four-column variant (`is-four`). New images `mba-usp.jpg`, `mba-certificate.jpg`.
+- Pattern **Home (Zoctech)** (`patterns/home.php`): the Home hero (badge, heading, lead, button, graduate cards), the "Why choose Zoctech?" section with the advisor form, and the fee / scholarship offer banner.
+- `[zoctech_advisor_form]` styles (`src/blocks-shared/_advisor-form.scss`); the form itself ships in the `zoctech-core` plugin.
 - Palette colour `danger` for form errors.
 
 ### Changed
 
-- Home styles of `imet/hero` and `imet/highlights` re-skinned to the new Home design (tokens only; saved markup unchanged, so existing pages stay valid but look like the new design).
+- Home styles of `zoctech/hero` and `zoctech/highlights` re-skinned to the new Home design (tokens only; saved markup unchanged, so existing pages stay valid but look like the new design).
 - Deploys clear WordPress's cached pattern list, so new patterns appear right after a release.
-- Home page layout rhythm (`src/blocks-shared/_home-rhythm.scss`, scoped to a page that starts with the Home hero): every content section has the same top and bottom padding (48px desktop, 40px laptop and tablet, 32px phone), one section-title size (35px easing to 26px, semi-bold) and one lead size; the "Why choose IMET" header and card track share one left edge on tablet and phone; the alumni videos form a three-column grid down to 700px; video captions keep one size on every device; the testimonial cards sit 20px from the screen edge like every other section.
+- Home page layout rhythm (`src/blocks-shared/_home-rhythm.scss`, scoped to a page that starts with the Home hero): every content section has the same top and bottom padding (48px desktop, 40px laptop and tablet, 32px phone), one section-title size (35px easing to 26px, semi-bold) and one lead size; the "Why choose Zoctech" header and card track share one left edge on tablet and phone; the alumni videos form a three-column grid down to 700px; video captions keep one size on every device; the testimonial cards sit 20px from the screen edge like every other section.
 - "Top Featured programs" cards scroll: all five cards (AI/ML included) in a row that glides sideways, four in view on desktop, two on tablets, one with a peek on phones, with a 20px gap (16px on tablets and phones) between cards; it pauses on hover, focus and touch, and swiping works. No card is highlighted by default: hovering or focusing a card turns it brand navy.
 - Less empty space under the advisor form: the "Why choose" section's bottom padding is 24px (was 54px), so the form sits about 38px above the fee banner's ribbon as in the Figma, and the banner hands over to the next section's own padding (about 50px instead of 68px); stacked on tablets and phones the gap is 40px.
 - Scrolling card rows (hero graduates, programs, logos, testimonials) no longer show a repeated card: the loop copies the helper adds are hidden while the cards fit in the row and only appear while it scrolls (`is-static`).
 - "Our Success Stories" redesigned to the Figma: eyebrow, title and lead, then four pastel portrait cards (new photos `home-success-1…4.jpg`, cropped from the Figma) that flip on hover or keyboard focus to a navy back with the story, the LinkedIn link and "Read More"; a tap flips them on touch screens. Two columns on tablets, one on phones.
-- Header, footer and the top offer bar are all edited in the block editor (Appearance → Editor → Patterns → Template parts): the offer bar ("Refer a Friend… earn up to $500") is its own global part, **Offer Bar (global)** (`parts/promo-bar.html`), used by the header and insertable anywhere with the Template Part block; the footer (`parts/footer.html`) is real blocks (lists, accordions, images, social links) instead of a locked pattern, and the old `imet-theme/footer` pattern is gone; the menu is the header's Navigation block (25 editable items). The front end is pixel-identical. `[imet_year]` keeps the footer's copyright year current.
+- Header, footer and the top offer bar are all edited in the block editor (Appearance → Editor → Patterns → Template parts): the offer bar ("Refer a Friend… earn up to $500") is its own global part, **Offer Bar (global)** (`parts/promo-bar.html`), used by the header and insertable anywhere with the Template Part block; the footer (`parts/footer.html`) is real blocks (lists, accordions, images, social links) instead of a locked pattern, and the old `zoctech/footer` pattern is gone; the menu is the header's Navigation block (25 editable items). The front end is pixel-identical. `[zoctech_year]` keeps the footer's copyright year current.
 - The fee banner is centred at every width (it was 20px off at laptop and tablet widths); the advisor form's Submit button and text links are 44px tap targets on touch screens.
 - `bin/audit-layout.js`: measures a page at 1440 / 1024 / 768 / 390 px (overflow, section padding, gutters, heading sizes, font usage, tap targets).
 - Built block CSS and JS are versioned by file time (they used the fixed `1.0.0` from `block.json`, so the CDN and browsers kept serving old block styles after a deploy).
-- "Top Featured Doctorate (DBA) & Masters (MBA) Programs" (`imet/specializations` Home style) rebuilt to the Figma, measured to the pixel on the 1440 frame: "Our Programs" eyebrow, four 271 × 135 cards on a yellow-to-lavender band, navy first card, brand-colour hover and focus, "View More" button. New tokens: gradient `programs` and sizes 44, 65, 88, 135, 255, 1102.
+- "Top Featured Doctorate (DBA) & Masters (MBA) Programs" (`zoctech/specializations` Home style) rebuilt to the Figma, measured to the pixel on the 1440 frame: "Our Programs" eyebrow, four 271 × 135 cards on a yellow-to-lavender band, navy first card, brand-colour hover and focus, "View More" button. New tokens: gradient `programs` and sizes 44, 65, 88, 135, 255, 1102.
 
 
 ### Changed
 
-- The theme now owns the 25 `imet/*` section blocks, their shared code and styles, the two DBA page patterns and their images (moved from the `imet-blocks` plugin, which is retired). Block names and saved markup are unchanged: the rendered HTML of every page is byte-identical, and every page still opens valid in the editor.
-- Section buttons use the theme's button rules (the `.imet-section` exclusion is gone).
+- The theme now owns the 25 `zoctech/*` section blocks, their shared code and styles, the two DBA page patterns and their images (moved from the `zoctech-blocks` plugin, which is retired). Block names and saved markup are unchanged: the rendered HTML of every page is byte-identical, and every page still opens valid in the editor.
+- Section buttons use the theme's button rules (the `.zoctech-section` exclusion is gone).
 - `npm run build:blocks` builds with `--blocks-manifest`; `lint:css` lints only `.css`/`.scss`.
 - `.wp-env.json` no longer loads a plugin, which fixes the PHPUnit CI job.
 
 ### Added
 
 - `inc/Modules/Blocks` (block registration, default content), `inc/Modules/Media` (image loading hints, YouTube thumbnails).
-- `bin/verify-blocks.js` (editor validity of `imet/*` blocks), `bin/shoot.js` (before/after screenshots) and a token ratchet (`bin/audit-tokens-baseline.json`).
-- Companion plugin `imet-core` (FAQ schema, `wp imet migrate`).
+- `bin/verify-blocks.js` (editor validity of `zoctech/*` blocks), `bin/shoot.js` (before/after screenshots) and a token ratchet (`bin/audit-tokens-baseline.json`).
+- Companion plugin `zoctech-core` (FAQ schema, `wp zoctech migrate`).
 
 ## 1.0.0
 
-First IMET release: the design system in `theme.json`, the IMET section blocks, the DBA page patterns, header, footer and templates.
+First Zoctech release: the design system in `theme.json`, the Zoctech section blocks, the DBA page patterns, header, footer and templates.

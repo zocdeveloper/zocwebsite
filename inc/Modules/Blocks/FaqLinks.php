@@ -2,19 +2,19 @@
 /**
  * "Other FAQs" links in the FAQ card.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blocks;
+namespace Zoctech\Theme\Modules\Blocks;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class FaqLinks
  *
- * Every FAQ section in the card design (imet/faq, except the country pages' cards, `.is-card`) gets an "Other FAQs" row
+ * Every FAQ section in the card design (zoctech/faq, except the country pages' cards, `.is-card`) gets an "Other FAQs" row
  * under its heading: links to the FAQs of About Us, the DBA programs and the MBA programs, leaving out the page the
  * visitor is on. Added when the page is rendered, so no page's content changes; src/blocks/global/faq/style.scss
  * draws it.
@@ -30,7 +30,7 @@ class FaqLinks implements Registrable {
 	 * @var array<string, string>
 	 */
 	public const PAGES = [
-		'/about-us/'                           => 'About IMET Worldwide',
+		'/about-us/'                           => 'About Zoctech',
 		'/online-doctorate-business-administration-dba-programs/' => 'DBA General Q&A',
 		'/online-masters-mba-degree-programs/' => 'MBA General Q&A',
 	];
@@ -41,7 +41,7 @@ class FaqLinks implements Registrable {
 	 * @since 1.1.121
 	 */
 	public function register_hooks(): void {
-		add_filter( 'render_block_imet/faq', [ $this, 'add_links' ] );
+		add_filter( 'render_block_zoctech/faq', [ $this, 'add_links' ] );
 	}
 
 	/**
@@ -96,7 +96,7 @@ class FaqLinks implements Registrable {
 			return '';
 		}
 
-		return '<nav class="faq-links" aria-label="' . esc_attr__( 'Other FAQs', 'imet-theme' ) . '"><span class="faq-links-label">' . esc_html__( 'Other FAQs', 'imet-theme' ) . '</span>' . $links . '</nav>';
+		return '<nav class="faq-links" aria-label="' . esc_attr__( 'Other FAQs', 'zoctech' ) . '"><span class="faq-links-label">' . esc_html__( 'Other FAQs', 'zoctech' ) . '</span>' . $links . '</nav>';
 	}
 
 	/**

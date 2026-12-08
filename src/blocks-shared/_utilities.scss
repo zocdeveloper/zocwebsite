@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Utilities: small helper classes for the most common tweaks. Add them to any block inside an IMET section
+   Utilities: small helper classes for the most common tweaks. Add them to any block inside an Zoctech section
    (Block → Advanced → Additional CSS class). All prefixed "u-" so they never clash with theme/plugin classes.
 
    Spacing (top / bottom margin, px):   u-mt-0 u-mt-8 u-mt-16 u-mt-24 u-mt-32 u-mt-48 u-mt-64
@@ -11,64 +11,64 @@
    Box:                                  u-card (white rounded card with shadow) u-rounded
    Visibility:                           u-hide-mobile u-hide-desktop (breakpoint 640px)
    ========================================================================== */
-$imet-space: 0, 8, 16, 24, 32, 48, 64;
+$zoctech-space: 0, 8, 16, 24, 32, 48, 64;
 
-@each $s in $imet-space {
-	.imet-section .u-mt-#{$s} { margin-top: #{$s}px !important; }
-	.imet-section .u-mb-#{$s} { margin-bottom: #{$s}px !important; }
+@each $s in $zoctech-space {
+	.zoctech-section .u-mt-#{$s} { margin-top: #{$s}px !important; }
+	.zoctech-section .u-mb-#{$s} { margin-bottom: #{$s}px !important; }
 }
 
 @each $s in 0, 32, 48, 70 {
-	.imet-section .u-py-#{$s},
-	.imet-section.u-py-#{$s} { padding-top: #{$s}px !important; padding-bottom: #{$s}px !important; }
+	.zoctech-section .u-py-#{$s},
+	.zoctech-section.u-py-#{$s} { padding-top: #{$s}px !important; padding-bottom: #{$s}px !important; }
 }
 
-.imet-section .u-narrow { width: min(1020px, 100% - 40px); margin-inline: auto; }
+.zoctech-section .u-narrow { width: min(1020px, 100% - 40px); margin-inline: auto; }
 
-.imet-section .u-wide { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.zoctech-section .u-wide { width: min(1200px, 100% - 40px); margin-inline: auto; }
 
-.imet-section .u-full { width: 100%; max-width: none; }
+.zoctech-section .u-full { width: 100%; max-width: none; }
 
-.imet-section .u-center { text-align: center; }
+.zoctech-section .u-center { text-align: center; }
 
-.imet-section .u-left { text-align: left; }
+.zoctech-section .u-left { text-align: left; }
 
-.imet-section .u-right { text-align: right; }
+.zoctech-section .u-right { text-align: right; }
 
-.imet-section .u-center.wp-block-buttons { justify-content: center; }
+.zoctech-section .u-center.wp-block-buttons { justify-content: center; }
 
-.imet-section .u-gold { color: var(--gold) !important; }
+.zoctech-section .u-gold { color: var(--gold) !important; }
 
-.imet-section .u-navy { color: var(--navy) !important; }
+.zoctech-section .u-navy { color: var(--navy) !important; }
 
-.imet-section .u-white { color: #fff !important; }
+.zoctech-section .u-white { color: #fff !important; }
 
-.imet-section .u-muted { color: var(--muted) !important; }
+.zoctech-section .u-muted { color: var(--muted) !important; }
 
-.imet-section .u-bg-navy,
-.imet-section.u-bg-navy { background: var(--navy); color: #fff; }
+.zoctech-section .u-bg-navy,
+.zoctech-section.u-bg-navy { background: var(--navy); color: #fff; }
 
-.imet-section .u-bg-navy :is(h1, h2, h3, h4, p),
-.imet-section.u-bg-navy :is(h1, h2, h3, h4, p) { color: #fff; }
+.zoctech-section .u-bg-navy :is(h1, h2, h3, h4, p),
+.zoctech-section.u-bg-navy :is(h1, h2, h3, h4, p) { color: #fff; }
 
-.imet-section .u-bg-soft,
-.imet-section.u-bg-soft { background: linear-gradient(135deg, var(--lavender), var(--peach)); }
+.zoctech-section .u-bg-soft,
+.zoctech-section.u-bg-soft { background: linear-gradient(135deg, var(--lavender), var(--peach)); }
 
-.imet-section .u-bg-card,
-.imet-section.u-bg-card { background: var(--card); }
+.zoctech-section .u-bg-card,
+.zoctech-section.u-bg-card { background: var(--card); }
 
-.imet-section .u-card { background: #fff; border-radius: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); padding: 28px; }
+.zoctech-section .u-card { background: #fff; border-radius: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); padding: 28px; }
 
-.imet-section .u-rounded { border-radius: var(--radius); overflow: hidden; }
+.zoctech-section .u-rounded { border-radius: var(--radius); overflow: hidden; }
 
 @media (max-width: 640px) {
 
-	.imet-section .u-hide-mobile { display: none !important; }
+	.zoctech-section .u-hide-mobile { display: none !important; }
 }
 
 @media (min-width: 641px) {
 
-	.imet-section .u-hide-desktop { display: none !important; }
+	.zoctech-section .u-hide-desktop { display: none !important; }
 }
 
 /* A marquee row whose items all fit does not scroll: its loop copies stay hidden so nothing shows twice. */

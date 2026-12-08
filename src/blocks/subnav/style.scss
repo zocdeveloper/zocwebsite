@@ -1,5 +1,5 @@
-/* IMET Section Navigation (imet/subnav). Root element: .imet-section.subnav */
-.imet-section.subnav {
+/* Zoctech Section Navigation (zoctech/subnav). Root element: .zoctech-section.subnav */
+.zoctech-section.subnav {
 	position: sticky;
 	top: 0;
 	z-index: 50;
@@ -7,19 +7,19 @@
 	margin-top: 0; /* directly under the accreditation card */
 }
 
-.admin-bar .imet-section.subnav { top: 32px; }
+.admin-bar .zoctech-section.subnav { top: 32px; }
 
-.imet-section .subnav-inner { overflow-x: auto; scrollbar-width: none; }
+.zoctech-section .subnav-inner { overflow-x: auto; scrollbar-width: none; }
 
-.imet-section .subnav-inner::-webkit-scrollbar { display: none; }
+.zoctech-section .subnav-inner::-webkit-scrollbar { display: none; }
 
-.imet-section .subnav-links {
+.zoctech-section .subnav-links {
 	display: flex;
 	align-items: stretch;
 	padding-left: 2px;
 }
 
-.imet-section .subnav-links a {
+.zoctech-section .subnav-links a {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -31,21 +31,21 @@
 	transition: background .2s;
 }
 
-.imet-section .subnav-links a { flex-shrink: 0; }
+.zoctech-section .subnav-links a { flex-shrink: 0; }
 
 /* No theme focus outline after a mouse click (keyboard focus keeps the gold ring) */
-.imet-section .subnav-links a:focus:not(:focus-visible) { outline: none; } /* the bar scrolls sideways instead of squashing links */
-.imet-section .subnav-links a:first-child { min-width: 203px; margin-right: 30px; }
+.zoctech-section .subnav-links a:focus:not(:focus-visible) { outline: none; } /* the bar scrolls sideways instead of squashing links */
+.zoctech-section .subnav-links a:first-child { min-width: 203px; margin-right: 30px; }
 
-.imet-section .subnav-links a:hover,
-.imet-section .subnav-links a.active {
+.zoctech-section .subnav-links a:hover,
+.zoctech-section .subnav-links a.active {
 	background: var(--navy-deep);
 	color: #fff;
 }
 
 @media (max-width: 1100px) {
 
-	.imet-section .subnav-links a:first-child {
+	.zoctech-section .subnav-links a:first-child {
 		min-width: 0;
 		margin-right: 0;
 		padding-inline: 18px;
@@ -55,31 +55,31 @@
 /* Laptops and tablets: slimmer links, so seven of them fit at 1024px (the last one was cut off at the edge). */
 @media (max-width: 1199px) {
 
-	.imet-section .subnav-links a { padding-inline: var(--wp--preset--spacing--14); font-size: var(--wp--preset--font-size--small); }
+	.zoctech-section .subnav-links a { padding-inline: var(--wp--preset--spacing--14); font-size: var(--wp--preset--font-size--small); }
 
-	.imet-section .subnav-links a:first-child { padding-inline: var(--wp--preset--spacing--14); }
+	.zoctech-section .subnav-links a:first-child { padding-inline: var(--wp--preset--spacing--14); }
 }
 
 /* When the bar still scrolls sideways (tablets, phones), the edge with more links behind it fades out (subnav view.js
    sets the classes), so a cut-off link reads as "scroll for more". */
-.imet-section.subnav.has-more-right .subnav-inner { -webkit-mask-image: linear-gradient(90deg, var(--wp--preset--color--ink) 85%, transparent); mask-image: linear-gradient(90deg, var(--wp--preset--color--ink) 85%, transparent); }
+.zoctech-section.subnav.has-more-right .subnav-inner { -webkit-mask-image: linear-gradient(90deg, var(--wp--preset--color--ink) 85%, transparent); mask-image: linear-gradient(90deg, var(--wp--preset--color--ink) 85%, transparent); }
 
-.imet-section.subnav.has-more-left .subnav-inner { -webkit-mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 15%); mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 15%); }
+.zoctech-section.subnav.has-more-left .subnav-inner { -webkit-mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 15%); mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 15%); }
 
-.imet-section.subnav.has-more-left.has-more-right .subnav-inner { -webkit-mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 12%, var(--wp--preset--color--ink) 88%, transparent); mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 12%, var(--wp--preset--color--ink) 88%, transparent); }
+.zoctech-section.subnav.has-more-left.has-more-right .subnav-inner { -webkit-mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 12%, var(--wp--preset--color--ink) 88%, transparent); mask-image: linear-gradient(90deg, transparent, var(--wp--preset--color--ink) 12%, var(--wp--preset--color--ink) 88%, transparent); }
 
 @media (max-width: 782px) {
 
-	.admin-bar .imet-section.subnav { top: 0; }
+	.admin-bar .zoctech-section.subnav { top: 0; }
 }
 
 @media (max-width: 640px) {
 
-	.imet-section .subnav-links a { padding: 18px 14px; font-size: 0.9375rem; }
+	.zoctech-section .subnav-links a { padding: 18px 14px; font-size: 0.9375rem; }
 }
 
 /* Phones: the DBA vs Ph.D section is hidden there, so is its link */
 @media (max-width: 640px) {
 
-	.imet-section .subnav-links a[href="#dba-vs-phd"] { display: none; }
+	.zoctech-section .subnav-links a[href="#dba-vs-phd"] { display: none; }
 }

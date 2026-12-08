@@ -12,19 +12,19 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 // ---- Header ---------------------------------------------------------------------------------------------------
 
 // The header part is sticky; its top is pulled up by the height of the promo bar, so the bar scrolls away and the
-// pill stays. The pill itself takes no height (see .imet-pill-wrap): it floats over the top of the page, like the
+// pill stays. The pill itself takes no height (see .zoctech-pill-wrap): it floats over the top of the page, like the
 // hero's top padding expects.
 .wp-site-blocks > header.wp-block-template-part {
-	--imet-promo-h: var(--wp--custom--size--72);
+	--zoctech-promo-h: var(--wp--custom--size--72);
 
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--imet-promo-h)); // 0px, not 0: a unitless 0 makes the calc() invalid
+	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--zoctech-promo-h)); // 0px, not 0: a unitless 0 makes the calc() invalid
 	z-index: 100;
 
 	@media (max-width: #{$bp-tablet - 1}) {
 		// A unit is needed here: the sticky offset subtracts this from a length.
 		// stylelint-disable-next-line length-zero-no-unit
-		--imet-promo-h: 0px;
+		--zoctech-promo-h: 0px;
 	}
 
 	// Scrolling down hides the header (header-scroll.js adds .is-hidden), scrolling up brings it back. The extra distance
@@ -40,19 +40,19 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	}
 }
 
-.imet-promo,
-.imet-pill,
-.imet-footer {
-	letter-spacing: normal; // the theme's -0.1px tracking is for the IMET sections only
+.zoctech-promo,
+.zoctech-pill,
+.zoctech-footer {
+	letter-spacing: normal; // the theme's -0.1px tracking is for the Zoctech sections only
 }
 
-.imet-promo {
+.zoctech-promo {
 	box-sizing: border-box;
 	height: var(--wp--custom--size--72);
 	gap: var(--wp--preset--spacing--48);
 	margin: 0;
 
-	// (Core's flex layout rule is as specific as .imet-promo, hence the extra class.)
+	// (Core's flex layout rule is as specific as .zoctech-promo, hence the extra class.)
 	@media (max-width: #{$bp-tablet - 1}) {
 
 		&.wp-block-group {
@@ -83,14 +83,14 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	}
 }
 
-.imet-pill-wrap {
+.zoctech-pill-wrap {
 	position: relative;
 	height: 0;
 	margin: 0;
 	overflow: visible;
 }
 
-.imet-pill {
+.zoctech-pill {
 	box-sizing: border-box;
 	position: relative;
 	width: var(--wp--custom--header--pill-width);
@@ -121,7 +121,7 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 	// The menu sits in the middle of the room between the logo and the button, however many items it has (the menu is
 	// edited in Appearance > Menus, so its width is not fixed).
-	nav.imet-nav {
+	nav.zoctech-nav {
 		flex: 0 1 auto;
 		margin: 0 0 0 auto; // below the breakpoint the hamburger sits at the right edge
 
@@ -131,23 +131,23 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	}
 
 	// Live values: 15px / 500 / #666, 12px either side of each item, 25px for the chevron.
-	.imet-nav {
+	.zoctech-nav {
 		color: var(--wp--preset--color--grey);
 		font-size: var(--wp--preset--font-size--small);
 		font-weight: 500;
 		line-height: 1.2;
 	}
 
-	.imet-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item {
+	.zoctech-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item {
 		padding-inline: var(--wp--preset--spacing--12);
 	}
 
-	.imet-nav .wp-block-navigation-item__content {
+	.zoctech-nav .wp-block-navigation-item__content {
 		padding: 0;
 		white-space: nowrap;
 	}
 
-	.imet-nav .wp-block-navigation__submenu-icon {
+	.zoctech-nav .wp-block-navigation__submenu-icon {
 		width: var(--wp--custom--size--13);
 		margin-inline-start: var(--wp--preset--spacing--12);
 	}
@@ -156,7 +156,7 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	// gold line across the whole item near the bar's bottom edge, the text turning black.
 	@media (min-width: $bp-nav) {
 
-		.imet-nav .wp-block-navigation__submenu-icon {
+		.zoctech-nav .wp-block-navigation__submenu-icon {
 			width: var(--wp--custom--size--15);
 			height: var(--wp--custom--size--15);
 			background: currentcolor;
@@ -168,7 +168,7 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 		// The items reach down to 6px above the bar's bottom, so the line sits where the live one does and the
 		// dropdown opens just under it.
-		.imet-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item {
+		.zoctech-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item {
 			position: relative;
 			padding-block: var(--wp--preset--spacing--25);
 
@@ -195,9 +195,9 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	}
 
 	// The dropdown panel: square, no inner padding (a row's own background then reaches both edges), and sized by
-	// the longest label. .imet-nav plus the repeated class because core's editor rules for the selected submenu are
+	// the longest label. .zoctech-nav plus the repeated class because core's editor rules for the selected submenu are
 	// four classes deep and load after these.
-	.imet-nav .has-child .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+	.zoctech-nav .has-child .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
 		width: max-content;
 		padding: 0;
 		border: 0;
@@ -230,7 +230,7 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	// by core-navigation.js.
 	// One step stronger than core's own white-overlay rule
 	// (.wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay)).
-	.imet-nav .wp-block-navigation__responsive-container.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
+	.zoctech-nav .wp-block-navigation__responsive-container.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
 		padding: 0;
 		background: var(--wp--preset--color--white);
 		color: var(--wp--preset--color--body-text);
@@ -251,21 +251,21 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 				width: min(100%, var(--wp--custom--size--416));
 				margin-left: auto;
 				box-shadow: var(--wp--preset--shadow--dropdown);
-				animation: imet-nav-panel-in var(--wp--custom--motion--base) ease-out;
+				animation: zoctech-nav-panel-in var(--wp--custom--motion--base) ease-out;
 			}
 		}
 
 		.wp-block-navigation__responsive-dialog { position: relative; }
 
 		// Top row: the logo, and the close button in the same row.
-		.imet-nav-head {
+		.zoctech-nav-head {
 			display: flex;
 			align-items: center;
 			min-height: var(--wp--custom--size--72);
 			padding: var(--wp--preset--spacing--12) var(--wp--custom--size--72) var(--wp--preset--spacing--12) var(--wp--preset--spacing--20);
 			border-bottom: 1px solid var(--wp--preset--color--line);
 
-			.imet-nav-logo {
+			.zoctech-nav-logo {
 				width: var(--wp--custom--size--50);
 				height: auto;
 			}
@@ -345,14 +345,14 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 		}
 
-		.has-child.imet-open > .wp-block-navigation-submenu__toggle {
+		.has-child.zoctech-open > .wp-block-navigation-submenu__toggle {
 			background: var(--wp--preset--color--lavender);
 
 			svg { rotate: 180deg; }
 		}
 
 		// Closed groups hide their links (core shows every list in the overlay). Only once the script runs the accordion.
-		&.imet-accordion .wp-block-navigation-item.has-child:not(.imet-open) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		&.zoctech-accordion .wp-block-navigation-item.has-child:not(.zoctech-open) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
 			display: none;
 		}
 
@@ -389,10 +389,10 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 		}
 
 		// Contact Us, under the menu.
-		.imet-nav-foot {
+		.zoctech-nav-foot {
 			padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--20);
 
-			.imet-nav-cta {
+			.zoctech-nav-cta {
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -435,13 +435,13 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	}
 
 	// "Contact Us" lives in the menu too, but only shows inside the overlay.
-	.imet-nav-contact {
+	.zoctech-nav-contact {
 		display: none;
 	}
 
 	// The overlay's logo row and Contact Us button (added by core-navigation.js) only show in the open overlay: on
 	// desktop the same markup is the menu bar.
-	.wp-block-navigation__responsive-container:not(.is-menu-open) :is(.imet-nav-head, .imet-nav-foot) {
+	.wp-block-navigation__responsive-container:not(.is-menu-open) :is(.zoctech-nav-head, .zoctech-nav-foot) {
 		display: none;
 	}
 
@@ -470,32 +470,32 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 			display: none;
 		}
 
-		.imet-pill-cta {
+		.zoctech-pill-cta {
 			display: none;
 		}
 
-		.imet-nav-contact {
+		.zoctech-nav-contact {
 			display: block;
 		}
 	}
 }
 
 // The pill floats over the top of the page and takes no height, so the content has to clear it. Pages that open with
-// an IMET section get the clearance inside that section (a transparent border, so its own background still shows
+// an Zoctech section get the clearance inside that section (a transparent border, so its own background still shows
 // behind the pill; 77px puts the Home hero's first line where the live site has it); everything else gets it as
 // padding on <main>. Front end only (.wp-site-blocks): the block editor has no header.
 .wp-site-blocks > main {
 	padding-top: var(--wp--custom--header--main-clearance);
 
-	&:has(> .imet-section:first-child),
-	&:has(> .wp-block-post-content > .imet-section:first-child) {
+	&:has(> .zoctech-section:first-child),
+	&:has(> .wp-block-post-content > .zoctech-section:first-child) {
 		padding-top: 0;
 	}
 }
 
 // Also when a template puts the sections straight into <main> (the blog: templates/home.html shows the Blog Page pattern).
-.wp-site-blocks > main > .imet-section:first-child,
-.wp-site-blocks .wp-block-post-content > .imet-section:first-child {
+.wp-site-blocks > main > .zoctech-section:first-child,
+.wp-site-blocks .wp-block-post-content > .zoctech-section:first-child {
 	border-top: var(--wp--custom--header--clearance) solid transparent;
 	background-origin: border-box;
 
@@ -509,13 +509,13 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 // right; then the about column (380px: logo, text, bullets) beside three link columns (Main Menu over Courses by
 // Category · Doctorate (DBA) Programs · Master's (MBA) Programs) with the Refer & Earn strip under them; then the
 // offices over a faint world map and the doctorate programs grouped by country. White recognition strip
-// at the bottom. Link lists are menus (MenuRenderer, imet-menu-<location>); on phones the link groups collapse.
+// at the bottom. Link lists are menus (MenuRenderer, zoctech-menu-<location>); on phones the link groups collapse.
 
 $footer-icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zm20-229a80 80 0 1 0 0-160 80 80 0 0 0 0 160z'/%3E%3C/svg%3E");
 $footer-icon-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'/%3E%3Cpath d='M14.5 2a7.5 7.5 0 0 1 7.5 7.5M14.5 5.5a4 4 0 0 1 4 4'/%3E%3C/svg%3E");
 $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M31.3 192h257.4c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8a20 20 0 0 1-28.2 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z'/%3E%3C/svg%3E");
 
-.imet-footer {
+.zoctech-footer {
 	// The design's thin blue dividers.
 	--footer-rule: color-mix(in srgb, var(--wp--preset--color--blue) 45%, var(--wp--preset--color--navy-night));
 
@@ -591,7 +591,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 			}
 		}
 
-		.imet-footer-tab-accent .wp-block-button__link {
+		.zoctech-footer-tab-accent .wp-block-button__link {
 			background: var(--wp--preset--color--gold);
 			color: var(--wp--preset--color--navy-night);
 
@@ -665,7 +665,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 	&-follow {
 		gap: var(--wp--preset--spacing--12);
 
-		.imet-footer-follow-label {
+		.zoctech-footer-follow-label {
 			font-size: var(--wp--preset--font-size--14);
 			font-weight: 700;
 		}
@@ -744,13 +744,13 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 				display: contents;
 			}
 
-			.imet-footer-acc-main { order: 1; }
+			.zoctech-footer-acc-main { order: 1; }
 
-			.imet-footer-acc-courses { order: 2; }
+			.zoctech-footer-acc-courses { order: 2; }
 
-			.imet-footer-acc-dba { order: 3; }
+			.zoctech-footer-acc-dba { order: 3; }
 
-			.imet-footer-acc-mba { order: 4; }
+			.zoctech-footer-acc-mba { order: 4; }
 		}
 	}
 
@@ -827,7 +827,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 				transform: rotate(180deg);
 			}
 
-			.imet-footer-list {
+			.zoctech-footer-list {
 				padding: 0 0 var(--wp--preset--spacing--12);
 			}
 		}
@@ -857,7 +857,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 
 	// Doctorate and Master's columns: bulleted, underlined links (design).
 	&-list-dba,
-	:where(.imet-footer-acc-mba) &-list {
+	:where(.zoctech-footer-acc-mba) &-list {
 		padding-left: var(--wp--preset--spacing--20);
 		list-style: disc;
 
@@ -892,7 +892,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 		}
 	}
 
-	// Faint world map behind the offices (an image in the markup, loaded lazily; assets/images/imet/world-map.svg),
+	// Faint world map behind the offices (an image in the markup, loaded lazily; assets/images/zoctech/world-map.svg),
 	// reaching down beside the about column. Out of the grid's flow.
 	&-map {
 		position: absolute;
@@ -948,7 +948,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 		// one per country (heading over its links). Closed by default (footer-accordion.js).
 		@media (min-width: #{$bp-tablet}) {
 
-			.imet-footer-acc-countries > summary {
+			.zoctech-footer-acc-countries > summary {
 				display: inline-flex;
 				align-items: center;
 				gap: var(--wp--preset--spacing--8);
@@ -970,11 +970,11 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 				}
 			}
 
-			.imet-footer-acc-countries[open] > summary::after {
+			.zoctech-footer-acc-countries[open] > summary::after {
 				transform: rotate(180deg);
 			}
 
-			.imet-footer-country-grid {
+			.zoctech-footer-country-grid {
 				display: grid;
 				grid-template-columns: repeat(6, minmax(0, 1fr));
 				gap: var(--wp--preset--spacing--24) var(--wp--preset--spacing--20);
@@ -988,12 +988,12 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 				}
 			}
 
-			.imet-footer-country-h {
+			.zoctech-footer-country-h {
 				margin-top: 0;
 			}
 
 			// One link per line in each column (no "|" dividers).
-			.imet-footer-country-list {
+			.zoctech-footer-country-list {
 				display: block;
 
 				li {
@@ -1232,22 +1232,22 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 				background: var(--flag) center / cover no-repeat;
 			}
 
-			.imet-footer-h {
+			.zoctech-footer-h {
 				display: none;
 			}
 		}
 
-		&-office-ae { --flag: url(../../../assets/images/imet/flag-ae.png); }
+		&-office-ae { --flag: url(../../../assets/images/zoctech/flag-ae.png); }
 
-		&-office-us { --flag: url(../../../assets/images/imet/flag-us.png); }
+		&-office-us { --flag: url(../../../assets/images/zoctech/flag-us.png); }
 
-		&-office-sg { --flag: url(../../../assets/images/imet/flag-sg.png); }
+		&-office-sg { --flag: url(../../../assets/images/zoctech/flag-sg.png); }
 
-		&-office-gb { --flag: url(../../../assets/images/imet/flag-gb.png); }
+		&-office-gb { --flag: url(../../../assets/images/zoctech/flag-gb.png); }
 
-		&-office-in { --flag: url(../../../assets/images/imet/flag-in.png); }
+		&-office-in { --flag: url(../../../assets/images/zoctech/flag-in.png); }
 
-		&-office-de { --flag: url(../../../assets/images/imet/flag-de.svg); }
+		&-office-de { --flag: url(../../../assets/images/zoctech/flag-de.svg); }
 
 		&-address {
 			padding-left: 0;
@@ -1311,7 +1311,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 				text-align: left;
 			}
 
-			.imet-footer-tab-accent .wp-block-button__link {
+			.zoctech-footer-tab-accent .wp-block-button__link {
 				border-radius: var(--wp--preset--border-radius--3);
 			}
 		}
@@ -1350,7 +1350,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 }
 
 // Footer Call Us: a white card, phone icon beside "Call Us:" over the number. Near the end of the file: it outranks the footer's plain link rules above.
-.imet-footer .imet-footer-call a {
+.zoctech-footer .zoctech-footer-call a {
 	display: grid;
 	grid-template-columns: auto auto;
 	grid-template-rows: auto auto;
@@ -1385,14 +1385,14 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 
 // Footer "Follow Us": the LinkedIn logo is 22px tall, so its link gets a 44px tap target, pulled back so the row keeps
 // its height. Last in the file: it outranks the footer's plain link rules above.
-.imet-footer .imet-footer-follow .imet-footer-linkedin a {
+.zoctech-footer .zoctech-footer-follow .zoctech-footer-linkedin a {
 	display: inline-flex;
 	align-items: center;
 	min-height: var(--wp--custom--size--44);
 	margin-block: calc(-1 * var(--wp--preset--spacing--10));
 }
 
-@keyframes imet-nav-panel-in {
+@keyframes zoctech-nav-panel-in {
 
 	from { translate: 100% 0; }
 

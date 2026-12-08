@@ -2,13 +2,13 @@
 /**
  * Test Assets class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Assets;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Assets;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class AssetsTest
@@ -99,11 +99,11 @@ class AssetsTest extends TestCase {
 	 * Handles carry the theme prefix via the framework handle() helper.
 	 */
 	public function test_handles_are_prefixed(): void {
-		$this->assertSame( 'imet-', Assets::HANDLE_PREFIX );
-		$this->assertSame( 'imet-core-navigation', $this->instance->handle( 'core-navigation' ) );
-		$this->assertSame( 'imet-styles', $this->instance->handle( 'styles' ) );
-		$this->assertSame( 'imet-tailwind', $this->instance->handle( 'tailwind' ) );
-		$this->assertSame( 'imet-browser-sync', $this->instance->handle( 'browser-sync' ) );
+		$this->assertSame( 'zoctech-', Assets::HANDLE_PREFIX );
+		$this->assertSame( 'zoctech-core-navigation', $this->instance->handle( 'core-navigation' ) );
+		$this->assertSame( 'zoctech-styles', $this->instance->handle( 'styles' ) );
+		$this->assertSame( 'zoctech-tailwind', $this->instance->handle( 'tailwind' ) );
+		$this->assertSame( 'zoctech-browser-sync', $this->instance->handle( 'browser-sync' ) );
 	}
 
 	/**
@@ -125,12 +125,12 @@ class AssetsTest extends TestCase {
 
 		$this->instance->register_assets();
 
-		$this->assertTrue( wp_script_is( 'imet-core-navigation', 'registered' ) );
-		$this->assertTrue( wp_script_is( 'imet-footer-accordion', 'registered' ) );
-		$this->assertTrue( wp_script_is( 'imet-header-scroll', 'registered' ) );
-		$this->assertTrue( wp_script_is( 'imet-gain-orbit', 'registered' ) );
-		$this->assertTrue( wp_script_is( 'imet-partner-map', 'registered' ) );
-		$this->assertTrue( wp_style_is( 'imet-styles', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-core-navigation', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-footer-accordion', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-header-scroll', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-gain-orbit', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'zoctech-partner-map', 'registered' ) );
+		$this->assertTrue( wp_style_is( 'zoctech-styles', 'registered' ) );
 	}
 
 	/**
@@ -139,7 +139,7 @@ class AssetsTest extends TestCase {
 	 * @param string $relative Path relative to assets/build (e.g. js/frontend/core-navigation.js).
 	 */
 	private function write_build_asset( string $relative ): void {
-		$file = untrailingslashit( IMET_PATH ) . '/assets/build/' . $relative;
+		$file = untrailingslashit( ZOCTECH_PATH ) . '/assets/build/' . $relative;
 		$dir  = dirname( $file );
 
 		if ( ! is_dir( $dir ) ) {

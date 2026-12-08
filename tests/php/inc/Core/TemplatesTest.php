@@ -2,14 +2,14 @@
 /**
  * Test Templates loader.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Core\Templates;
-use IMET\Theme\Main;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Core\Templates;
+use Zoctech\Theme\Main;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class TemplatesTest

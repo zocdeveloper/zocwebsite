@@ -2,13 +2,13 @@
 /**
  * Test the PageStyles class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Blocks\PageStyles;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blocks\PageStyles;
+use Zoctech\Theme\Tests\TestCase;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
@@ -55,29 +55,29 @@ class PageStylesTest extends TestCase {
 	}
 
 	/**
-	 * The footer (on every page) uses the shared form styles: the shared styles load on pages without IMET blocks too
+	 * The footer (on every page) uses the shared form styles: the shared styles load on pages without Zoctech blocks too
 	 * (the blog archives, search, 404), where the footer's newsletter form was unstyled and overflowed at 1024px.
 	 */
 	public function test_shared_styles_load_on_every_front_end_page(): void {
-		wp_register_style( 'imet-base', 'https://example.test/base-end.css', PageStyles::base_handles(), '1' );
+		wp_register_style( 'zoctech-base', 'https://example.test/base-end.css', PageStyles::base_handles(), '1' );
 		$this->instance->register_styles();
-		wp_dequeue_style( 'imet-base' );
-		$this->assertFalse( wp_style_is( 'imet-base', 'enqueued' ) );
+		wp_dequeue_style( 'zoctech-base' );
+		$this->assertFalse( wp_style_is( 'zoctech-base', 'enqueued' ) );
 
 		$this->instance->enqueue_base();
 		$this->instance->enqueue_needed();
 
-		$this->assertTrue( wp_style_is( 'imet-base', 'enqueued' ) );
-		$this->assertSame( PageStyles::base_handles(), wp_styles()->query( 'imet-base' )->deps, 'No page styles on a page without IMET blocks.' );
+		$this->assertTrue( wp_style_is( 'zoctech-base', 'enqueued' ) );
+		$this->assertSame( PageStyles::base_handles(), wp_styles()->query( 'zoctech-base' )->deps, 'No page styles on a page without Zoctech blocks.' );
 
-		wp_dequeue_style( 'imet-base' );
+		wp_dequeue_style( 'zoctech-base' );
 	}
 
 	/**
 	 * A page's own class prefix selects its stylesheet; other pages' stylesheets stay out.
 	 */
 	public function test_matches_the_page_prefix(): void {
-		$html = '<section class="wp-block-imet-section alignfull imet-section ab-hero"><div class="ab-gc is-active"></div></section>';
+		$html = '<section class="wp-block-zoctech-section alignfull zoctech-section ab-hero"><div class="ab-gc is-active"></div></section>';
 
 		$this->assertSame( [ 'about-page' ], $this->instance->matches( $html ) );
 	}
@@ -86,7 +86,7 @@ class PageStylesTest extends TestCase {
 	 * Only class names count: the same letters in text, a link or another attribute don't load anything.
 	 */
 	public function test_ignores_prefixes_outside_class_attributes(): void {
-		$html = '<section class="imet-section"><p>ab-testing and bl-ue</p><a href="/bp-guide/" data-x="tm-1">x</a></section>';
+		$html = '<section class="zoctech-section"><p>ab-testing and bl-ue</p><a href="/bp-guide/" data-x="tm-1">x</a></section>';
 
 		$this->assertSame( [], $this->instance->matches( $html ) );
 	}
@@ -95,14 +95,14 @@ class PageStylesTest extends TestCase {
 	 * A prefix must start the class name: "tab-panel" is not the About page's "ab-", "label-x" not the blog's "bl-".
 	 */
 	public function test_prefix_must_start_a_class_name(): void {
-		$this->assertSame( [], $this->instance->matches( '<div class="tab-panel label-x imet-section"></div>' ) );
+		$this->assertSame( [], $this->instance->matches( '<div class="tab-panel label-x zoctech-section"></div>' ) );
 	}
 
 	/**
 	 * Pages that reuse another page's styles get both, in the order base.scss loaded them (cascade order).
 	 */
 	public function test_several_pages_keep_the_cascade_order(): void {
-		$html = '<section class="imet-section bl-hero ss-hero"></section><div class="al-grid cv-card"></div>';
+		$html = '<section class="zoctech-section bl-hero ss-hero"></section><div class="al-grid cv-card"></div>';
 
 		$this->assertSame( [ 'alumni-page', 'blog-page', 'success-stories', 'convocation-page' ], $this->instance->matches( $html ) );
 	}
@@ -116,14 +116,14 @@ class PageStylesTest extends TestCase {
 	}
 
 	/**
-	 * Only IMET blocks are scanned (every split selector sits under .imet-section); what they need is enqueued in order.
+	 * Only Zoctech blocks are scanned (every split selector sits under .zoctech-section); what they need is enqueued in order.
 	 */
-	public function test_collects_from_imet_blocks_only(): void {
+	public function test_collects_from_zoctech_blocks_only(): void {
 		$this->instance->collect( '<div class="bp-content"></div>', [ 'blockName' => 'core/group' ] );
 		$this->assertSame( [], $this->instance->needed() );
 
-		$this->instance->collect( '<section class="imet-section ss-cases"></section>', [ 'blockName' => 'imet/section' ] );
-		$this->instance->collect( '<section class="imet-section bl-hero"></section>', [ 'blockName' => 'imet/section' ] );
+		$this->instance->collect( '<section class="zoctech-section ss-cases"></section>', [ 'blockName' => 'zoctech/section' ] );
+		$this->instance->collect( '<section class="zoctech-section bl-hero"></section>', [ 'blockName' => 'zoctech/section' ] );
 		$this->assertSame( [ 'blog-page', 'success-stories' ], $this->instance->needed() );
 	}
 
@@ -131,9 +131,9 @@ class PageStylesTest extends TestCase {
 	 * The collect() filter returns the block markup unchanged.
 	 */
 	public function test_collect_returns_markup_unchanged(): void {
-		$html = '<section class="imet-section ab-hero">x</section>';
+		$html = '<section class="zoctech-section ab-hero">x</section>';
 
-		$this->assertSame( $html, $this->instance->collect( $html, [ 'blockName' => 'imet/section' ] ) );
+		$this->assertSame( $html, $this->instance->collect( $html, [ 'blockName' => 'zoctech/section' ] ) );
 	}
 
 	/**
@@ -142,22 +142,22 @@ class PageStylesTest extends TestCase {
 	public function test_handles(): void {
 		foreach ( PageStyles::STYLES as $name => $prefixes ) {
 			$this->assertNotEmpty( $prefixes, $name );
-			$this->assertSame( 'imet-page-' . $name, PageStyles::handle( $name ) );
+			$this->assertSame( 'zoctech-page-' . $name, PageStyles::handle( $name ) );
 		}
 	}
 
 	/**
-	 * The imet-base handle depends on the shared parts and the page's stylesheets in the original cascade order.
+	 * The zoctech-base handle depends on the shared parts and the page's stylesheets in the original cascade order.
 	 */
 	public function test_dependencies_keep_the_original_cascade_order(): void {
 		$this->assertSame(
-			[ 'imet-base-start', 'imet-base-sections', 'imet-base-dba' ],
+			[ 'zoctech-base-start', 'zoctech-base-sections', 'zoctech-base-dba' ],
 			$this->instance->dependencies( [] ),
 			'A page without page styles still gets every shared part.'
 		);
 
 		$this->assertSame(
-			[ 'imet-base-start', 'imet-page-contact-page', 'imet-base-sections', 'imet-page-blog-page', 'imet-page-testimonials-page', 'imet-base-dba', 'imet-page-success-stories', 'imet-page-about-page' ],
+			[ 'zoctech-base-start', 'zoctech-page-contact-page', 'zoctech-base-sections', 'zoctech-page-blog-page', 'zoctech-page-testimonials-page', 'zoctech-base-dba', 'zoctech-page-success-stories', 'zoctech-page-about-page' ],
 			$this->instance->dependencies( [ 'about-page', 'success-stories', 'testimonials-page', 'blog-page', 'contact-page' ] )
 		);
 	}
@@ -170,28 +170,28 @@ class PageStylesTest extends TestCase {
 			$this->assertContains( $name, PageStyles::ORDER, $name );
 		}
 
-		$this->assertSame( [ 'imet-base-start', 'imet-base-sections', 'imet-base-dba' ], PageStyles::base_handles() );
+		$this->assertSame( [ 'zoctech-base-start', 'zoctech-base-sections', 'zoctech-base-dba' ], PageStyles::base_handles() );
 	}
 
 	/**
-	 * On a page with IMET blocks, imet-base gets the page's stylesheets as dependencies and they are enqueued.
+	 * On a page with Zoctech blocks, zoctech-base gets the page's stylesheets as dependencies and they are enqueued.
 	 */
-	public function test_enqueue_needed_sets_the_order_on_imet_base(): void {
-		wp_register_style( 'imet-base', 'https://example.test/base-end.css', PageStyles::base_handles(), '1' );
+	public function test_enqueue_needed_sets_the_order_on_zoctech_base(): void {
+		wp_register_style( 'zoctech-base', 'https://example.test/base-end.css', PageStyles::base_handles(), '1' );
 		$this->instance->register_styles();
-		wp_enqueue_style( 'imet-base' );
+		wp_enqueue_style( 'zoctech-base' );
 
-		$this->instance->collect( '<section class="imet-section tm-page"></section>', [ 'blockName' => 'imet/section' ] );
+		$this->instance->collect( '<section class="zoctech-section tm-page"></section>', [ 'blockName' => 'zoctech/section' ] );
 		$this->instance->enqueue_needed();
 
 		$this->assertSame(
-			[ 'imet-base-start', 'imet-base-sections', 'imet-page-testimonials-page', 'imet-base-dba' ],
-			wp_styles()->query( 'imet-base' )->deps
+			[ 'zoctech-base-start', 'zoctech-base-sections', 'zoctech-page-testimonials-page', 'zoctech-base-dba' ],
+			wp_styles()->query( 'zoctech-base' )->deps
 		);
-		$this->assertTrue( wp_style_is( 'imet-page-testimonials-page', 'enqueued' ) );
-		$this->assertFalse( wp_style_is( 'imet-page-about-page', 'enqueued' ) );
+		$this->assertTrue( wp_style_is( 'zoctech-page-testimonials-page', 'enqueued' ) );
+		$this->assertFalse( wp_style_is( 'zoctech-page-about-page', 'enqueued' ) );
 
-		wp_dequeue_style( 'imet-base' );
+		wp_dequeue_style( 'zoctech-base' );
 	}
 
 	/**
@@ -200,13 +200,13 @@ class PageStylesTest extends TestCase {
 	public function test_split_out_of_base(): void {
 		$shared = '';
 		foreach ( [ 'base', 'base-sections', 'base-end' ] as $file ) {
-			$shared .= (string) file_get_contents( IMET_PATH . '/src/blocks-shared/' . $file . '.scss' );
+			$shared .= (string) file_get_contents( ZOCTECH_PATH . '/src/blocks-shared/' . $file . '.scss' );
 		}
-		$config = (string) file_get_contents( IMET_PATH . '/webpack.blocks.config.js' );
+		$config = (string) file_get_contents( ZOCTECH_PATH . '/webpack.blocks.config.js' );
 
 		foreach ( array_keys( PageStyles::STYLES ) as $name ) {
 			$this->assertStringNotContainsString( "load-css('" . $name . "')", $shared, $name );
-			$this->assertFileExists( IMET_PATH . '/src/blocks-shared/_' . $name . '.scss' );
+			$this->assertFileExists( ZOCTECH_PATH . '/src/blocks-shared/_' . $name . '.scss' );
 			$this->assertStringContainsString( "'" . $name . "'", $config, $name );
 		}
 

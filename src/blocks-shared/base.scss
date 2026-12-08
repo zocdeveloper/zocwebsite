@@ -1,15 +1,15 @@
 @use 'sass:meta';
 
-/* Shared by every IMET section block (loaded once, as a dependency of each block style).
-   Figma: IMET Worldwide – online-doctorate-programs. Everything is scoped to .imet-section (the root element of
+/* Shared by every Zoctech section block (loaded once, as a dependency of each block style).
+   Figma: Zoctech – online-doctorate-programs. Everything is scoped to .zoctech-section (the root element of
    every block), so the theme header/footer and other content are untouched. */
 
-/* Fonts (Montserrat, Inter) and their metric-matched fallbacks are self-hosted and registered by the IMET theme
+/* Fonts (Montserrat, Inter) and their metric-matched fallbacks are self-hosted and registered by the Zoctech theme
    (theme.json fontFace + theme stylesheet); the blocks only use them through the preset variables below. */
-html:has(.imet-section) { scroll-behavior: smooth; }
+html:has(.zoctech-section) { scroll-behavior: smooth; }
 
 /* Design tokens + typography on each section root. */
-.imet-section {
+.zoctech-section {
 	--navy: #15294e;
 	--navy-deep: #031a43;
 	--navy-band: #192d52;
@@ -41,30 +41,30 @@ html:has(.imet-section) { scroll-behavior: smooth; }
 }
 
 /* ---------- Base (blocks render as plain HTML: the block-library and global styles are not loaded here) ---------- */
-.imet-section,
-.imet-section * {
+.zoctech-section,
+.zoctech-section * {
 	box-sizing: border-box;
 }
 
-.imet-section, .imet-section * { margin: 0; padding: 0; }
+.zoctech-section, .zoctech-section * { margin: 0; padding: 0; }
 
-.imet-section a { color: inherit; text-decoration: none; }
+.zoctech-section a { color: inherit; text-decoration: none; }
 
-.imet-section ul { list-style: none; }
+.zoctech-section ul { list-style: none; }
 
-.imet-section img {
+.zoctech-section img {
 	max-width: 100%;
 	height: auto;
 	display: block;
 }
 
-.imet-section figure { margin: 0; }
+.zoctech-section figure { margin: 0; }
 
-.imet-section h1,
-.imet-section h2,
-.imet-section h3,
-.imet-section h4,
-.imet-section h5 {
+.zoctech-section h1,
+.zoctech-section h2,
+.zoctech-section h3,
+.zoctech-section h4,
+.zoctech-section h5 {
 	font-family: var(--head);
 	letter-spacing: normal;
 	text-transform: none;
@@ -73,59 +73,59 @@ html:has(.imet-section) { scroll-behavior: smooth; }
 }
 
 /* Display figures set as paragraphs (hero stats, price, the 45% ribbon, achievement counts) keep the heading face. */
-.imet-section :is(.h-num, .price-tag, .pct, .up-to, .merit, .count, .big) { font-family: var(--head); }
+.zoctech-section :is(.h-num, .price-tag, .pct, .up-to, .merit, .count, .big) { font-family: var(--head); }
 
 /* Editors mark accent words in bold: in headings they become the gold accent from the design. */
-.imet-section h1 strong,
-.imet-section h2 strong {
+.zoctech-section h1 strong,
+.zoctech-section h2 strong {
 	color: var(--gold);
 	font-weight: inherit;
 }
 
 /* The theme gives paragraphs a bottom margin (p:only-child, p:not(:last-child)); same specificity, declared later,
    so this wins while staying weaker than the component rules below. */
-:where(.imet-section) p:only-child,
-:where(.imet-section) p:not(:last-child) {
+:where(.zoctech-section) p:only-child,
+:where(.zoctech-section) p:not(:last-child) {
 	margin-bottom: 0;
 }
 
 /* Classic themes' resets (Hello Elementor): tables at .9em, <sub>/<sup> with line-height 0. */
-.imet-section table { margin: 0; font-size: inherit; }
+.zoctech-section table { margin: 0; font-size: inherit; }
 
-.imet-section sub,
-.imet-section sup { line-height: inherit; }
+.zoctech-section sub,
+.zoctech-section sup { line-height: inherit; }
 
 /* Classic themes make WordPress wrap each Group block's content in .wp-block-group__inner-container; make that
    wrapper layout-transparent so the grids/flex rows below apply to the blocks themselves. */
-.imet-section .wp-block-group__inner-container { display: contents; }
+.zoctech-section .wp-block-group__inner-container { display: contents; }
 
-.imet-section .imet-container {
+.zoctech-section .zoctech-container {
 	width: min(1200px, 100% - 40px);
 	max-width: none;
 	margin-inline: auto;
 	padding: 0;
 }
 
-.imet-section .imet-container.narrow { width: min(1020px, 100% - 40px); }
+.zoctech-section .zoctech-container.narrow { width: min(1020px, 100% - 40px); }
 
-.imet-section.section { padding: 70px 0; }
+.zoctech-section.section { padding: 70px 0; }
 
 /* Thin grey line between sections (Figma); not on the gradient band */
-.imet-section.section:not(.specs) { border-top: 1px solid #e7e5e5; }
+.zoctech-section.section:not(.specs) { border-top: 1px solid #e7e5e5; }
 
 /* Course pages (their hero uses the "Dark" style) follow the course Figma: 38px section titles. Testimonials and FAQ
    keep the standard size there (as in that design); a block style can set its own (e.g. Specializations "Five per row"). */
-.imet-page:has(> .wp-block-imet-hero.is-style-dark) { --imet-title-size: clamp(1.625rem, 1.2rem + 1.3056vw, 2.375rem); } /* → 38px */
-.imet-page:has(> .wp-block-imet-hero.is-style-dark) :is(.imet-section.testimonials, .imet-section.faq) { --imet-title-size: initial; }
+.zoctech-page:has(> .wp-block-zoctech-hero.is-style-dark) { --zoctech-title-size: clamp(1.625rem, 1.2rem + 1.3056vw, 2.375rem); } /* → 38px */
+.zoctech-page:has(> .wp-block-zoctech-hero.is-style-dark) :is(.zoctech-section.testimonials, .zoctech-section.faq) { --zoctech-title-size: initial; }
 
 /* Home page (its hero uses the "Home" style): 28px section titles, as on imetworldwide.com. */
-.imet-page:has(> .wp-block-imet-hero.is-style-home) { --imet-title-size: 1.75rem; } /* 28px */
+.zoctech-page:has(> .wp-block-zoctech-hero.is-style-home) { --zoctech-title-size: 1.75rem; } /* 28px */
 
-.imet-page:has(> .wp-block-imet-hero.is-style-home) .imet-section .title { font-weight: 600; line-height: 1.43; }
+.zoctech-page:has(> .wp-block-zoctech-hero.is-style-home) .zoctech-section .title { font-weight: 600; line-height: 1.43; }
 
 /* Section header (Figma): eyebrow-line (22px) → title (35px) → sub (18px). Centred unless .left. No line under the eyebrow. */
-.imet-section .title {
-	font-size: var(--imet-title-size, clamp(1.625rem, 1.2rem + 1.25vw, 2.1875rem)); /* 26px → 35px */
+.zoctech-section .title {
+	font-size: var(--zoctech-title-size, clamp(1.625rem, 1.2rem + 1.25vw, 2.1875rem)); /* 26px → 35px */
 	font-weight: 600;
 	line-height: 1.3;
 	color: #000;
@@ -133,10 +133,10 @@ html:has(.imet-section) { scroll-behavior: smooth; }
 	margin-bottom: 7px;
 }
 
-.imet-section .title.left { text-align: left; }
+.zoctech-section .title.left { text-align: left; }
 
-.imet-section .title.xl { font-size: clamp(1.625rem, 1.2rem + 1.25vw, 2.1875rem); } /* same as .title in the Figma */
-.imet-section .sub {
+.zoctech-section .title.xl { font-size: clamp(1.625rem, 1.2rem + 1.25vw, 2.1875rem); } /* same as .title in the Figma */
+.zoctech-section .sub {
 	text-align: center;
 	max-width: 1012px;
 	margin: 0 auto 24px;
@@ -146,7 +146,7 @@ html:has(.imet-section) { scroll-behavior: smooth; }
 	color: #000;
 }
 
-.imet-section .eyebrow {
+.zoctech-section .eyebrow {
 	text-align: center;
 	color: var(--gold);
 	font-weight: 600;
@@ -160,5 +160,5 @@ html:has(.imet-section) { scroll-behavior: smooth; }
 @include meta.load-css('contact-form-7');
 
 /* The rest of the shared styles prints after this file, in order: base-sections.css, base-dba.css (_dba-page.scss) and
-   base-end.css (the imet-base handle), with the page-only styles (page-*.css) between them where a page uses them.
+   base-end.css (the zoctech-base handle), with the page-only styles (page-*.css) between them where a page uses them.
    See inc/Modules/Blocks/PageStyles.php. */

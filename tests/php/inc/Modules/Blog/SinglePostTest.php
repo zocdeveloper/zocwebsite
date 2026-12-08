@@ -2,13 +2,13 @@
 /**
  * Test SinglePost class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Blog\SinglePost;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blog\SinglePost;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class SinglePostTest
@@ -46,8 +46,8 @@ class SinglePostTest extends TestCase {
 	public function test_registers_hooks(): void {
 		$this->instance->register_hooks();
 
-		$this->assertTrue( shortcode_exists( 'imet_share_linkedin' ) );
-		$this->assertTrue( shortcode_exists( 'imet_author_linkedin' ) );
+		$this->assertTrue( shortcode_exists( 'zoctech_share_linkedin' ) );
+		$this->assertTrue( shortcode_exists( 'zoctech_author_linkedin' ) );
 		$this->assertGreaterThan( 0, has_filter( 'query_loop_block_query_vars', [ $this->instance, 'related_query_vars' ] ) );
 		$this->assertGreaterThan( 0, has_filter( 'render_block_core/post-content', [ $this->instance, 'article_parts' ] ) );
 		$this->assertGreaterThan( 0, has_filter( 'render_block_core/post-terms', [ $this->instance, 'tags_or_categories' ] ) );
@@ -193,9 +193,9 @@ class SinglePostTest extends TestCase {
 	}
 
 	/**
-	 * Test the author link uses a LinkedIn website, and IMET's LinkedIn page for any other website or none.
+	 * Test the author link uses a LinkedIn website, and Zoctech's LinkedIn page for any other website or none.
 	 */
-	public function test_author_link_falls_back_to_imet_linkedin(): void {
+	public function test_author_link_falls_back_to_zoctech_linkedin(): void {
 		$author  = self::factory()->user->create( [ 'user_url' => 'https://www.linkedin.com/in/someone/' ] );
 		$post_id = self::factory()->post->create( [ 'post_author' => $author ] );
 		$this->go_to( get_permalink( $post_id ) );
@@ -209,8 +209,8 @@ class SinglePostTest extends TestCase {
 			]
 		);
 
-		$this->assertStringContainsString( 'href="' . SinglePost::IMET_LINKEDIN . '"', $this->instance->author_linkedin() );
-		$this->assertStringContainsString( 'IMET Worldwide on LinkedIn', $this->instance->author_linkedin() );
+		$this->assertStringContainsString( 'href="' . SinglePost::ZOCTECH_LINKEDIN . '"', $this->instance->author_linkedin() );
+		$this->assertStringContainsString( 'Zoctech on LinkedIn', $this->instance->author_linkedin() );
 
 		wp_update_user(
 			[
@@ -219,7 +219,7 @@ class SinglePostTest extends TestCase {
 			]
 		);
 
-		$this->assertStringContainsString( 'href="' . SinglePost::IMET_LINKEDIN . '"', $this->instance->author_linkedin() );
+		$this->assertStringContainsString( 'href="' . SinglePost::ZOCTECH_LINKEDIN . '"', $this->instance->author_linkedin() );
 	}
 
 	/**
@@ -233,7 +233,7 @@ class SinglePostTest extends TestCase {
 
 		$block = new WP_Block(
 			[ 'blockName' => 'core/post-template' ],
-			[ 'query' => [ 'imetRelated' => true ] ]
+			[ 'query' => [ 'zoctechRelated' => true ] ]
 		);
 
 		$vars = $this->instance->related_query_vars( [ 'posts_per_page' => 3 ], $block );
@@ -254,7 +254,7 @@ class SinglePostTest extends TestCase {
 
 		$block = new WP_Block(
 			[ 'blockName' => 'core/post-template' ],
-			[ 'query' => [ 'imetRelated' => true ] ]
+			[ 'query' => [ 'zoctechRelated' => true ] ]
 		);
 
 		$vars = $this->instance->related_query_vars( [ 'posts_per_page' => 3 ], $block );

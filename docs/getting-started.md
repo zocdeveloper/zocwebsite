@@ -1,6 +1,6 @@
 # Getting started
 
-This guide gets the IMET theme running on a local WordPress site and confirms that a source edit reaches the frontend.
+This guide gets the Zoctech theme running on a local WordPress site and confirms that a source edit reaches the frontend.
 Run commands from the theme directory unless a step says otherwise.
 
 ## Prerequisites
@@ -15,7 +15,7 @@ Run commands from the theme directory unless a step says otherwise.
 
 ```bash
 git clone https://github.com/Anupkankale/imet-theme.git
-cd imet-theme
+cd zoctech
 nvm install && nvm use
 ```
 
@@ -35,16 +35,16 @@ The committed `.wp-env.json` mounts the theme on PHP 8.2. The PHP tests run in a
 
 ```bash
 npm run wp-env start
-npm run wp-env run cli -- wp theme activate imet-theme
+npm run wp-env run cli -- wp theme activate zoctech
 npm run build:dev
 ```
 
 Open [the local site](http://localhost:5890) and [WordPress admin](http://localhost:5890/wp-admin/) (`admin` /
-`password` on a fresh install). Under Appearance, confirm **ImetBlocktheme** is active, then open the Site Editor and
+`password` on a fresh install). Under Appearance, confirm **Zoctech** is active, then open the Site Editor and
 check that the templates load.
 
 The FAQ structured data and the migration command live in the companion plugin
-[`imet-core`](https://github.com/Anupkankale/imet-core). Install and activate it on the same site when you work on those
+[`zoctech-core`](https://github.com/Anupkankale/imet-core). Install and activate it on the same site when you work on those
 features.
 
 ## 4. Make a visible edit

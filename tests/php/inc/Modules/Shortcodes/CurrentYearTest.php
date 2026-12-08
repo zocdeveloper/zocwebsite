@@ -2,13 +2,13 @@
 /**
  * Test CurrentYear class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Shortcodes\CurrentYear;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Shortcodes\CurrentYear;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class CurrentYearTest
@@ -30,7 +30,7 @@ class CurrentYearTest extends TestCase {
 	public function test_registers_the_shortcode(): void {
 		( new CurrentYear() )->register_hooks();
 
-		$this->assertTrue( shortcode_exists( 'imet_year' ) );
+		$this->assertTrue( shortcode_exists( 'zoctech_year' ) );
 	}
 
 	/**
@@ -38,6 +38,6 @@ class CurrentYearTest extends TestCase {
 	 */
 	public function test_renders_the_current_year(): void {
 		$this->assertSame( gmdate( 'Y' ), ( new CurrentYear() )->render() );
-		$this->assertSame( gmdate( 'Y' ), do_shortcode( '[imet_year]' ) );
+		$this->assertSame( gmdate( 'Y' ), do_shortcode( '[zoctech_year]' ) );
 	}
 }

@@ -1,5 +1,5 @@
 /**
- * "IMET button" panel on every core/button block: pick a colour and a size instead of typing classes.
+ * "Zoctech button" panel on every core/button block: pick a colour and a size instead of typing classes.
  * Writes the classes the button system styles (src/shared/_buttons.scss), e.g. "btn-navy btn-md";
  * any other classes on the button are kept.
  */
@@ -83,7 +83,7 @@ const withButtonPanel = createHigherOrderComponent(
 			<>
 				<BlockEdit {...props} />
 				<InspectorControls>
-					<PanelBody title="IMET button" initialOpen>
+					<PanelBody title="Zoctech button" initialOpen>
 						<SelectControl
 							label="Colour"
 							value={colour}
@@ -124,7 +124,7 @@ const withButtonPanel = createHigherOrderComponent(
 			</>
 		);
 	},
-	'withImetButtonPanel'
+	'withZoctechButtonPanel'
 );
 
-addFilter('editor.BlockEdit', 'imet-blocks/button-panel', withButtonPanel);
+addFilter('editor.BlockEdit', 'zoctech-blocks/button-panel', withButtonPanel);

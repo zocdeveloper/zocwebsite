@@ -1,11 +1,11 @@
-/* IMET Hero (imet/hero). Root element: .imet-section.hero */
-.imet-section.hero {
+/* Zoctech Hero (zoctech/hero). Root element: .zoctech-section.hero */
+.zoctech-section.hero {
 	position: relative;
 	padding: 80px 0 0;
 	background: linear-gradient(135deg, var(--lavender) 0%, #f5f0ed 55%, var(--peach) 100%);
 }
 
-.imet-section.hero::after {
+.zoctech-section.hero::after {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -16,7 +16,7 @@
 	z-index: 0;
 }
 
-.imet-section .hero-grid {
+.zoctech-section .hero-grid {
 	position: relative;
 	z-index: 1;
 	display: grid;
@@ -25,22 +25,22 @@
 	align-items: start; /* text and form card share the container's edges, like every section below */
 }
 
-.imet-section .hero-text { padding: 2px 0 0; }
+.zoctech-section .hero-text { padding: 2px 0 0; }
 
-.imet-section.hero h1 {
+.zoctech-section.hero h1 {
 	font-size: clamp(1.75rem, 1.0357rem + 1.4881vw, 2.375rem); /* 28px → 38px */
 	font-weight: 700;
 	line-height: 1.3;
 	color: #000;
 }
 
-.imet-section.hero h1 strong {
+.zoctech-section.hero h1 strong {
 	text-decoration: underline;
 	text-decoration-thickness: 3px;
 	text-underline-offset: 6px;
 }
 
-.imet-section .hero-lead {
+.zoctech-section .hero-lead {
 	margin: 18px 0 30px;
 	font-size: clamp(1rem, 0.85rem + 0.45vw, 1.25rem); /* 16px → 20px */
 	line-height: 1.75;
@@ -48,7 +48,7 @@
 	max-width: 650px;
 }
 
-.imet-section .h-stats {
+.zoctech-section .h-stats {
 	display: flex;
 	gap: 30px;
 	flex-wrap: wrap;
@@ -57,27 +57,27 @@
 
 /* Each stat: laurel | number + label | mirrored laurel. The laurels are decoration, so they live in CSS; the text sits
    between them, clear of the leaves. */
-.imet-section .h-stat {
+.zoctech-section .h-stat {
 	display: grid;
 	grid-template-columns: 54px auto 54px;
 	align-items: center;
 }
 
-.imet-section .h-stat::before,
-.imet-section .h-stat::after {
+.zoctech-section .h-stat::before,
+.zoctech-section .h-stat::after {
 	content: "";
 	grid-row: 1 / span 2;
 	width: 54px;
 	aspect-ratio: 71 / 111;
-	background: url(../../../../images/imet/laurel-light.png) center / contain no-repeat;
+	background: url(../../../../images/zoctech/laurel-light.png) center / contain no-repeat;
 }
 
 /* laurel-light.png is the right half (its bottom curves left): the left one is mirrored, so both curve in under the text. */
-.imet-section .h-stat::before { grid-column: 1; transform: scaleX(-1); }
+.zoctech-section .h-stat::before { grid-column: 1; transform: scaleX(-1); }
 
-.imet-section .h-stat::after { grid-column: 3; }
+.zoctech-section .h-stat::after { grid-column: 3; }
 
-.imet-section .h-stat p {
+.zoctech-section .h-stat p {
 	grid-column: 2;
 	position: relative;
 	z-index: 1;
@@ -86,7 +86,7 @@
 	margin: 0 4px;
 }
 
-.imet-section .h-num {
+.zoctech-section .h-num {
 	font-size: 1.75rem; /* 28px */
 	font-weight: 700;
 	color: #000;
@@ -94,8 +94,8 @@
 	align-self: end;
 }
 
-.imet-section .h-num sub { font-size: 0.5em; font-weight: 500; vertical-align: baseline; margin-right: 2px; } /* "upto" */
-.imet-section .h-label {
+.zoctech-section .h-num sub { font-size: 0.5em; font-weight: 500; vertical-align: baseline; margin-right: 2px; } /* "upto" */
+.zoctech-section .h-label {
 	font-size: 0.9375rem;
 	color: #000;
 	font-family: var(--ui);
@@ -104,7 +104,7 @@
 }
 
 /* Advisor form card: holds any form plugin's shortcode (generic field styles; extra polish for Contact Form 7). */
-.imet-section .h-form {
+.zoctech-section .h-form {
 	background: #fff;
 	border: 1px solid #000;
 	border-radius: 12px;
@@ -112,7 +112,7 @@
 	box-shadow: 0 2px 6px rgba(0,0,0,.08);
 }
 
-.imet-section .h-form :is(h2, h3) {
+.zoctech-section .h-form :is(h2, h3) {
 	text-align: center;
 	font-size: 1.21875rem; /* 19.5px */
 	font-weight: 700;
@@ -120,21 +120,21 @@
 	margin-bottom: 10px;
 }
 
-.imet-section .h-form form,
-.imet-section .h-form .imet-cf7-fields {
+.zoctech-section .h-form form,
+.zoctech-section .h-form .zoctech-cf7-fields {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	margin: 0;
 }
 
-.imet-section .h-form label {
+.zoctech-section .h-form label {
 	font-family: var(--ui);
 	font-size: 1rem;
 	color: #111;
 }
 
-.imet-section .h-form .imet-form-missing {
+.zoctech-section .h-form .zoctech-form-missing {
 	font-family: var(--ui);
 	font-size: 0.9375rem;
 	color: #9a3412;
@@ -144,10 +144,10 @@
 	padding: 12px 14px;
 }
 
-.imet-section .h-form .wpcf7-form-control-wrap { display: block; }
+.zoctech-section .h-form .wpcf7-form-control-wrap { display: block; }
 
 /* :not() chain keeps specificity above the theme's field rules (e.g. input.wpcf7-form-control.wpcf7-text). */
-.imet-section .h-form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="file"]), textarea, select) {
+.zoctech-section .h-form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="file"]), textarea, select) {
 	width: 100%;
 	font-family: var(--ui);
 	font-size: 1.0625rem;
@@ -161,43 +161,43 @@
 	box-shadow: none;
 }
 
-.imet-section .h-form input:focus,
-.imet-section .h-form textarea:focus {
+.zoctech-section .h-form input:focus,
+.zoctech-section .h-form textarea:focus {
 	outline: 2px solid #dfe5ff;
 	border-color: var(--navy);
 }
 
-.imet-section .h-form ::placeholder { color: #555; opacity: 1; }
+.zoctech-section .h-form ::placeholder { color: #555; opacity: 1; }
 
-.imet-section .h-form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="file"]), select:not([multiple])) {
+.zoctech-section .h-form :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="file"]), select:not([multiple])) {
 	height: auto;
 }
 
 /* The country code and the number share one field (the advisor form's own design): no second border inside it, and
    the code only as wide as it needs, so the number gets the rest of the row. The field rule above is very specific
    (six :not()s), so these add a never-matching id inside :is() to outrank it. */
-.imet-section .h-form .imet-advisor-form__phone :is(select, input, #imet-phone-field) {
+.zoctech-section .h-form .zoctech-advisor-form__phone :is(select, input, #zoctech-phone-field) {
 	border: 0;
 	border-radius: 0;
 	outline: 0;
 }
 
-.imet-section .h-form .imet-advisor-form__phone :is(select, #imet-phone-field) { flex: 0 0 auto; width: auto; border-right: 1px solid var(--wp--preset--color--grey-300); font-family: "Twemoji Country Flags", var(--ui); } /* flags on Windows too (font in _advisor-form.scss) */
+.zoctech-section .h-form .zoctech-advisor-form__phone :is(select, #zoctech-phone-field) { flex: 0 0 auto; width: auto; border-right: 1px solid var(--wp--preset--color--grey-300); font-family: "Twemoji Country Flags", var(--ui); } /* flags on Windows too (font in _advisor-form.scss) */
 
-.imet-section .h-form .imet-advisor-form__phone :is(input, #imet-phone-field) { flex: 1 1 0; width: 0; min-width: 0; } /* grows into the space left, never wider than the row (no sideways scroll on phones) */
+.zoctech-section .h-form .zoctech-advisor-form__phone :is(input, #zoctech-phone-field) { flex: 1 1 0; width: 0; min-width: 0; } /* grows into the space left, never wider than the row (no sideways scroll on phones) */
 
-.imet-section .h-form textarea:not([hidden]):not([readonly]):not([disabled]):not([data-imet]):not([data-x]):not([data-y]) {
+.zoctech-section .h-form textarea:not([hidden]):not([readonly]):not([disabled]):not([data-zoctech]):not([data-x]):not([data-y]) {
 	height: var(--wp--custom--size--88); /* a shorter message box keeps the form level with the hero text (UI review) */
 	min-height: var(--wp--custom--size--88);
 	resize: vertical;
 }
 
 /* Form plugins wrap fields in <p> and add <br> (e.g. Contact Form 7's auto-formatting): the card's gap does the spacing. */
-.imet-section .h-form form p { display: contents; }
+.zoctech-section .h-form form p { display: contents; }
 
-.imet-section .h-form form br { display: none; }
+.zoctech-section .h-form form br { display: none; }
 
-.imet-section .h-phone {
+.zoctech-section .h-phone {
 	display: flex;
 	align-items: center;
 	border: 1px solid #c9ccd4;
@@ -205,9 +205,9 @@
 	background: #fff;
 }
 
-.imet-section .h-phone > .wpcf7-form-control-wrap { flex: 1; }
+.zoctech-section .h-phone > .wpcf7-form-control-wrap { flex: 1; }
 
-.imet-section .h-code {
+.zoctech-section .h-code {
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -217,13 +217,13 @@
 	align-self: stretch;
 }
 
-.imet-section .h-code .wpcf7-form-control-wrap { position: absolute; inset: 0; }
+.zoctech-section .h-code .wpcf7-form-control-wrap { position: absolute; inset: 0; }
 
-.imet-section .h-flag { width: 20px; height: auto; }
+.zoctech-section .h-flag { width: 20px; height: auto; }
 
-.imet-section .h-caret { width: 8px; height: 6px; }
+.zoctech-section .h-caret { width: 8px; height: 6px; }
 
-.imet-section .h-form .h-phone .h-code select:not([multiple]):not([size]):not([hidden]) {
+.zoctech-section .h-form .h-phone .h-code select:not([multiple]):not([size]):not([hidden]) {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -234,16 +234,16 @@
 	border: 0;
 }
 
-.imet-section .h-form .h-phone input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="file"]) {
+.zoctech-section .h-form .h-phone input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not([type="file"]) {
 	border: 0;
 	padding-left: 6px;
 }
 
-.imet-section .h-phone:focus-within { border-color: var(--navy); }
+.zoctech-section .h-phone:focus-within { border-color: var(--navy); }
 
-.imet-section .h-form .wpcf7-acceptance .wpcf7-list-item { margin: 0; display: block; }
+.zoctech-section .h-form .wpcf7-acceptance .wpcf7-list-item { margin: 0; display: block; }
 
-.imet-section .h-form .wpcf7-acceptance label {
+.zoctech-section .h-form .wpcf7-acceptance label {
 	display: flex;
 	align-items: flex-start;
 	gap: 8px;
@@ -255,7 +255,7 @@
 }
 
 /* Plain square checkbox (the theme turns every checkbox into a custom 5px-bordered box). */
-.imet-section .h-form :is(input[type="checkbox"], input[type="radio"]) {
+.zoctech-section .h-form :is(input[type="checkbox"], input[type="radio"]) {
 	-webkit-appearance: auto;
 	appearance: auto;
 	width: 16px;
@@ -267,13 +267,13 @@
 	accent-color: var(--navy);
 }
 
-.imet-section .h-form .h-submit-row {
+.zoctech-section .h-form .h-submit-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
 
-.imet-section .h-form :is(input[type="submit"], button[type="submit"]) {
+.zoctech-section .h-form :is(input[type="submit"], button[type="submit"]) {
 	align-self: flex-start;
 	width: auto;
 	background: var(--navy);
@@ -286,20 +286,20 @@
 	margin: 0;
 }
 
-.imet-section .h-form :is(input[type="submit"], button[type="submit"]):hover { background: var(--navy-deep); }
+.zoctech-section .h-form :is(input[type="submit"], button[type="submit"]):hover { background: var(--navy-deep); }
 
-.imet-section .h-form .wpcf7-spinner { margin: 0; }
+.zoctech-section .h-form .wpcf7-spinner { margin: 0; }
 
-.imet-section .h-form .wpcf7-not-valid-tip {
+.zoctech-section .h-form .wpcf7-not-valid-tip {
 	font-family: var(--ui);
 	font-size: 0.8125rem;
 	color: #e11d48;
 	margin-top: 4px;
 }
 
-.imet-section .h-form .wpcf7-not-valid { border-color: #e11d48 !important; }
+.zoctech-section .h-form .wpcf7-not-valid { border-color: #e11d48 !important; }
 
-.imet-section .h-form .wpcf7-response-output {
+.zoctech-section .h-form .wpcf7-response-output {
 	margin: 4px 0 0;
 	padding: 8px 12px;
 	border-radius: 6px;
@@ -307,19 +307,19 @@
 	font-size: 0.875rem;
 }
 
-.imet-section .h-form .wpcf7 form.sent .wpcf7-response-output { border-color: #059669; color: #065f46; }
+.zoctech-section .h-form .wpcf7 form.sent .wpcf7-response-output { border-color: #059669; color: #065f46; }
 
-.imet-section .h-form .wpcf7 form.invalid .wpcf7-response-output,
-.imet-section .h-form .wpcf7 form.failed .wpcf7-response-output {
+.zoctech-section .h-form .wpcf7 form.invalid .wpcf7-response-output,
+.zoctech-section .h-form .wpcf7 form.failed .wpcf7-response-output {
 	border-color: #e11d48;
 	color: #9f1239;
 }
 
 /* Space above (off the form) and below (before the next section), and the container's full width. The selector
    outranks WordPress's flow-layout rule that zeroes the margins of a container's first and last child. */
-.imet-section.hero .imet-container > .ac-card { margin: var(--wp--preset--spacing--32) 0; }
+.zoctech-section.hero .zoctech-container > .ac-card { margin: var(--wp--preset--spacing--32) 0; }
 
-.imet-section .ac-card {
+.zoctech-section .ac-card {
 	position: relative;
 	z-index: 1;
 	background: #fff;
@@ -328,7 +328,7 @@
 	padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--32) var(--wp--preset--spacing--16); /* a shorter strip (UI review) */
 }
 
-.imet-section .ac-title {
+.zoctech-section .ac-title {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -340,8 +340,8 @@
 	text-align: center;
 }
 
-.imet-section .ac-title::before,
-.imet-section .ac-title::after {
+.zoctech-section .ac-title::before,
+.zoctech-section .ac-title::after {
 	content: "";
 	flex: 1;
 	height: 3px;
@@ -349,14 +349,14 @@
 	max-width: 210px;
 }
 
-.imet-section .ac-logos {
+.zoctech-section .ac-logos {
 	display: grid;
 	grid-template-columns: repeat(5, 1fr);
 	align-items: center;
 	margin-top: 24px;
 }
 
-.imet-section .ac-logo {
+.zoctech-section .ac-logo {
 	display: grid;
 	place-items: center;
 	padding: 0 12px;
@@ -364,15 +364,15 @@
 	min-height: 64px;
 }
 
-.imet-section .ac-logo:first-child { border-left: 0; }
+.zoctech-section .ac-logo:first-child { border-left: 0; }
 
-.imet-section .ac-logo img {
+.zoctech-section .ac-logo img {
 	max-height: 90px;
 	width: auto;
 	object-fit: contain;
 }
 
-.imet-section .h-code:focus-within {
+.zoctech-section .h-code:focus-within {
 	outline: 3px solid var(--gold);
 	outline-offset: 2px;
 	border-radius: 6px;
@@ -380,45 +380,45 @@
 
 @media (max-width: 1100px) {
 
-	.imet-section .hero-grid {
+	.zoctech-section .hero-grid {
 		grid-template-columns: 1fr;
 		max-width: 720px;
 		margin-inline: auto;
 		gap: 36px;
 	}
 
-	.imet-section .hero-text { padding: 0; }
+	.zoctech-section .hero-text { padding: 0; }
 
-	.imet-section .h-stats { margin-bottom: 32px; }
+	.zoctech-section .h-stats { margin-bottom: 32px; }
 
-	.imet-section .ac-logos { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
+	.zoctech-section .ac-logos { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
 
-	.imet-section .ac-logo:nth-child(4) { border-left: 0; }
+	.zoctech-section .ac-logo:nth-child(4) { border-left: 0; }
 }
 
 @media (max-width: 640px) {
 
-	.imet-section.hero { padding-top: 24px; }
+	.zoctech-section.hero { padding-top: 24px; }
 
-	.imet-section .h-stat { grid-template-columns: 34px auto 34px; }
+	.zoctech-section .h-stat { grid-template-columns: 34px auto 34px; }
 
-	.imet-section .h-stat::before,
-	.imet-section .h-stat::after {
+	.zoctech-section .h-stat::before,
+	.zoctech-section .h-stat::after {
 		width: 34px;
 	}
 
-	.imet-section .h-stat p { margin: 0 2px; min-width: 78px; }
+	.zoctech-section .h-stat p { margin: 0 2px; min-width: 78px; }
 
-	.imet-section .h-num { font-size: 1.5rem; }
+	.zoctech-section .h-num { font-size: 1.5rem; }
 
-	.imet-section .h-label { font-size: 0.8125rem; }
+	.zoctech-section .h-label { font-size: 0.8125rem; }
 
-	.imet-section .h-stats { gap: 6px; justify-content: center; }
+	.zoctech-section .h-stats { gap: 6px; justify-content: center; }
 
-	.imet-section .ac-card { padding: 18px 16px; }
+	.zoctech-section .ac-card { padding: 18px 16px; }
 
-	.imet-section .ac-title::before,
-	.imet-section .ac-title::after {
+	.zoctech-section .ac-title::before,
+	.zoctech-section .ac-title::after {
 		max-width: 40px;
 	}
 }
@@ -426,22 +426,22 @@
 /* One column: centre the text, stats and button */
 @media (max-width: 1100px) {
 
-	.imet-section .hero-text { text-align: center; }
+	.zoctech-section .hero-text { text-align: center; }
 
-	.imet-section .hero-lead { margin-inline: auto; }
+	.zoctech-section .hero-lead { margin-inline: auto; }
 
-	.imet-section .h-stats { justify-content: center; margin-left: 0; }
+	.zoctech-section .h-stats { justify-content: center; margin-left: 0; }
 
-	.imet-section .hero-text .wp-block-buttons { justify-content: center; }
+	.zoctech-section .hero-text .wp-block-buttons { justify-content: center; }
 }
 
 /* Logo copies for the phone marquee (view.js) only show on phones */
-.imet-section .ac-logo.is-clone { display: none; }
+.zoctech-section .ac-logo.is-clone { display: none; }
 
 /* Phones: the logos are one row that scrolls sideways (marquee, or swipe) instead of a tall grid */
 @media (max-width: 640px) {
 
-	.imet-section .ac-logos {
+	.zoctech-section .ac-logos {
 		display: flex;
 		margin-inline: -16px; /* to the card's edges */
 		overflow-x: auto;
@@ -449,36 +449,36 @@
 		overscroll-behavior-x: contain;
 	}
 
-	.imet-section .ac-logos::-webkit-scrollbar { display: none; }
+	.zoctech-section .ac-logos::-webkit-scrollbar { display: none; }
 
-	.imet-section .ac-logo,
-	.imet-section .ac-logo.is-clone { display: grid; flex: 0 0 132px; min-height: 64px; padding: 0 14px; border-left: 2px solid #ddd; }
+	.zoctech-section .ac-logo,
+	.zoctech-section .ac-logo.is-clone { display: grid; flex: 0 0 132px; min-height: 64px; padding: 0 14px; border-left: 2px solid #ddd; }
 
-	.imet-section .ac-logo:first-child { border-left: 0; }
+	.zoctech-section .ac-logo:first-child { border-left: 0; }
 
-	.imet-section .ac-logo img { max-height: 64px; }
+	.zoctech-section .ac-logo img { max-height: 64px; }
 }
 
 /* ---------- Style "Dark" (block style, e.g. DBA Course Page): navy background, white text, optional breadcrumb
    and rating lines above the title, no accreditation card. ---------- */
-.imet-section.hero.is-style-dark {
+.zoctech-section.hero.is-style-dark {
 	padding: 40px 0 92px;
 	background: #14234b;
 }
 
-.imet-section.hero.is-style-dark::after { content: none; }
+.zoctech-section.hero.is-style-dark::after { content: none; }
 
-.imet-section.hero.is-style-dark :is(h1, .hero-lead, .h-num, .h-label) { color: #fff; }
+.zoctech-section.hero.is-style-dark :is(h1, .hero-lead, .h-num, .h-label) { color: #fff; }
 
-.imet-section.hero.is-style-dark h1 { font-size: clamp(1.75rem, 1.2649rem + 1.0863vw, 2.34375rem); } /* → 37.5px */
-.imet-section.hero.is-style-dark .hero-lead { margin: 22px 0 36px; font-size: clamp(1rem, 0.8661rem + 0.372vw, 1.21875rem); line-height: 1.45; } /* → 19.5px */
-.imet-section.hero.is-style-dark .wp-block-button__link { min-width: 320px; }
+.zoctech-section.hero.is-style-dark h1 { font-size: clamp(1.75rem, 1.2649rem + 1.0863vw, 2.34375rem); } /* → 37.5px */
+.zoctech-section.hero.is-style-dark .hero-lead { margin: 22px 0 36px; font-size: clamp(1rem, 0.8661rem + 0.372vw, 1.21875rem); line-height: 1.45; } /* → 19.5px */
+.zoctech-section.hero.is-style-dark .wp-block-button__link { min-width: 320px; }
 
 /* The form's bottom lines up with the hero's last button (UI review): no offset at the top, anchored to the row's end */
-.imet-section.hero.is-style-dark .h-form { align-self: end; margin-top: 0; border-color: #fff; }
+.zoctech-section.hero.is-style-dark .h-form { align-self: end; margin-top: 0; border-color: #fff; }
 
 /* Breadcrumb: Home > DBA > DBA in Cybersecurity */
-.imet-section .h-crumbs {
+.zoctech-section .h-crumbs {
 	margin-bottom: 9px;
 	color: #999fb0;
 	font-family: var(--ui);
@@ -486,14 +486,14 @@
 	line-height: 1.4;
 }
 
-.imet-section .h-crumbs a { color: inherit; }
+.zoctech-section .h-crumbs a { color: inherit; }
 
-.imet-section .h-crumbs a:is(:hover, :focus-visible) { color: var(--wp--preset--color--navy); text-decoration: underline; }
+.zoctech-section .h-crumbs a:is(:hover, :focus-visible) { color: var(--wp--preset--color--navy); text-decoration: underline; }
 
-.imet-section.hero.is-style-dark .h-crumbs a:is(:hover, :focus-visible) { color: var(--wp--preset--color--white); }
+.zoctech-section.hero.is-style-dark .h-crumbs a:is(:hover, :focus-visible) { color: var(--wp--preset--color--white); }
 
 /* Rating: the stars are text (★), coloured gold with the last one dimmed */
-.imet-section .h-rating {
+.zoctech-section .h-rating {
 	margin-bottom: 12px;
 	color: var(--wp--preset--color--body-text); /* the light hero (MBA Course Page); white on the dark one, below */
 	font-family: var(--ui);
@@ -501,7 +501,7 @@
 	line-height: 1.4;
 }
 
-.imet-section .h-rating strong {
+.zoctech-section .h-rating strong {
 	margin-right: 8px;
 	color: #d69521;
 	font-size: 1.75rem;
@@ -510,44 +510,44 @@
 	vertical-align: -3px;
 }
 
-.imet-section .h-rating em { color: rgba(214, 149, 33, .4); font-style: normal; }
+.zoctech-section .h-rating em { color: rgba(214, 149, 33, .4); font-style: normal; }
 
-.imet-section.hero.is-style-dark .h-rating { color: var(--wp--preset--color--white); }
+.zoctech-section.hero.is-style-dark .h-rating { color: var(--wp--preset--color--white); }
 
 @media (max-width: 1100px) {
 
-	.imet-section.hero.is-style-dark .h-form { margin-top: 0; }
+	.zoctech-section.hero.is-style-dark .h-form { margin-top: 0; }
 }
 
 @media (max-width: 640px) {
 
-	.imet-section.hero.is-style-dark { padding: 24px 0 48px; }
+	.zoctech-section.hero.is-style-dark { padding: 24px 0 48px; }
 
-	.imet-section.hero.is-style-dark .wp-block-button__link { min-width: 0; }
+	.zoctech-section.hero.is-style-dark .wp-block-button__link { min-width: 0; }
 
-	.imet-section :is(.h-crumbs, .h-rating) { font-size: 1rem; }
+	.zoctech-section :is(.h-crumbs, .h-rating) { font-size: 1rem; }
 
-	.imet-section .h-rating strong { font-size: 1.375rem; }
+	.zoctech-section .h-rating strong { font-size: 1.375rem; }
 }
 
-/* ---------- Style "Home" (block style, the Home page, pattern "Home (IMET)"): centred badge, title, lead and button over a
+/* ---------- Style "Home" (block style, the Home page, pattern "Home (Zoctech)"): centred badge, title, lead and button over a
    soft gradient image, then a row of graduate cards that glides sideways when it overflows (marquee, see view.js).
    No form card or logo card here. Tokens only. ---------- */
-.imet-section.hero.is-style-home {
+.zoctech-section.hero.is-style-home {
 	padding: var(--wp--preset--spacing--48) 0 0;
-	background: var(--wp--preset--color--lavender) url(../../../../images/imet/home-hero-bg.webp) center / cover no-repeat;
+	background: var(--wp--preset--color--lavender) url(../../../../images/zoctech/home-hero-bg.webp) center / cover no-repeat;
 }
 
-.imet-section.hero.is-style-home::after { content: none; }
+.zoctech-section.hero.is-style-home::after { content: none; }
 
-.imet-section .hero-home {
+.zoctech-section .hero-home {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
 }
 
-.imet-section .h-pill {
+.zoctech-section .h-pill {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -561,14 +561,14 @@
 	line-height: 1.75;
 }
 
-.imet-section .h-pill::before {
+.zoctech-section .h-pill::before {
 	content: "";
 	flex: 0 0 var(--wp--preset--spacing--18);
 	height: var(--wp--preset--spacing--18);
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311aa63' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M15 7h6v6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.imet-section.hero.is-style-home h1 {
+.zoctech-section.hero.is-style-home h1 {
 	max-width: var(--wp--custom--size--826);
 	margin: var(--wp--preset--spacing--20) auto 0;
 	font-size: var(--wp--preset--font-size--huge);
@@ -577,18 +577,18 @@
 	text-wrap: balance;
 }
 
-.imet-section.hero.is-style-home .hero-lead {
+.zoctech-section.hero.is-style-home .hero-lead {
 	max-width: var(--wp--custom--size--1102);
 	margin: var(--wp--preset--spacing--16) auto 0;
 	font-size: var(--wp--preset--font-size--medium);
 	line-height: 1.5;
 }
 
-.imet-section.hero.is-style-home .hero-lead strong { font-weight: 700; }
+.zoctech-section.hero.is-style-home .hero-lead strong { font-weight: 700; }
 
-.imet-section.hero.is-style-home .wp-block-buttons { justify-content: center; margin-top: var(--wp--preset--spacing--26); }
+.zoctech-section.hero.is-style-home .wp-block-buttons { justify-content: center; margin-top: var(--wp--preset--spacing--26); }
 
-.imet-section .h-grads {
+.zoctech-section .h-grads {
 	display: flex;
 	justify-content: safe center;
 	gap: var(--wp--custom--scroller--gap);
@@ -598,32 +598,32 @@
 	scrollbar-width: none;
 }
 
-.imet-section .h-grads::-webkit-scrollbar { display: none; }
+.zoctech-section .h-grads::-webkit-scrollbar { display: none; }
 
 /* Cards keep their width on every screen: when they are wider than the row (six on the Home page), the row glides (view.js). */
-.imet-section .h-grad { flex: 0 0 var(--wp--custom--size--214); margin: 0; }
+.zoctech-section .h-grad { flex: 0 0 var(--wp--custom--size--214); margin: 0; }
 
-.imet-section .h-grad img { display: block; width: 100%; height: auto; }
+.zoctech-section .h-grad img { display: block; width: 100%; height: auto; }
 
 @media (max-width: 640px) {
 
-	.imet-section.hero.is-style-home { padding: var(--wp--preset--spacing--32) 0 0; }
+	.zoctech-section.hero.is-style-home { padding: var(--wp--preset--spacing--32) 0 0; }
 
-	.imet-section .h-pill { padding: 0 var(--wp--preset--spacing--16); font-size: var(--wp--preset--font-size--14); text-align: left; }
+	.zoctech-section .h-pill { padding: 0 var(--wp--preset--spacing--16); font-size: var(--wp--preset--font-size--14); text-align: left; }
 
-	.imet-section.hero.is-style-home h1 { font-size: var(--wp--preset--font-size--huge); line-height: 1.17; }
+	.zoctech-section.hero.is-style-home h1 { font-size: var(--wp--preset--font-size--huge); line-height: 1.17; }
 
-	.imet-section.hero.is-style-home .hero-lead { font-size: var(--wp--preset--font-size--normal); line-height: 1.4; }
+	.zoctech-section.hero.is-style-home .hero-lead { font-size: var(--wp--preset--font-size--normal); line-height: 1.4; }
 
-	.imet-section .h-grads { width: calc(100% - var(--wp--preset--spacing--20)); margin-top: var(--wp--preset--spacing--26); }
+	.zoctech-section .h-grads { width: calc(100% - var(--wp--preset--spacing--20)); margin-top: var(--wp--preset--spacing--26); }
 
-	.imet-section .h-grad { flex-basis: var(--wp--custom--size--155); }
+	.zoctech-section .h-grad { flex-basis: var(--wp--custom--size--155); }
 }
 
 /* Dark hero with the accreditation card (Location page): the card overlaps the bottom edge of the navy band, as in the Figma. */
-.imet-section.hero.is-style-dark:has(.ac-card) { padding-bottom: 0; }
+.zoctech-section.hero.is-style-dark:has(.ac-card) { padding-bottom: 0; }
 
-.imet-section.hero.is-style-dark:has(.ac-card)::after {
+.zoctech-section.hero.is-style-dark:has(.ac-card)::after {
 	content: "";
 	height: var(--wp--preset--spacing--70);
 }

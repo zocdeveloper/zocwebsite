@@ -2,13 +2,13 @@
 /**
  * Test ButtonIcons class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Blocks\ButtonIcons;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blocks\ButtonIcons;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class ButtonIconsTest

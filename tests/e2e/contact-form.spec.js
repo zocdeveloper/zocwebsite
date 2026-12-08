@@ -79,7 +79,7 @@ test('footer: "Get tech news" sign-up renders and requires an email', async ({
 	page,
 }) => {
 	await page.goto('/about-us/');
-	const news = page.locator('.imet-footer-news');
+	const news = page.locator('.zoctech-footer-news');
 	await news.scrollIntoViewIfNeeded();
 	await expect(news.getByText('Get tech news')).toBeVisible();
 

@@ -2,13 +2,13 @@
 /**
  * Test AuthorProfile class.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-use IMET\Theme\Modules\Blog\AuthorProfile;
-use IMET\Theme\Tests\TestCase;
+use Zoctech\Theme\Modules\Blog\AuthorProfile;
+use Zoctech\Theme\Tests\TestCase;
 
 /**
  * Class AuthorProfileTest
@@ -64,8 +64,8 @@ class AuthorProfileTest extends TestCase {
 
 		$_POST = [
 			'_wpnonce'          => wp_create_nonce( 'update-user_' . $author ),
-			'imet_job_title'    => ' Content Strategist <b>|</b> cSuite ',
-			'imet_author_photo' => 'https://example.com/photo.webp',
+			'zoctech_job_title'    => ' Content Strategist <b>|</b> cSuite ',
+			'zoctech_author_photo' => 'https://example.com/photo.webp',
 		];
 		$this->instance->save( $author );
 
@@ -75,7 +75,7 @@ class AuthorProfileTest extends TestCase {
 		// Without a valid nonce nothing changes.
 		$_POST = [
 			'_wpnonce'       => 'nope',
-			'imet_job_title' => 'Changed',
+			'zoctech_job_title' => 'Changed',
 		];
 		$this->instance->save( $author );
 
@@ -85,7 +85,7 @@ class AuthorProfileTest extends TestCase {
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'author' ] ) );
 		$_POST = [
 			'_wpnonce'       => wp_create_nonce( 'update-user_' . $author ),
-			'imet_job_title' => 'Changed',
+			'zoctech_job_title' => 'Changed',
 		];
 		$this->instance->save( $author );
 

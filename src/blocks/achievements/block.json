@@ -1,29 +1,29 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "imet/achievements",
-	"title": "IMET Achievements",
-	"category": "imet",
+	"name": "zoctech/achievements",
+	"title": "Zoctech Achievements",
+	"category": "zoctech",
 	"icon": "chart-bar",
 	"description": "Navy card with animated counters.",
 	"keywords": [
-		"imet",
+		"zoctech",
 		"section"
 	],
 	"version": "1.0.0",
-	"textdomain": "imet-theme",
+	"textdomain": "zoctech",
 	"supports": {
 		"anchor": true,
 		"html": false
 	},
-	"imet": {
+	"zoctech": {
 		"tagName": "section",
 		"className": "achieve",
 		"anchor": "presence"
 	},
 	"editorScript": "file:./index.js",
 	"style": [
-		"imet-base",
+		"zoctech-base",
 		"file:./style-index.css"
 	],
 	"viewScript": "file:./view.js"

@@ -2,12 +2,12 @@
 /**
  * The dynamic parts of the single post template.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Blog;
+namespace Zoctech\Theme\Modules\Blog;
 
 use WP_Block;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
@@ -16,10 +16,10 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class SinglePost
  *
  * Fills the bits of templates/single.html that a block template can't express on its own:
- * - `[imet_share_linkedin]`: "Share this Resource" link that shares the current post on LinkedIn.
- * - `[imet_author_linkedin]`: the post author's LinkedIn profile, taken from the Website field of their user profile
- *   (IMET's LinkedIn page when that address isn't a linkedin.com one).
- * - "Our Related Blogs": a Query Loop whose `query` attribute has `"imetRelated": true` lists posts from the current
+ * - `[zoctech_share_linkedin]`: "Share this Resource" link that shares the current post on LinkedIn.
+ * - `[zoctech_author_linkedin]`: the post author's LinkedIn profile, taken from the Website field of their user profile
+ *   (Zoctech's LinkedIn page when that address isn't a linkedin.com one).
+ * - "Our Related Blogs": a Query Loop whose `query` attribute has `"zoctechRelated": true` lists posts from the current
  *   post's categories, without the post itself (the latest posts when no other post shares a category).
  * - The article parts of the design, added to every post's body (`.bp-content`) unless the post already has its own:
  *   the program card before the 2nd heading, the "Build job-ready skills" banner before the 4th and "Recommended
@@ -34,12 +34,12 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 class SinglePost implements Registrable {
 
 	/**
-	 * IMET's LinkedIn page: the author box's link when the author has no LinkedIn profile.
+	 * Zoctech's LinkedIn page: the author box's link when the author has no LinkedIn profile.
 	 *
 	 * @since 1.1.84
 	 * @var string
 	 */
-	public const IMET_LINKEDIN = 'https://www.linkedin.com/school/imetworldwide/';
+	public const ZOCTECH_LINKEDIN = 'https://www.linkedin.com/school/imetworldwide/';
 
 	/**
 	 * Register hooks.
@@ -47,8 +47,8 @@ class SinglePost implements Registrable {
 	 * @since 1.1.18
 	 */
 	public function register_hooks(): void {
-		add_shortcode( 'imet_share_linkedin', [ $this, 'share_linkedin' ] );
-		add_shortcode( 'imet_author_linkedin', [ $this, 'author_linkedin' ] );
+		add_shortcode( 'zoctech_share_linkedin', [ $this, 'share_linkedin' ] );
+		add_shortcode( 'zoctech_author_linkedin', [ $this, 'author_linkedin' ] );
 		add_filter( 'query_loop_block_query_vars', [ $this, 'related_query_vars' ], 10, 2 );
 		add_filter( 'render_block_core/post-content', [ $this, 'article_parts' ], 10, 2 );
 		add_filter( 'render_block_core/post-terms', [ $this, 'tags_or_categories' ], 10, 2 );
@@ -154,7 +154,7 @@ class SinglePost implements Registrable {
 			}
 
 			$items = substr( $content, $after + strlen( $list[0] ), $end - $after - strlen( $list[0] ) - strlen( '</' . $list[1] . '>' ) );
-			$box   = '<div class="wp-block-group bp-tldr"><p class="bp-tldr-title">' . esc_html__( 'TL;DR', 'imet-theme' ) . '</p><ol class="wp-block-list">' . $items . '</ol></div>';
+			$box   = '<div class="wp-block-group bp-tldr"><p class="bp-tldr-title">' . esc_html__( 'TL;DR', 'zoctech' ) . '</p><ol class="wp-block-list">' . $items . '</ol></div>';
 
 			return [ substr_replace( $content, '', $start, $end - $start ), $box ];
 		}
@@ -189,7 +189,7 @@ class SinglePost implements Registrable {
 			}
 		}
 
-		return '<div class="wp-block-group bp-tldr"><p class="bp-tldr-title">' . esc_html__( 'TL;DR', 'imet-theme' ) . '</p><ol class="wp-block-list">' . $items . '</ol></div>';
+		return '<div class="wp-block-group bp-tldr"><p class="bp-tldr-title">' . esc_html__( 'TL;DR', 'zoctech' ) . '</p><ol class="wp-block-list">' . $items . '</ol></div>';
 	}
 
 	/**
@@ -270,13 +270,13 @@ class SinglePost implements Registrable {
 
 		return $this->linkedin_link(
 			'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode( $permalink ),
-			__( 'Share this article on LinkedIn', 'imet-theme' ),
+			__( 'Share this article on LinkedIn', 'zoctech' ),
 			'bp-linkedin bp-share-linkedin'
 		);
 	}
 
 	/**
-	 * The post author's LinkedIn profile link, or IMET's LinkedIn page when the author's Website isn't a LinkedIn one
+	 * The post author's LinkedIn profile link, or Zoctech's LinkedIn page when the author's Website isn't a LinkedIn one
 	 * (the author box always shows the logo, as in the design).
 	 *
 	 * @since 1.1.18
@@ -294,13 +294,13 @@ class SinglePost implements Registrable {
 		$host = (string) wp_parse_url( $url, PHP_URL_HOST );
 
 		if ( 'linkedin.com' !== $host && ! str_ends_with( $host, '.linkedin.com' ) ) {
-			return $this->linkedin_link( self::IMET_LINKEDIN, __( 'IMET Worldwide on LinkedIn', 'imet-theme' ), 'bp-linkedin bp-author-linkedin' );
+			return $this->linkedin_link( self::ZOCTECH_LINKEDIN, __( 'Zoctech on LinkedIn', 'zoctech' ), 'bp-linkedin bp-author-linkedin' );
 		}
 
 		return $this->linkedin_link(
 			$url,
 			/* translators: %s: author name. */
-			sprintf( __( '%s on LinkedIn', 'imet-theme' ), get_the_author_meta( 'display_name', (int) $post->post_author ) ),
+			sprintf( __( '%s on LinkedIn', 'zoctech' ), get_the_author_meta( 'display_name', (int) $post->post_author ) ),
 			'bp-linkedin bp-author-linkedin'
 		);
 	}
@@ -316,7 +316,7 @@ class SinglePost implements Registrable {
 	 * @return array<string, mixed> The query vars.
 	 */
 	public function related_query_vars( array $query, WP_Block $block ): array {
-		if ( empty( $block->context['query']['imetRelated'] ) ) {
+		if ( empty( $block->context['query']['zoctechRelated'] ) ) {
 			return $query;
 		}
 
@@ -403,7 +403,7 @@ class SinglePost implements Registrable {
 	 * @return string Markup, or '' when the pattern isn't registered.
 	 */
 	private function pattern( string $slug ): string {
-		$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'imet-theme/' . $slug );
+		$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'zoctech/' . $slug );
 
 		return is_array( $pattern ) && isset( $pattern['content'] ) ? do_blocks( (string) $pattern['content'] ) : '';
 	}
@@ -434,7 +434,7 @@ class SinglePost implements Registrable {
 
 		return sprintf(
 			'<div class="wp-block-group bp-reading"><div class="wp-block-group bp-reading-text"><p class="bp-reading-label">%1$s</p><p><a href="%2$s">%3$s</a></p></div>%4$s</div>',
-			esc_html__( 'Recommended Blog/Reading', 'imet-theme' ),
+			esc_html__( 'Recommended Blog/Reading', 'zoctech' ),
 			esc_url( $url ),
 			esc_html( get_the_title( $other ) ),
 			'' === $image ? '' : '<figure class="wp-block-image bp-reading-img"><a href="' . esc_url( $url ) . '" tabindex="-1">' . $image . '</a></figure>'
@@ -456,7 +456,7 @@ class SinglePost implements Registrable {
 			esc_attr( $classes ),
 			esc_url( $url ),
 			esc_attr( $label ),
-			esc_url( get_theme_file_uri( 'assets/images/imet/linkedin-logo.svg' ) )
+			esc_url( get_theme_file_uri( 'assets/images/zoctech/linkedin-logo.svg' ) )
 		);
 	}
 }

@@ -2,7 +2,7 @@
 /* eslint no-console: 0 */
 
 /**
- * Editor check for the IMET section blocks: opens pages in the block editor and fails when any `imet/*` block is
+ * Editor check for the Zoctech section blocks: opens pages in the block editor and fails when any `zoctech/*` block is
  * invalid ("unexpected or invalid content"), or when a block is missing or became a Classic block.
  *
  * Needs Playwright and WP-CLI (the site is the one WP-CLI points at). A temporary administrator is created for the
@@ -11,7 +11,7 @@
  *   node bin/verify-blocks.js [--url http://imetworld.local] [--wp "wp --path=/path/to/site"]
  *                             [--playwright /path/to/node_modules/playwright] [--channel chrome] [page ids...]
  *
- * Without ids it checks every page and post that contains an `imet/` block.
+ * Without ids it checks every page and post that contains an `zoctech/` block.
  */
 const { execSync } = require('child_process');
 const path = require('path');
@@ -40,7 +40,7 @@ const pass = `Pw-${Math.random().toString(36).slice(2)}-x9!`;
 	const targets = ids.length
 		? ids
 		: sh(
-				`${wp} post list --post_type=page,post --post_status=any --s="wp:imet/" --field=ID`
+				`${wp} post list --post_type=page,post --post_status=any --s="wp:zoctech/" --field=ID`
 			)
 				.split('\n')
 				.filter(Boolean);
@@ -91,7 +91,7 @@ const pass = `Pw-${Math.random().toString(36).slice(2)}-x9!`;
 				walk(window.wp.data.select('core/block-editor').getBlocks());
 				return {
 					total: all.length,
-					imet: all.filter((b) => b.name.startsWith('imet/')).length,
+					zoctech: all.filter((b) => b.name.startsWith('zoctech/')).length,
 					bad: all
 						.filter(
 							(b) =>
@@ -107,7 +107,7 @@ const pass = `Pw-${Math.random().toString(36).slice(2)}-x9!`;
 			});
 			const ok = report.bad.length === 0;
 			console.log(
-				`#${id}  ${ok ? 'ok  ' : 'FAIL'}  ${report.imet} imet blocks of ${report.total}${ok ? '' : `  → ${report.bad.join(', ')}`}`
+				`#${id}  ${ok ? 'ok  ' : 'FAIL'}  ${report.zoctech} zoctech blocks of ${report.total}${ok ? '' : `  → ${report.bad.join(', ')}`}`
 			);
 			failed += ok ? 0 : 1;
 		}

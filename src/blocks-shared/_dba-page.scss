@@ -1,22 +1,22 @@
 /* DBA pages, phones only: the pages are long, so the photos of some sections are left out there; the text, lists and
    buttons of those sections stay. Tablets, desktops and every other page keep their photos.
 
-   - DBA category page (pattern imet-theme/dba-landing; its hero is the default style, the one hero without an
+   - DBA category page (pattern zoctech/dba-landing; its hero is the default style, the one hero without an
      is-style-* class): Overview, Our USPs, Who can Join, Doctoral Excellence.
-   - DBA course pages (pattern imet-theme/dba-course-page: Cybersecurity, AI/ML, Digital Transformation, Project
+   - DBA course pages (pattern zoctech/dba-course-page: Cybersecurity, AI/ML, Digital Transformation, Project
      Management, Generative AI, IT Governance, DBA Course): Program Highlights, Requirements, Benefits, Curriculum.
      They have the dark hero and a Who-can-join section; location pages share the hero but have no such section, and
      the MBA course pages carry .is-mba-course. */
-$dba: ":is(.wp-block-post-content, .imet-page-content):has(> .imet-section.hero:not([class*='is-style-']):not(.is-mba-course))";
-$dba-course: ":is(.wp-block-post-content, .imet-page-content):has(> .imet-section.hero.is-style-dark:not(.is-mba-course)):has(> .imet-section.join)";
+$dba: ":is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.hero:not([class*='is-style-']):not(.is-mba-course))";
+$dba-course: ":is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.hero.is-style-dark:not(.is-mba-course)):has(> .zoctech-section.join)";
 
 @media (max-width: 640px) {
 
-	#{$dba} > .imet-section.highlights .hl-visual,
-	#{$dba} > .imet-section.overview .ov-visual,
-	#{$dba} > .imet-section.join .join-photo,
-	#{$dba} > .imet-section.cert .cert-photo,
-	#{$dba-course} > .imet-section.highlights .hl-visual,
-	#{$dba-course} > .imet-section.overview .ov-visual,
-	#{$dba-course} > .imet-section.join .join-photo { display: none; }
+	#{$dba} > .zoctech-section.highlights .hl-visual,
+	#{$dba} > .zoctech-section.overview .ov-visual,
+	#{$dba} > .zoctech-section.join .join-photo,
+	#{$dba} > .zoctech-section.cert .cert-photo,
+	#{$dba-course} > .zoctech-section.highlights .hl-visual,
+	#{$dba-course} > .zoctech-section.overview .ov-visual,
+	#{$dba-course} > .zoctech-section.join .join-photo { display: none; }
 }

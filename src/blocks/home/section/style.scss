@@ -1,25 +1,25 @@
-/* IMET Section (imet/section): a blank section; its look comes from base.scss, _buttons.scss and _utilities.scss. */
-.imet-section.imet-blank .title + .sub { margin-top: -6px; }
+/* Zoctech Section (zoctech/section): a blank section; its look comes from base.scss, _buttons.scss and _utilities.scss. */
+.zoctech-section.zoctech-blank .title + .sub { margin-top: -6px; }
 
 /* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
 @media (max-width: 640px) {
 
-	.imet-section.imet-blank { padding: 48px 0; }
+	.zoctech-section.zoctech-blank { padding: 48px 0; }
 }
 
 /* ---------- Style "Home" (block style, the Home page, "Affiliated Information Centers"): 30px above and below,
    a 28px title, one line of text and a 720px picture centred under it. ---------- */
-.imet-section.imet-blank.is-style-home { padding: 30px 0; }
+.zoctech-section.zoctech-blank.is-style-home { padding: 30px 0; }
 
-.imet-section.imet-blank.is-style-home .title { margin-bottom: 20px; }
+.zoctech-section.zoctech-blank.is-style-home .title { margin-bottom: 20px; }
 
-.imet-section.imet-blank.is-style-home .sub { max-width: 728px; margin-bottom: 20px; }
+.zoctech-section.zoctech-blank.is-style-home .sub { max-width: 728px; margin-bottom: 20px; }
 
-.imet-section.imet-blank.is-style-home .centres-map { margin: 0 auto; }
+.zoctech-section.zoctech-blank.is-style-home .centres-map { margin: 0 auto; }
 
-.imet-section.imet-blank.is-style-home .centres-map img { width: min(var(--wp--custom--size--1102), 100%); margin-inline: auto; }
+.zoctech-section.zoctech-blank.is-style-home .centres-map img { width: min(var(--wp--custom--size--1102), 100%); margin-inline: auto; }
 
 @media (max-width: 640px) {
 
-	.imet-section.imet-blank.is-style-home { padding: 32px 0; }
+	.zoctech-section.zoctech-blank.is-style-home { padding: 32px 0; }
 }

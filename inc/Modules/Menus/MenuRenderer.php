@@ -2,12 +2,12 @@
 /**
  * Print managed menus inside the header and footer template parts.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Modules\Menus;
+namespace Zoctech\Theme\Modules\Menus;
 
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -15,7 +15,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
  * Class MenuRenderer
  *
  * The header and footer are edited in the Site Editor, but their links are managed in Appearance > Menus. A Navigation or
- * List block carrying the class `imet-menu-<location>` prints the menu assigned to that location instead of its own items.
+ * List block carrying the class `zoctech-menu-<location>` prints the menu assigned to that location instead of its own items.
  * With no menu assigned the block prints as saved, so nothing disappears.
  *
  * @since 1.2.0
@@ -58,7 +58,7 @@ class MenuRenderer implements Registrable {
 	}
 
 	/**
-	 * The menu location named by an `imet-menu-<location>` class.
+	 * The menu location named by an `zoctech-menu-<location>` class.
 	 *
 	 * @since 1.2.0
 	 *
@@ -67,7 +67,7 @@ class MenuRenderer implements Registrable {
 	 * @return string The location, or an empty string.
 	 */
 	public function location( string $class_name ): string {
-		return 1 === preg_match( '/(?:^|\s)imet-menu-([a-z0-9-]+)(?:\s|$)/', $class_name, $match ) ? $match[1] : '';
+		return 1 === preg_match( '/(?:^|\s)zoctech-menu-([a-z0-9-]+)(?:\s|$)/', $class_name, $match ) ? $match[1] : '';
 	}
 
 	/**

@@ -3,7 +3,7 @@
    hover, focus or touch, or with the pause button. */
 import { each, marquee } from '../../../blocks-shared/view-helpers';
 
-each('.wp-block-imet-specializations .spec-grid', (grid) =>
+each('.wp-block-zoctech-specializations .spec-grid', (grid) =>
 	marquee(grid, [...grid.querySelectorAll('.spec-card')], {
 		speed: 40,
 		alwaysMove: true,

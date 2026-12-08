@@ -2,14 +2,14 @@
 /**
  * Tests for MenuRenderer.
  *
- * @package IMET\Theme
+ * @package Zoctech\Theme
  */
 
 declare( strict_types = 1 );
 
-namespace IMET\Theme\Tests\Modules\Menus;
+namespace Zoctech\Theme\Tests\Modules\Menus;
 
-use IMET\Theme\Modules\Menus\MenuRenderer;
+use Zoctech\Theme\Modules\Menus\MenuRenderer;
 use WP_HTML_Tag_Processor;
 use WP_UnitTestCase;
 
@@ -28,9 +28,9 @@ class MenuRendererTest extends WP_UnitTestCase {
 	public function test_location_is_read_from_class(): void {
 		$renderer = new MenuRenderer();
 
-		$this->assertSame( 'footer-main', $renderer->location( 'imet-footer-list imet-menu-footer-main' ) );
-		$this->assertSame( 'primary', $renderer->location( 'imet-menu-primary' ) );
-		$this->assertSame( '', $renderer->location( 'imet-footer-list' ) );
+		$this->assertSame( 'footer-main', $renderer->location( 'zoctech-footer-list zoctech-menu-footer-main' ) );
+		$this->assertSame( 'primary', $renderer->location( 'zoctech-menu-primary' ) );
+		$this->assertSame( '', $renderer->location( 'zoctech-footer-list' ) );
 	}
 
 	/**
@@ -39,12 +39,12 @@ class MenuRendererTest extends WP_UnitTestCase {
 	 * @since 1.2.0
 	 */
 	public function test_block_is_untouched_without_a_menu(): void {
-		$html = '<ul class="wp-block-list imet-menu-footer-main"><li>Saved</li></ul>';
+		$html = '<ul class="wp-block-list zoctech-menu-footer-main"><li>Saved</li></ul>';
 		$out  = ( new MenuRenderer() )->render(
 			$html,
 			[
 				'blockName' => 'core/list',
-				'attrs'     => [ 'className' => 'imet-menu-footer-main' ],
+				'attrs'     => [ 'className' => 'zoctech-menu-footer-main' ],
 			]
 		);
 
@@ -73,16 +73,16 @@ class MenuRendererTest extends WP_UnitTestCase {
 		set_theme_mod( 'nav_menu_locations', [ 'footer-main' => $menu_id ] );
 
 		$out = ( new MenuRenderer() )->render(
-			'<ul class="wp-block-list imet-menu-footer-main"><li>Saved</li></ul>',
+			'<ul class="wp-block-list zoctech-menu-footer-main"><li>Saved</li></ul>',
 			[
 				'blockName' => 'core/list',
-				'attrs'     => [ 'className' => 'imet-menu-footer-main' ],
+				'attrs'     => [ 'className' => 'zoctech-menu-footer-main' ],
 			]
 		);
 
 		$this->assertStringContainsString( 'Managed link', $out );
 		$this->assertStringNotContainsString( 'Saved', $out );
-		$this->assertStringContainsString( 'wp-block-list imet-menu-footer-main', $out );
+		$this->assertStringContainsString( 'wp-block-list zoctech-menu-footer-main', $out );
 	}
 
 	/**
@@ -107,14 +107,14 @@ class MenuRendererTest extends WP_UnitTestCase {
 		set_theme_mod( 'nav_menu_locations', [ 'footer-main' => $menu_id ] );
 
 		$out = ( new MenuRenderer() )->render(
-			'<ul id="footer-links" class="wp-block-list imet-menu-footer-main" style="gap:4px"><li>Saved</li></ul>',
+			'<ul id="footer-links" class="wp-block-list zoctech-menu-footer-main" style="gap:4px"><li>Saved</li></ul>',
 			[
 				'blockName' => 'core/list',
-				'attrs'     => [ 'className' => 'imet-menu-footer-main' ],
+				'attrs'     => [ 'className' => 'zoctech-menu-footer-main' ],
 			]
 		);
 
-		$this->assertStringStartsWith( '<ul id="footer-links" class="wp-block-list imet-menu-footer-main" style="gap:4px">', $out );
+		$this->assertStringStartsWith( '<ul id="footer-links" class="wp-block-list zoctech-menu-footer-main" style="gap:4px">', $out );
 		$this->assertStringContainsString( 'Managed link', $out );
 	}
 
@@ -128,12 +128,12 @@ class MenuRendererTest extends WP_UnitTestCase {
 	public function test_navigation_prints_the_assigned_menu_inside_core_markup(): void {
 		$this->assign_menu_with_submenu( 'primary' );
 
-		$html = $this->core_navigation( 'imet-menu-primary', '<!-- wp:navigation-link {"label":"Saved link","url":"https://example.org/saved/"} /-->' );
+		$html = $this->core_navigation( 'zoctech-menu-primary', '<!-- wp:navigation-link {"label":"Saved link","url":"https://example.org/saved/"} /-->' );
 		$out  = ( new MenuRenderer() )->render(
 			$html,
 			[
 				'blockName' => 'core/navigation',
-				'attrs'     => [ 'className' => 'imet-menu-primary' ],
+				'attrs'     => [ 'className' => 'zoctech-menu-primary' ],
 			]
 		);
 
@@ -160,10 +160,10 @@ class MenuRendererTest extends WP_UnitTestCase {
 
 		$this->assign_menu_with_submenu( 'primary' );
 		$ours = ( new MenuRenderer() )->render(
-			$this->core_navigation( 'imet-menu-primary', '<!-- wp:navigation-link {"label":"Saved","url":"https://example.org/s/"} /-->' ),
+			$this->core_navigation( 'zoctech-menu-primary', '<!-- wp:navigation-link {"label":"Saved","url":"https://example.org/s/"} /-->' ),
 			[
 				'blockName' => 'core/navigation',
-				'attrs'     => [ 'className' => 'imet-menu-primary' ],
+				'attrs'     => [ 'className' => 'zoctech-menu-primary' ],
 			]
 		);
 
