@@ -11,7 +11,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- The "PMP Course Page (ZOC Learnings)" pattern is built by `CourseSections` from `CourseSample`, so the pattern and course pages share one markup. Same output as before, except the section tabs, which now read Related Programs and Testimonials (both said "Who can Join"), and the order of the cards in the second benefits row (the first row reversed).
+- The "PMP Course Page (ZOC Learnings)" pattern is built by `CourseSections` from `CourseSample`, so the pattern and course pages share one markup. Same output as before, except the section tabs, which now read Programs and Testimonials (both said "Who can Join"), and the order of the cards in the second benefits row (the first row reversed).
 
 ## 1.1.123 - 2026-12-09
 

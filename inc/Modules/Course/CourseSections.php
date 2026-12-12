@@ -30,7 +30,7 @@ final class CourseSections {
 		'eligibility'  => 'Eligibility Criteria',
 		'curriculum'   => 'Curriculum',
 		'benefits'     => 'Course Benefits',
-		'programs'     => 'Related Programs',
+		'programs'     => 'Programs',
 		'testimonials' => 'Testimonials',
 		'faq'          => 'FAQ',
 	];
