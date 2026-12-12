@@ -167,6 +167,151 @@
 					"slug": "danger",
 					"name": "Danger",
 					"color": "#b3261e"
+				},
+				{
+					"slug": "zoc-blue",
+					"name": "ZOC Blue",
+					"color": "#006aff"
+				},
+				{
+					"slug": "zoc-blue-dark",
+					"name": "ZOC Blue (deep)",
+					"color": "#1c6ad7"
+				},
+				{
+					"slug": "zoc-sky",
+					"name": "ZOC Sky",
+					"color": "#76afff"
+				},
+				{
+					"slug": "zoc-navy",
+					"name": "ZOC Navy",
+					"color": "#030c36"
+				},
+				{
+					"slug": "zoc-ice",
+					"name": "ZOC Ice",
+					"color": "#ebf4ff"
+				},
+				{
+					"slug": "zoc-frost",
+					"name": "ZOC Frost",
+					"color": "#f0f6ff"
+				},
+				{
+					"slug": "zoc-ice-border",
+					"name": "ZOC Ice border",
+					"color": "#c0daff"
+				},
+				{
+					"slug": "zoc-yellow",
+					"name": "ZOC Yellow",
+					"color": "#ffc800"
+				},
+				{
+					"slug": "zoc-cream",
+					"name": "ZOC Cream",
+					"color": "#fff6d5"
+				},
+				{
+					"slug": "zoc-grey-50",
+					"name": "ZOC Grey 50",
+					"color": "#f8f8f8"
+				},
+				{
+					"slug": "zoc-grey-100",
+					"name": "ZOC Grey 100",
+					"color": "#f0f0f0"
+				},
+				{
+					"slug": "zoc-grey-150",
+					"name": "ZOC Grey 150",
+					"color": "#ececec"
+				},
+				{
+					"slug": "zoc-grey-300",
+					"name": "ZOC Grey 300",
+					"color": "#d9d9d9"
+				},
+				{
+					"slug": "zoc-mint",
+					"name": "ZOC Mint",
+					"color": "#e7fff5"
+				},
+				{
+					"slug": "zoc-mint-border",
+					"name": "ZOC Mint border",
+					"color": "#83c8ac"
+				},
+				{
+					"slug": "zoc-lilac",
+					"name": "ZOC Lilac",
+					"color": "#edebff"
+				},
+				{
+					"slug": "zoc-lilac-border",
+					"name": "ZOC Lilac border",
+					"color": "#7b6fe0"
+				},
+				{
+					"slug": "zoc-orange",
+					"name": "ZOC Orange",
+					"color": "#fc8f20"
+				},
+				{
+					"slug": "zoc-aqua",
+					"name": "ZOC Aqua",
+					"color": "#e8f7ff"
+				},
+				{
+					"slug": "zoc-aqua-border",
+					"name": "ZOC Aqua border",
+					"color": "#2aa9c9"
+				},
+				{
+					"slug": "zoc-sand",
+					"name": "ZOC Sand",
+					"color": "#fff9ee"
+				},
+				{
+					"slug": "zoc-rose",
+					"name": "ZOC Rose",
+					"color": "#ffe9e8"
+				},
+				{
+					"slug": "zoc-rose-icon",
+					"name": "ZOC Rose icon",
+					"color": "#ffcac8"
+				},
+				{
+					"slug": "zoc-butter",
+					"name": "ZOC Butter",
+					"color": "#fff3dd"
+				},
+				{
+					"slug": "zoc-butter-icon",
+					"name": "ZOC Butter icon",
+					"color": "#fff0bb"
+				},
+				{
+					"slug": "zoc-leaf",
+					"name": "ZOC Leaf",
+					"color": "#d1ffdf"
+				},
+				{
+					"slug": "zoc-leaf-icon",
+					"name": "ZOC Leaf icon",
+					"color": "#86f6c2"
+				},
+				{
+					"slug": "zoc-bubble",
+					"name": "ZOC Bubble",
+					"color": "#e0f4ff"
+				},
+				{
+					"slug": "zoc-footer-bar",
+					"name": "ZOC Footer bar",
+					"color": "#0981c6"
 				}
 			]
 		},
@@ -232,7 +377,11 @@
 				"specs": "linear-gradient(180deg, #fdf3e3 0%, #d1defe 100%)",
 				"hero": "linear-gradient(135deg, #eaebff, #fef3e1)",
 				"programs": "linear-gradient(90deg, #fbf7dc, #d2d2fe)",
-				"learners": "linear-gradient(90deg, #d2d2fe, #fbf7dc)"
+				"learners": "linear-gradient(90deg, #d2d2fe, #fbf7dc)",
+				"zocRefer": "linear-gradient(90deg, #0151c8 0%, #023d9e 45%, #021a55 100%)",
+				"zocHero": "linear-gradient(90deg, rgba(20, 18, 16, 0.92) 0%, rgba(32, 30, 28, 0.78) 45%, rgba(40, 40, 40, 0.15) 75%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, #3d3a33 0%, #5b5a55 100%)",
+				"zocPrograms": "linear-gradient(180deg, #f4f8fc 0%, #c9dbee 45%, #70a3d2 100%)",
+				"zocRelated": "linear-gradient(90deg, #eaebfe 0%, #ffffff 50%, #fef2df 100%)"
 			},
 			"scroller": {
 				"gap": "26px",
@@ -294,7 +443,120 @@
 				"1440": "1440px",
 				"304": "304px",
 				"313": "313px",
-				"416": "416px"
+				"416": "416px",
+				"130": "130px",
+				"1100": "1100px",
+				"56": "56px",
+				"627": "627px",
+				"76": "76px",
+				"41": "41px",
+				"999": "999px",
+				"64": "64px",
+				"760": "760px",
+				"11": "11px",
+				"590": "590px",
+				"49": "49px",
+				"31": "31px",
+				"226": "226px",
+				"19": "19px",
+				"28": "28px",
+				"262": "262px",
+				"283": "283px",
+				"58": "58px",
+				"507": "507px",
+				"1175": "1175px",
+				"565": "565px",
+				"57": "57px",
+				"35": "35px",
+				"37": "37px",
+				"350": "350px",
+				"1140": "1140px",
+				"700": "700px",
+				"480": "480px",
+				"1180": "1180px",
+				"244": "244px",
+				"370": "370px",
+				"235": "235px",
+				"21": "21px",
+				"66": "66px",
+				"60": "60px",
+				"201": "201px",
+				"217": "217px",
+				"621": "621px",
+				"540": "540px",
+				"53": "53px",
+				"660": "660px",
+				"494": "494px",
+				"1214": "1214px",
+				"47": "47px",
+				"446": "446px",
+				"558": "558px",
+				"1067": "1067px",
+				"282": "282px",
+				"55": "55px",
+				"1021": "1021px",
+				"771": "771px",
+				"438": "438px",
+				"126": "126px",
+				"300": "300px",
+				"216": "216px",
+				"67": "67px",
+				"200": "200px",
+				"1107": "1107px",
+				"584": "584px",
+				"393": "393px",
+				"269": "269px",
+				"232": "232px",
+				"372": "372px",
+				"345": "34.5px",
+				"73": "73px",
+				"624": "624px",
+				"288": "288px",
+				"545": "545px",
+				"287": "28.7px",
+				"990": "990px",
+				"85": "85px",
+				"194": "194px",
+				"346": "346px",
+				"52": "52px",
+				"230": "230px",
+				"46": "46px",
+				"377": "377px",
+				"1131": "1131px",
+				"280": "280px",
+				"101": "101px",
+				"240": "240px",
+				"1018": "1018px",
+				"221": "221px",
+				"238": "238px",
+				"967": "967px",
+				"1249": "1249px",
+				"647": "647px",
+				"294": "294px",
+				"190": "190px",
+				"169": "169px",
+				"1355": "1355px",
+				"662": "662px",
+				"39": "39px",
+				"517": "517px",
+				"128": "128px",
+				"329": "329px",
+				"236": "236px",
+				"440": "440px",
+				"207": "20.7px",
+				"196": "19.6px",
+				"168": "16.8px",
+				"227": "22.7px",
+				"218": "218px",
+				"267": "267px",
+				"229": "229px",
+				"301": "301px",
+				"250": "250px",
+				"1367": "1367px",
+				"562": "562px",
+				"83": "83px",
+				"650": "650px",
+				"220": "220px"
 			},
 			"lineHeight": {
 				"18": "18px",
@@ -316,9 +578,143 @@
 				"promoHeight": "72px",
 				"pillWidth": "min(var(--wp--style--global--wide-size), 100% - var(--wp--preset--spacing--40))",
 				"pillHeight": "80px",
-				"clearance": "77px",
-				"clearancePhone": "78px",
-				"mainClearance": "110px"
+				"clearance": "0px",
+				"clearancePhone": "0px",
+				"mainClearance": "130px"
+			},
+			"zoc": {
+				"headerHeight": "64px",
+				"referHeight": "58px",
+				"subnavHeight": "86px",
+				"heroTitle": "clamp(1.75rem, 1.4rem + 1vw, 2.25rem)",
+				"sectionTitle": "clamp(1.5rem, 1.2rem + 0.9vw, 2.0625rem)",
+				"cardTitle": "clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem)",
+				"stat": "clamp(2rem, 1.6rem + 1.2vw, 2.625rem)",
+				"faqBody": "clamp(1rem, 0.9rem + 0.4vw, 1.375rem)",
+				"icon": "30px",
+				"iconLg": "48px",
+				"avatarSm": "36px",
+				"ruleWidth": "2px",
+				"accentWidth": "4px",
+				"formWidth": "352px",
+				"programsWidth": "500px",
+				"cardMin": "250px",
+				"heroMin": "626px",
+				"logoHeader": "44px",
+				"logoFooter": "56px",
+				"lineHeight": "1.75",
+				"shadowCard": "0 4px 14px rgba(0, 0, 0, 0.12)",
+				"shadowAbout": "0 4px 24px rgba(0, 0, 0, 0.16)",
+				"wrap": "1260px",
+				"wrapPlans": "1116px",
+				"wrapFaq": "964px",
+				"wrapNarrow": "640px",
+				"pill": "230px",
+				"btnLg": "70px",
+				"btnMd": "62px",
+				"btnSm": "42px",
+				"btnXs": "36px",
+				"skillPill": "38px",
+				"field": "44px",
+				"statsHeight": "178px",
+				"modeCard": "183px",
+				"whyCard": "215px",
+				"planCard": "363px",
+				"relatedCard": "66px",
+				"lift": "40px",
+				"tabsHeight": "86px",
+				"personMd": "68px",
+				"personXl": "116px",
+				"personSm": "56px",
+				"searchWidth": "200px",
+				"searchHeight": "34px",
+				"tabWidth": "174px",
+				"statsLead": "380px",
+				"relatedWrap": "1180px",
+				"aboutWrap": "1250px",
+				"mentorWidth": "212px",
+				"faqTitle": "clamp(1.125rem, 1rem + 0.45vw, 1.375rem)",
+				"planName": "1.625rem",
+				"examText": "1.1875rem",
+				"heroBlur": "14px",
+				"footerAbout": "320px",
+				"sectionTitleXl": "clamp(1.625rem, 1.25rem + 1.1vw, 2.1875rem)",
+				"heroPhoto": "620px",
+				"heroCardWidth": "507px",
+				"heroCardRight": "52px",
+				"searchText": "0.75rem",
+				"heroCardTop": "474px",
+				"frameworkPhone": "640px"
+			},
+			"zp": {
+				"fs22": "1.375rem",
+				"fs38": "2.375rem",
+				"fs48": "3rem",
+				"fs18": "1.125rem",
+				"heroFallback": "#3d3a33",
+				"grad1": "linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0) 62%)",
+				"fs16": "1rem",
+				"fs40": "2.5rem",
+				"leadersBg": "#cbe2ff",
+				"fs19": "1.1875rem",
+				"leadersBlue": "#0083ff",
+				"fs29": "1.8125rem",
+				"fs14": "0.875rem",
+				"fs15": "0.9375rem",
+				"grad2": "linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 100%)",
+				"fs28": "1.75rem",
+				"tabsBg": "#d6d9de",
+				"tabActive": "#cacaca",
+				"fs33": "2.0625rem",
+				"fs26": "1.625rem",
+				"fs12": "0.75rem",
+				"grad3": "linear-gradient(90deg, #0259d3 0%, #0a1a3c 50%, #070c1a 100%)",
+				"fs34": "2.125rem",
+				"fs24": "1.5rem",
+				"fs68": "4.25rem",
+				"fs23": "1.4375rem",
+				"fs30": "1.875rem",
+				"fs20": "1.25rem",
+				"toggleBg": "#f6f6f6",
+				"fs17": "1.0625rem",
+				"curriculumBg": "#eeeeee",
+				"fs32": "2rem",
+				"termBg": "#f4f4f4",
+				"mask1": "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)",
+				"grad4": "linear-gradient(180deg, #e3efff 0%, #f0f6ff 100%)",
+				"shadow1": "0 4px 6px rgba(0, 0, 0, 0.12)",
+				"relatedBg": "#eaebfe",
+				"shadow2": "0 3px 6px rgba(0, 0, 0, 0.16)",
+				"shadow3": "0 4px 24px rgba(0, 0, 0, 0.12)",
+				"fs36": "2.25rem",
+				"legendA": "#6f8ff0",
+				"legendB": "#7d9ef7",
+				"legendC": "#a2bbfc",
+				"legendD": "#c5d4fd",
+				"legendE": "#e0e8fe",
+				"shadow4": "0 3px 6px rgba(0, 0, 0, 0.1)",
+				"statGreen": "#1f9263",
+				"statPurple": "#5c53e9",
+				"grad5": "linear-gradient(90deg, rgba(255, 232, 192, 0) 50px, #ffe8c0 100%) no-repeat 0 center / var(--zoc-bar, 100%) 20px",
+				"sectionRule": "#d7d1d1",
+				"shadow5": "0 2px 10px rgba(0, 0, 0, 0.1)",
+				"panelBg": "#f3f3f3",
+				"quoteBg": "#e3efff",
+				"fs13": "0.8125rem",
+				"shadow6": "0 2px 6px rgba(0, 0, 0, 0.12)",
+				"blogOrange": "#f68b1e",
+				"faqBg": "#fbfbfb",
+				"grad6": "linear-gradient(90deg, #0f033c 0%, #15045a 50%, #160559 100%)",
+				"fs25": "1.5625rem",
+				"annHighlight": "#5497f5",
+				"shadow7": "0 1px 0 #ececec",
+				"footerBg": "#f1f1f1",
+				"footerRule": "#6b6b6b",
+				"formFrame": "#e7e7e7",
+				"fs125": "0.78125rem",
+				"textDark": "#333333",
+				"footerNavy": "#021e45",
+				"fs21": "1.3125rem"
 			}
 		},
 		"typography": {
@@ -355,6 +751,40 @@
 							"fontDisplay": "swap",
 							"src": [
 								"file:./assets/fonts/inter-latin-var.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						}
+					]
+				},
+				{
+					"name": "Source Sans 3",
+					"slug": "source-sans",
+					"fontFamily": "\"Source Sans 3\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Source Sans 3",
+							"fontStyle": "normal",
+							"fontWeight": "200 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/source-sans-3-latin-var.woff2"
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						}
+					]
+				},
+				{
+					"name": "Figtree",
+					"slug": "figtree",
+					"fontFamily": "\"Figtree\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Figtree",
+							"fontStyle": "normal",
+							"fontWeight": "300 900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/figtree-latin-var.woff2"
 							],
 							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
 						}

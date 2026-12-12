@@ -1,38 +1,24 @@
 @use "breakpoints" as *;
 
-// Solid caret for the header menu's dropdown items (Font Awesome "caret-down" shape, as on the live site).
-$nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M31.3 192h257.4c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8a20 20 0 0 1-28.2 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z'/%3E%3C/svg%3E");
+/* stylelint-disable selector-class-pattern, no-descending-specificity -- core block class names use BEM (wp-block-button__link); the components are independent, so source order across them carries no meaning. */
+// ZOC Learnings announcement bar, header and footer. Shared by the front end (frontend/styles.scss) and the block editor
+// (editor/editor.scss). Markup: parts/header.html (with parts/promo-bar.html, the announcement bar) and parts/footer.html. Tokens only.
 
-/* stylelint-disable selector-class-pattern -- WordPress core block class names use BEM (wp-block-button__link). */
-// Header and footer. Shared by the front end (frontend/styles.scss) and the block editor (editor/editor.scss).
-// Layout and colours live in the block markup (parts/header.html, parts/promo-bar.html, parts/footer.html); this is only what blocks
-// can't express: the sticky pill, the shadow and the responsive switches.
-
+$zoc-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+$zoc-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 
 // ---- Header ---------------------------------------------------------------------------------------------------
 
-// The header part is sticky; its top is pulled up by the height of the promo bar, so the bar scrolls away and the
-// pill stays. The pill itself takes no height (see .zoctech-pill-wrap): it floats over the top of the page, like the
-// hero's top padding expects.
+// Sticky (header row + refer bar). header-scroll.js slides it away when scrolling down and brings it back as soon as
+// the visitor scrolls up, so it never covers what is being read.
 .wp-site-blocks > header.wp-block-template-part {
-	--zoctech-promo-h: var(--wp--custom--size--72);
-
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--zoctech-promo-h)); // 0px, not 0: a unitless 0 makes the calc() invalid
+	top: var(--wp-admin--admin-bar--height, 0); // 0px: a unitless 0 is invalid inside var() fallbacks used as lengths
 	z-index: 100;
-
-	@media (max-width: #{$bp-tablet - 1}) {
-		// A unit is needed here: the sticky offset subtracts this from a length.
-		// stylelint-disable-next-line length-zero-no-unit
-		--zoctech-promo-h: 0px;
-	}
-
-	// Scrolling down hides the header (header-scroll.js adds .is-hidden), scrolling up brings it back. The extra distance
-	// carries the floating pill off the screen too, since the pill takes no height of its own.
 	transition: transform var(--wp--custom--motion--base) ease;
 
 	&.is-hidden {
-		transform: translateY(calc(-100% - var(--wp--custom--size--135)));
+		transform: translateY(-100%);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -40,1361 +26,815 @@ $nav-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 	}
 }
 
-.zoctech-promo,
-.zoctech-pill,
-.zoctech-footer {
-	letter-spacing: normal; // the theme's -0.1px tracking is for the Zoctech sections only
+// The page content starts under the header (it is part of the flow, unlike the old floating pill).
+.wp-site-blocks > main {
+	padding-top: 0;
 }
 
-.zoctech-promo {
-	box-sizing: border-box;
-	height: var(--wp--custom--size--72);
-	gap: var(--wp--preset--spacing--48);
-	margin: 0;
+.zoc-ann,
+.zoc-header,
+.zoc-footer {
+	letter-spacing: normal;
 
-	// (Core's flex layout rule is as specific as .zoctech-promo, hence the extra class.)
-	@media (max-width: #{$bp-tablet - 1}) {
-
-		&.wp-block-group {
-			display: none;
-		}
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
 	}
 
-	&-title {
+	:is(h2, h3, p, ul, figure) {
 		margin: 0;
-		font-size: var(--wp--preset--font-size--24);
+	}
+}
+
+// ---- Announcement bar -----------------------------------------------------------------------------------------
+
+.zoc-ann {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--wp--custom--size--46);
+	padding: 0 var(--wp--preset--spacing--50);
+	background: var(--wp--custom--zp--grad-6);
+	color: var(--wp--preset--color--white);
+
+	&[hidden] {
+		display: none;
+	}
+
+	.zoc-ann__link {
+		display: flex;
+		align-items: center;
+		color: inherit;
+		font-family: var(--wp--preset--font-family--figtree);
+		font-size: var(--wp--custom--zp--fs-25);
 		font-weight: 700;
 		line-height: 1.2;
+		text-decoration: none;
 	}
 
-	&-sub {
-		margin: 0;
-		font-size: var(--wp--preset--font-size--small);
-		line-height: 1.3;
-	}
-
-	.wp-block-button__link {
-		padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--22);
-		border: 1px solid currentcolor;
-		border-radius: var(--wp--preset--border-radius--pill);
-		font-size: var(--wp--preset--font-size--small);
-		font-weight: 600;
-		line-height: 1.4;
-	}
-}
-
-.zoctech-pill-wrap {
-	position: relative;
-	height: 0;
-	margin: 0;
-	overflow: visible;
-}
-
-.zoctech-pill {
-	box-sizing: border-box;
-	position: relative;
-	width: var(--wp--custom--header--pill-width);
-	min-height: var(--wp--custom--header--pill-height);
-	top: var(--wp--preset--spacing--15); // offset, not margin: core's first-child reset would cancel a margin
-	margin: 0 auto;
-	box-shadow: var(--wp--preset--shadow--pill);
-
-	// Tablet: 10px in from the screen edge, 15px inside. Phone: the same inset, 34px inside, 10px from the top.
-	@media (max-width: #{$bp-nav - 1}) {
-		top: var(--wp--preset--spacing--18);
-		width: calc(100% - var(--wp--custom--size--20));
-		padding-inline: var(--wp--preset--spacing--15) !important;
-	}
-
-	@media (max-width: #{$bp-tablet - 1}) {
-		top: var(--wp--preset--spacing--10);
-		padding-inline: var(--wp--preset--spacing--34) !important;
-	}
-
-	// The logo keeps its size: as a flex item it used to give way first when the menu grew (it shrank to 20px).
-	.wp-block-site-logo { flex: none; }
-
-	.wp-block-site-logo img {
-		width: var(--wp--custom--size--63);
+	.zoc-ann__icon {
+		width: var(--wp--preset--spacing--34);
 		height: auto;
+		margin-right: var(--wp--preset--spacing--4);
 	}
 
-	// The menu sits in the middle of the room between the logo and the button, however many items it has (the menu is
-	// edited in Appearance > Menus, so its width is not fixed).
-	nav.zoctech-nav {
-		flex: 0 1 auto;
-		margin: 0 0 0 auto; // below the breakpoint the hamburger sits at the right edge
-
-		@media (min-width: $bp-nav) {
-			margin: 0 auto;
-		}
+	.zoc-ann__hl {
+		color: var(--wp--custom--zp--ann-highlight);
 	}
 
-	// Live values: 15px / 500 / #666, 12px either side of each item, 25px for the chevron.
-	.zoctech-nav {
-		color: var(--wp--preset--color--grey);
-		font-size: var(--wp--preset--font-size--small);
-		font-weight: 500;
-		line-height: 1.2;
+	.zoc-ann__arrow {
+		width: var(--wp--preset--spacing--24);
+		height: var(--wp--preset--spacing--16);
+		margin: 0 var(--wp--preset--spacing--24) 0 var(--wp--preset--spacing--14);
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h23M19 2l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
 	}
 
-	.zoctech-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item {
-		padding-inline: var(--wp--preset--spacing--12);
+	.zoc-ann__new {
+		padding: 0 var(--wp--preset--spacing--14);
+		border-radius: var(--wp--custom--size--999);
+		background: var(--wp--preset--color--zoc-blue);
+		font-size: var(--wp--custom--zp--fs-22);
+		line-height: var(--wp--preset--spacing--30);
 	}
 
-	.zoctech-nav .wp-block-navigation-item__content {
-		padding: 0;
-		white-space: nowrap;
+	.zoc-ann__spark {
+		width: var(--wp--preset--spacing--18);
+		height: auto;
+		margin-left: var(--wp--preset--spacing--4);
 	}
 
-	.zoctech-nav .wp-block-navigation__submenu-icon {
-		width: var(--wp--custom--size--13);
-		margin-inline-start: var(--wp--preset--spacing--12);
-	}
-
-	// Desktop menu, as on the live site: a solid caret (not core's chevron) in the text colour, and on hover a 3px
-	// gold line across the whole item near the bar's bottom edge, the text turning black.
-	@media (min-width: $bp-nav) {
-
-		.zoctech-nav .wp-block-navigation__submenu-icon {
-			width: var(--wp--custom--size--15);
-			height: var(--wp--custom--size--15);
-			background: currentcolor;
-			-webkit-mask: $nav-icon-caret center / contain no-repeat;
-			mask: $nav-icon-caret center / contain no-repeat;
-
-			svg { display: none; }
-		}
-
-		// The items reach down to 6px above the bar's bottom, so the line sits where the live one does and the
-		// dropdown opens just under it.
-		.zoctech-nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .wp-block-navigation-item {
-			position: relative;
-			padding-block: var(--wp--preset--spacing--25);
-
-			&::after {
-				content: "";
-				position: absolute;
-				inset: auto 0 0;
-				height: var(--wp--custom--border-width--3);
-				background: var(--wp--preset--color--gold);
-				opacity: 0;
-				transition: opacity var(--wp--custom--motion--base) ease;
-				pointer-events: none;
-			}
-
-			&:is(:hover, :focus-within) {
-				color: var(--wp--preset--color--ink);
-
-				&::after { opacity: 1; }
-			}
-
-			// The dropdown keeps its own colours.
-			.wp-block-navigation__submenu-container { color: var(--wp--preset--color--body-text); }
-		}
-	}
-
-	// The dropdown panel: square, no inner padding (a row's own background then reaches both edges), and sized by
-	// the longest label. .zoctech-nav plus the repeated class because core's editor rules for the selected submenu are
-	// four classes deep and load after these.
-	.zoctech-nav .has-child .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
-		width: max-content;
+	.zoc-ann__close {
+		position: absolute;
+		top: 50%;
+		right: var(--wp--preset--spacing--20);
+		width: var(--wp--preset--spacing--24);
+		height: var(--wp--preset--spacing--24);
 		padding: 0;
 		border: 0;
-		border-radius: 0;
+		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / var(--wp--custom--size--14) no-repeat;
+		cursor: pointer;
+		transform: translateY(-50%);
+	}
+
+	@media (max-width: #{$bp-phone - 1}) {
+		padding: var(--wp--preset--spacing--6) var(--wp--preset--spacing--40) var(--wp--preset--spacing--6) var(--wp--preset--spacing--12);
+
+		.zoc-ann__link {
+			flex-wrap: wrap;
+			justify-content: center;
+			font-size: var(--wp--custom--zp--fs-16);
+		}
+
+		.zoc-ann__icon,
+		.zoc-ann__spark {
+			display: none;
+		}
+
+		.zoc-ann__arrow {
+			margin: 0 var(--wp--preset--spacing--10);
+		}
+
+		.zoc-ann__new {
+			font-size: var(--wp--custom--zp--fs-14);
+			line-height: var(--wp--preset--spacing--22);
+		}
+	}
+}
+
+// ---- Header ---------------------------------------------------------------------------------------------------
+
+.zoc-header {
+	margin: 0;
+	box-shadow: var(--wp--custom--zp--shadow-7);
+
+	.zoc-header__inner {
+		gap: var(--wp--preset--spacing--24);
+		width: min(var(--wp--custom--size--1249), 100% - var(--wp--preset--spacing--40));
+		min-height: var(--wp--custom--size--73);
+		margin: 0 0 0 max(var(--wp--preset--spacing--20), calc(50% - var(--wp--custom--size--647)));
+	}
+
+	.zoc-header__logo {
+		flex: none;
+		margin: 0;
+
+		img {
+			display: block;
+			width: var(--wp--custom--size--294);
+			height: auto;
+		}
+	}
+
+	@media (max-width: #{$bp-zoc-desktop - 1}) {
+
+		.zoc-header__inner {
+			min-height: var(--wp--custom--size--64);
+		}
+
+		.zoc-header__logo img {
+			width: var(--wp--custom--size--230);
+		}
+	}
+
+	@media (max-width: #{$bp-narrow - 1}) {
+
+		.zoc-header__logo img {
+			width: var(--wp--custom--size--190);
+		}
+	}
+}
+
+.zoc-nav {
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: var(--wp--custom--zp--fs-15);
+	font-weight: 400;
+
+	.wp-block-navigation__container {
+		gap: 0;
+		align-items: center;
+	}
+
+	.wp-block-navigation__container > .wp-block-navigation-item {
+		margin-left: var(--wp--preset--spacing--48);
+	}
+
+	.wp-block-navigation__container > .wp-block-navigation-item:first-child {
+		margin-left: 0;
+	}
+
+	.wp-block-navigation__submenu-icon {
+		width: var(--wp--preset--spacing--12);
+		height: var(--wp--preset--spacing--12);
+		margin-left: var(--wp--preset--spacing--10);
+		background: currentcolor;
+		mask: $zoc-caret center / contain no-repeat;
+
+		svg {
+			display: none;
+		}
+	}
+
+	// "CyberSecurity": a grey pill with the caret at its right edge.
+	.zoc-nav__pill {
+		justify-content: space-between;
+		width: var(--wp--custom--size--169);
+		height: var(--wp--preset--spacing--34);
+		padding: 0 var(--wp--preset--spacing--12) 0 var(--wp--custom--size--31);
+		border: 1px solid var(--wp--preset--color--grey-200);
+		border-radius: var(--wp--preset--spacing--4);
+		background: var(--wp--preset--color--line);
+		font-size: var(--wp--custom--zp--fs-12);
+		font-weight: 600;
+
+		> .wp-block-navigation-item__content {
+			flex: 1;
+		}
+	}
+
+	.zoc-nav__cta > .wp-block-navigation-item__content {
+		display: block;
+		padding: 0 var(--wp--preset--spacing--17);
+		border-radius: var(--wp--preset--spacing--4);
+		background: var(--wp--preset--color--zoc-blue);
+		color: var(--wp--preset--color--white);
+		font-size: var(--wp--custom--zp--fs-14);
+		line-height: var(--wp--preset--spacing--40);
+		transition: background-color 0.2s ease;
+
+		&:hover,
+		&:focus-visible {
+			background: var(--wp--preset--color--zoc-blue-dark);
+		}
+	}
+
+	.wp-block-navigation__submenu-container {
+		min-width: var(--wp--custom--size--214) !important; // core sets the floor inline-specific
+		padding: var(--wp--preset--spacing--8) 0;
+		border: 1px solid var(--wp--preset--color--line) !important;
+		border-radius: var(--wp--preset--spacing--8);
 		box-shadow: var(--wp--preset--shadow--dropdown);
-		background: var(--wp--preset--color--white);
-		color: var(--wp--preset--color--body-text);
+		font-size: var(--wp--custom--zp--fs-14);
+		font-weight: 400;
 
 		.wp-block-navigation-item__content {
-			padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--20);
-			white-space: nowrap;
-			font-size: var(--wp--preset--font-size--14);
+			padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--16);
 		}
 
-		// Desktop only: in the mobile overlay the submenus are a plain indented list, with no hover band.
-		@media (min-width: $bp-nav) {
-
-			.wp-block-navigation-item__content:focus-visible,
-			.wp-block-navigation-item:hover > .wp-block-navigation-item__content {
-				background: var(--wp--preset--color--navy-footer);
-				color: var(--wp--preset--color--white); // no weight change: the label keeps its width on hover
-			}
+		.wp-block-navigation-item__content:hover {
+			color: var(--wp--preset--color--zoc-blue);
 		}
 	}
+}
 
-	// The open overlay (below $bp-nav): a menu panel. Phones get the whole screen; from $bp-phone it is a panel that
-	// slides in from the right over the dimmed page (a tap on the dimmed page closes it: core-navigation.js). A top row
-	// with the logo and the close button, then the groups as an accordion (closed until their arrow, or for a group
-	// with no page of its own its label, is tapped), then the Contact Us button. The logo row and the button are added
-	// by core-navigation.js.
-	// One step stronger than core's own white-overlay rule
-	// (.wp-block-navigation:not(.has-background) .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay)).
-	.zoctech-nav .wp-block-navigation__responsive-container.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
-		padding: 0;
-		background: var(--wp--preset--color--white);
-		color: var(--wp--preset--color--body-text);
+// Below desktop the menu is the hamburger overlay at every width (core switches only below 600px).
+@media (max-width: #{$bp-zoc-desktop - 1}) {
 
-		@media (min-width: $bp-phone) {
-			background: color-mix(in srgb, var(--wp--preset--color--navy-night) 55%, transparent);
-			animation: none; // the panel slides in, the dimmed page just appears
-		}
-
-		// The panel.
-		.wp-block-navigation__responsive-close {
-			max-width: none;
-			min-height: 100%;
-			margin: 0;
-			background: var(--wp--preset--color--white);
-
-			@media (min-width: $bp-phone) {
-				width: min(100%, var(--wp--custom--size--416));
-				margin-left: auto;
-				box-shadow: var(--wp--preset--shadow--dropdown);
-				animation: zoctech-nav-panel-in var(--wp--custom--motion--base) ease-out;
-			}
-		}
-
-		.wp-block-navigation__responsive-dialog { position: relative; }
-
-		// Top row: the logo, and the close button in the same row.
-		.zoctech-nav-head {
-			display: flex;
-			align-items: center;
-			min-height: var(--wp--custom--size--72);
-			padding: var(--wp--preset--spacing--12) var(--wp--custom--size--72) var(--wp--preset--spacing--12) var(--wp--preset--spacing--20);
-			border-bottom: 1px solid var(--wp--preset--color--line);
-
-			.zoctech-nav-logo {
-				width: var(--wp--custom--size--50);
-				height: auto;
-			}
-		}
-
-		.wp-block-navigation__responsive-container-close {
-			top: calc((var(--wp--custom--size--72) - var(--wp--custom--size--44)) / 2);
-			right: var(--wp--preset--spacing--16);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: var(--wp--custom--size--44);
-			height: var(--wp--custom--size--44);
-			border-radius: 50%;
-			background: var(--wp--preset--color--card);
-			color: var(--wp--preset--color--ink);
-
-			svg {
-				width: var(--wp--custom--size--22);
-				height: var(--wp--custom--size--22);
-			}
-		}
-
-		.wp-block-navigation__responsive-container-content {
-			padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--20) 0;
-		}
-
-		.wp-block-navigation__container {
-			gap: 0;
-			align-items: stretch;
-			width: 100%;
-		}
-
-		// A group: its label and arrow on one row, its links under them when open.
-		.wp-block-navigation__container > .wp-block-navigation-item {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: center;
-			width: 100%;
-			padding: 0;
-			border-bottom: 1px solid var(--wp--preset--color--line);
-			font-size: var(--wp--preset--font-size--body);
-			font-weight: 600;
-
-			> .wp-block-navigation-item__content {
-				display: flex;
-				align-items: center;
-				min-height: var(--wp--custom--size--50);
-				color: var(--wp--preset--color--ink);
-				white-space: normal;
-			}
-
-			> .wp-block-navigation-item__content:not([href]) { cursor: pointer; }
-
-			&.current-menu-item > .wp-block-navigation-item__content { color: var(--wp--preset--color--gold-dark); }
-		}
-
-		// The arrow: a 44px button, turned when the group is open (core hides it in the overlay).
-		.wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: var(--wp--custom--size--44);
-			height: var(--wp--custom--size--44);
-			margin: 0;
-			padding: 0;
-			border-radius: 50%;
-			color: var(--wp--preset--color--navy);
-			cursor: pointer;
-
-			svg {
-				width: var(--wp--custom--size--13);
-				height: var(--wp--custom--size--13);
-				transform: none; // core turns it with transform when aria-expanded is true; the theme turns it below
-				transition: rotate var(--wp--custom--motion--base) ease;
-			}
-
-		}
-
-		.has-child.zoctech-open > .wp-block-navigation-submenu__toggle {
-			background: var(--wp--preset--color--lavender);
-
-			svg { rotate: 180deg; }
-		}
-
-		// Closed groups hide their links (core shows every list in the overlay). Only once the script runs the accordion.
-		&.zoctech-accordion .wp-block-navigation-item.has-child:not(.zoctech-open) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
-			display: none;
-		}
-
-		.has-child .wp-block-navigation__submenu-container {
-			grid-column: 1 / -1;
-			width: auto;
-			min-width: 0;
-			max-width: none;
-			margin: 0;
-			padding: 0 0 var(--wp--preset--spacing--10) var(--wp--preset--spacing--12);
-			border: 0;
-			border-radius: 0;
-			box-shadow: none;
-			background: transparent;
-
-			// stylelint-disable-next-line no-descending-specificity -- the open-panel rule above is the more specific one, on purpose
-			.wp-block-navigation-item__content {
-				display: flex;
-				align-items: center;
-				min-height: var(--wp--custom--size--44);
-				padding: 0 var(--wp--preset--spacing--12);
-				border-left: var(--wp--custom--size--2) solid var(--wp--preset--color--line);
-				color: var(--wp--preset--color--body-text);
-				font-size: var(--wp--preset--font-size--small);
-				font-weight: 500;
-				white-space: normal;
-			}
-		}
-
-		// The page you are on: gold text and a gold bar.
-		.has-child .wp-block-navigation__submenu-container .current-menu-item > .wp-block-navigation-item__content {
-			border-left-color: var(--wp--preset--color--gold);
-			color: var(--wp--preset--color--gold-dark);
-		}
-
-		// Contact Us, under the menu.
-		.zoctech-nav-foot {
-			padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--20);
-
-			.zoctech-nav-cta {
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				box-sizing: border-box;
-				width: 100%;
-				min-height: var(--wp--custom--size--50);
-				border: 0;
-				border-radius: var(--wp--preset--border-radius--5);
-				background: var(--wp--preset--color--navy-footer);
-				color: var(--wp--preset--color--white);
-				font-size: var(--wp--preset--font-size--normal);
-				font-weight: 600;
-				text-decoration: none;
-			}
-		}
-
-		:is(a, button):focus-visible {
-			outline: var(--wp--custom--size--2) solid var(--wp--preset--color--gold);
-			outline-offset: var(--wp--custom--size--2);
-		}
+	.zoc-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
+	.zoc-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
 
-		.wp-block-navigation__responsive-container.is-menu-open {
+// The last dropdown opens leftwards, so it never sticks out past the page edge.
+.zoc-nav .wp-block-navigation__container > .wp-block-navigation-submenu:nth-last-child(2) > .wp-block-navigation__submenu-container {
+	right: 0;
+	left: auto;
+}
 
-			.wp-block-navigation__responsive-close { animation: none; }
+// Phone/tablet overlay: a plain list with dividers; each sub-menu is an indented group, not a floating card.
+.zoc-nav .wp-block-navigation__responsive-container.is-menu-open {
+	padding: var(--wp--preset--spacing--20);
 
-			.wp-block-navigation__submenu-icon svg { transition: none; }
-		}
+	.wp-block-navigation__responsive-container-content {
+		align-items: stretch;
+		padding-top: var(--wp--preset--spacing--40);
 	}
 
-	&-cta .wp-block-button__link {
-		border: 0; // the global button border is for page content
-		padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--24);
-		font-size: var(--wp--preset--font-size--14);
+	.wp-block-navigation__container {
+		gap: 0;
+		width: 100%;
+	}
+
+	.wp-block-navigation__container > .wp-block-navigation-item {
+		width: 100%;
+		height: auto;
+		margin-left: 0;
+		padding: var(--wp--preset--spacing--14) 0;
+		border: 0;
+		border-bottom: 1px solid var(--wp--preset--color--line);
+		border-radius: 0;
+		background: none;
+		font-size: var(--wp--custom--zp--fs-18);
 		font-weight: 600;
-		line-height: var(--wp--custom--line-height--18);
-		white-space: nowrap;
 	}
 
-	// "Contact Us" lives in the menu too, but only shows inside the overlay.
-	.zoctech-nav-contact {
-		display: none;
+	.zoc-nav__cta > .wp-block-navigation-item__content {
+		display: inline-block;
+		margin-top: var(--wp--preset--spacing--6);
 	}
 
-	// The overlay's logo row and Contact Us button (added by core-navigation.js) only show in the open overlay: on
-	// desktop the same markup is the menu bar.
-	.wp-block-navigation__responsive-container:not(.is-menu-open) :is(.zoctech-nav-head, .zoctech-nav-foot) {
-		display: none;
-	}
+	.wp-block-navigation__submenu-container {
+		min-width: 0 !important; // core sets the floor inline-specific
+		padding: var(--wp--preset--spacing--6) 0 0 var(--wp--preset--spacing--16) !important; // core's overlay padding is more specific
+		border: 0 !important;
+		border-radius: 0;
+		box-shadow: none;
+		gap: 0;
 
-	// Menu overlay up to $bp-nav (core switches at 600px; six items plus the button need more room).
-	@media (max-width: #{$bp-nav - 1}) {
-
-		// Hamburger: a 33px tinted square, as on the live site.
-		.wp-block-navigation__responsive-container-open:not(.always-shown) {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-sizing: border-box;
-			width: var(--wp--custom--size--33);
-			height: var(--wp--custom--size--33);
-			padding: var(--wp--custom--size--5-5);
-			border-radius: var(--wp--preset--border-radius--3);
-			background: color-mix(in srgb, var(--wp--preset--color--ink) 5%, transparent);
-
-			svg {
-				width: var(--wp--custom--size--22);
-				height: var(--wp--custom--size--22);
-			}
+		.wp-block-navigation-item__content {
+			padding: var(--wp--preset--spacing--8) 0;
+			color: var(--wp--preset--color--grey);
+			font-size: var(--wp--custom--zp--fs-16);
+			font-weight: 500;
 		}
-
-		.wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
-			display: none;
-		}
-
-		.zoctech-pill-cta {
-			display: none;
-		}
-
-		.zoctech-nav-contact {
-			display: block;
-		}
-	}
-}
-
-// The pill floats over the top of the page and takes no height, so the content has to clear it. Pages that open with
-// an Zoctech section get the clearance inside that section (a transparent border, so its own background still shows
-// behind the pill; 77px puts the Home hero's first line where the live site has it); everything else gets it as
-// padding on <main>. Front end only (.wp-site-blocks): the block editor has no header.
-.wp-site-blocks > main {
-	padding-top: var(--wp--custom--header--main-clearance);
-
-	&:has(> .zoctech-section:first-child),
-	&:has(> .wp-block-post-content > .zoctech-section:first-child) {
-		padding-top: 0;
-	}
-}
-
-// Also when a template puts the sections straight into <main> (the blog: templates/home.html shows the Blog Page pattern).
-.wp-site-blocks > main > .zoctech-section:first-child,
-.wp-site-blocks .wp-block-post-content > .zoctech-section:first-child {
-	border-top: var(--wp--custom--header--clearance) solid transparent;
-	background-origin: border-box;
-
-	@media (max-width: #{$bp-tablet - 1}) {
-		border-top-width: var(--wp--custom--header--clearance-phone);
 	}
 }
 
 // ---- Footer ---------------------------------------------------------------------------------------------------
-// Navy-night band: the five page tabs (Accreditation in gold) with the Call Us card and Follow Us + LinkedIn on the
-// right; then the about column (380px: logo, text, bullets) beside three link columns (Main Menu over Courses by
-// Category · Doctorate (DBA) Programs · Master's (MBA) Programs) with the Refer & Earn strip under them; then the
-// offices over a faint world map and the doctorate programs grouped by country. White recognition strip
-// at the bottom. Link lists are menus (MenuRenderer, zoctech-menu-<location>); on phones the link groups collapse.
 
-$footer-icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M172 501C27 291 0 269 0 192 0 86 86 0 192 0s192 86 192 192c0 77-27 99-172 309a24 24 0 0 1-40 0zm20-229a80 80 0 1 0 0-160 80 80 0 0 0 0 160z'/%3E%3C/svg%3E");
-$footer-icon-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'/%3E%3Cpath d='M14.5 2a7.5 7.5 0 0 1 7.5 7.5M14.5 5.5a4 4 0 0 1 4 4'/%3E%3C/svg%3E");
-$footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M31.3 192h257.4c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8a20 20 0 0 1-28.2 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z'/%3E%3C/svg%3E");
-
-.zoctech-footer {
-	// The design's thin blue dividers.
-	--footer-rule: color-mix(in srgb, var(--wp--preset--color--blue) 45%, var(--wp--preset--color--navy-night));
-
-	font-family: var(--wp--preset--font-family--inter);
-	font-size: var(--wp--preset--font-size--normal);
-	line-height: 1.5;
+.zoc-footer {
+	margin-top: 0;
+	background: var(--wp--custom--zp--footer-bg);
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--source-sans);
+	font-size: var(--wp--custom--zp--fs-14);
+	line-height: 1.4;
 
 	a {
 		color: inherit;
 		text-decoration: none;
 
-		&:hover,
-		&:focus-visible {
-			text-decoration: underline;
+		&:hover {
+			color: var(--wp--preset--color--zoc-blue);
 		}
 	}
 
-	:where(p, li) {
-		margin: 0;
-	}
-
-	:where(h2, h3, summary) {
-		color: var(--wp--preset--color--white);
-		font-family: var(--wp--preset--font-family--montserrat);
-	}
-
-	&-inner {
-		padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--20) var(--wp--preset--spacing--48);
-	}
-
-	// ---- Top row: page tabs left, Call Us + Follow Us right ----
-	&-top {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
-		margin: 0 0 var(--wp--preset--spacing--40);
-	}
-
-	&-top-contact {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--wp--preset--spacing--12) var(--wp--preset--spacing--20);
-	}
-
-	&-call-label {
-		color: var(--wp--preset--color--blue);
-		font-size: var(--wp--preset--font-size--caption);
-	}
-
-	// ---- Page tabs ----
-	&-tabs {
-		gap: var(--wp--preset--spacing--12);
-		margin: 0;
-
-		.wp-block-button__link {
-			padding: var(--wp--preset--spacing--5) var(--wp--preset--spacing--10);
-			border: 1px solid var(--wp--preset--color--white);
-			border-radius: var(--wp--preset--border-radius--3);
-			background: transparent;
-			color: var(--wp--preset--color--white);
-			font-family: var(--wp--preset--font-family--montserrat);
-			font-size: var(--wp--preset--font-size--small);
-			font-weight: 500;
-			line-height: 1.4;
-
-			&:hover,
-			&:focus-visible {
-				background: color-mix(in srgb, var(--wp--preset--color--white) 12%, transparent);
-				text-decoration: none;
-			}
-		}
-
-		.zoctech-footer-tab-accent .wp-block-button__link {
-			background: var(--wp--preset--color--gold);
-			color: var(--wp--preset--color--navy-night);
-
-			&:hover,
-			&:focus-visible {
-				background: var(--wp--preset--color--gold-dark);
-			}
-		}
-	}
-
-	// ---- About column beside the links ----
-	&-main {
-		display: grid;
-		grid-template-columns: var(--wp--custom--size--380) minmax(0, 1fr);
-		column-gap: var(--wp--preset--spacing--40);
-		align-items: start;
-
-		// Wide screens: the link columns take what their longest links need, the about text the rest.
-		@media (min-width: $bp-footer-wide) {
-			grid-template-columns: minmax(0, 1fr) auto;
-		}
-
-		@media (max-width: #{$bp-footer}) {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--wp--preset--spacing--40);
-		}
-	}
-
-	&-logo {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-sizing: border-box;
-		width: var(--wp--custom--size--74);
-		height: var(--wp--custom--size--74);
-		border-radius: var(--wp--preset--border-radius--8);
-		background: var(--wp--preset--color--white);
-
-		.wp-block-site-logo {
-			margin: 0;
-			line-height: 0;
-		}
-
-		.wp-block-site-logo img {
-			width: var(--wp--custom--size--62);
-			height: auto;
-		}
-	}
-
-	&-brand {
-		margin: var(--wp--preset--spacing--16) 0 0;
-		font-size: var(--wp--preset--font-size--24);
-		font-weight: 600;
-		line-height: 1.2;
-	}
-
-	&-about {
-		margin: var(--wp--preset--spacing--10) 0 var(--wp--preset--spacing--16);
-		font-size: var(--wp--preset--font-size--14);
-		line-height: 1.6;
-	}
-
-	&-bullets {
-		margin: 0;
-		padding-left: var(--wp--preset--spacing--16);
-		font-size: var(--wp--preset--font-size--14);
-		line-height: 1.6;
-		list-style: disc;
-	}
-
-	&-follow {
-		gap: var(--wp--preset--spacing--12);
-
-		.zoctech-footer-follow-label {
-			font-size: var(--wp--preset--font-size--14);
-			font-weight: 700;
-		}
-	}
-
-	&-linkedin {
-		margin: 0;
-		line-height: 0;
-
-		&.wp-block-image img {
-			width: var(--wp--custom--size--88);
-			height: auto;
-		}
-	}
-
-	// Refer & Earn: one strip under the link columns, the text beside its button.
-	&-refer {
-		margin-top: var(--wp--preset--spacing--40);
-
-		p {
-			max-width: var(--wp--custom--size--380);
-			font-size: var(--wp--preset--font-size--small);
-		}
-
-		.wp-block-buttons {
-			margin: var(--wp--preset--spacing--16) 0 0;
-		}
-
-		@media (min-width: $bp-tablet) {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: var(--wp--preset--spacing--16) var(--wp--preset--spacing--24);
-
-			.wp-block-buttons {
-				margin: 0;
-			}
-		}
-
-		.wp-block-button .wp-block-button__link {
-			padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--16);
-			border-radius: var(--wp--preset--border-radius--4);
-			font-size: var(--wp--preset--font-size--small);
-			font-weight: 600;
-			line-height: 1.4;
-		}
-	}
-
-	// ---- Links, then offices over a world map ----
-	&-right {
-		position: relative;
-		isolation: isolate;
-	}
-
-	&-links {
-		display: grid;
-		grid-template-columns: repeat(3, auto); // Main Menu + Courses · DBA · MBA, each as wide as its links
-		justify-content: space-between;
-		gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30);
-		align-items: start;
-
-		@media (max-width: #{$bp-footer-wide - 1}) {
-			column-gap: var(--wp--preset--spacing--20);
-		}
-
-		// Phone: one stack of boxed rows, in the phone design's order (Main Menu, Courses, Doctorate, MBA).
-		@media (max-width: #{$bp-tablet - 1}) {
-			display: flex;
-			flex-direction: column;
-			align-items: stretch;
-			gap: var(--wp--preset--spacing--10);
-			padding-bottom: 0;
-			border-bottom: 0;
-
-			> .wp-block-group {
-				display: contents;
-			}
-
-			.zoctech-footer-acc-main { order: 1; }
-
-			.zoctech-footer-acc-courses { order: 2; }
-
-			.zoctech-footer-acc-dba { order: 3; }
-
-			.zoctech-footer-acc-mba { order: 4; }
-		}
-	}
-
-	// Labels only the phone layout shows ("Quick Links", "Our Presence").
-	&-mobile-label {
-		display: none;
-	}
-
-	// Link groups are Details blocks. From 768px up they read as headings over open lists (the script keeps them
-	// open); on phones they are collapsible rows with a caret.
-	&-acc {
-		// The global FAQ look of the Details block is for page content, not the footer.
-		padding: 0;
-		border: 0;
-		font-size: var(--wp--preset--font-size--14);
-
-		> summary {
-			display: block;
-			margin: 0 0 var(--wp--preset--spacing--8);
-			font-size: var(--wp--preset--font-size--normal);
-			font-weight: 700;
-			line-height: 1.4;
-			list-style: none;
-			cursor: default;
-			pointer-events: none;
-
-			&::-webkit-details-marker {
-				display: none;
-			}
-
-			&::marker {
-				content: "";
-			}
-		}
-
-		& + & {
-			margin-top: var(--wp--preset--spacing--24);
-		}
-
-		@media (max-width: #{$bp-tablet - 1}) {
-			padding: 0 var(--wp--preset--spacing--12);
-			border: 1px solid var(--footer-rule);
-			border-radius: var(--wp--preset--border-radius--6);
-
-			& + & {
-				margin-top: 0;
-			}
-
-			> summary {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: var(--wp--preset--spacing--10);
-				box-sizing: border-box;
-				min-height: var(--wp--custom--size--44);
-				margin: 0;
-				padding: var(--wp--preset--spacing--10) 0;
-				font-size: var(--wp--preset--font-size--14);
-				cursor: pointer;
-				pointer-events: auto;
-
-				&::after {
-					content: "";
-					flex: none;
-					width: var(--wp--custom--size--9);
-					height: var(--wp--custom--size--15);
-					margin-left: auto;
-					background: currentcolor;
-					mask: $footer-icon-caret center / contain no-repeat;
-				}
-			}
-
-			&[open] > summary::after {
-				transform: rotate(180deg);
-			}
-
-			.zoctech-footer-list {
-				padding: 0 0 var(--wp--preset--spacing--12);
-			}
-		}
-	}
-
-	&-list {
+	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-
-		li + li {
-			margin-top: var(--wp--preset--spacing--4);
-		}
-
-		@media (max-width: #{$bp-tablet - 1}) {
-
-			a {
-				display: block;
-				padding-block: var(--wp--preset--spacing--6);
-			}
-
-			li + li {
-				margin-top: 0;
-			}
-		}
 	}
 
-	// Doctorate and Master's columns: bulleted, underlined links (design).
-	&-list-dba,
-	:where(.zoctech-footer-acc-mba) &-list {
-		padding-left: var(--wp--preset--spacing--20);
-		list-style: disc;
-
-		a {
-			text-decoration: underline;
-			text-underline-offset: var(--wp--custom--size--3);
-		}
-
-		li + li {
-			margin-top: var(--wp--preset--spacing--2);
-		}
+	.zoc-footer__inner {
+		width: min(var(--wp--custom--size--1355), 100% - var(--wp--preset--spacing--40));
+		margin-left: max(var(--wp--preset--spacing--20), calc(50% - var(--wp--custom--size--662)));
+		padding-top: var(--wp--custom--size--39);
 	}
 
-
-
-
-	&-offices {
-		position: relative;
+	.zoc-footer__top {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr)); // all five offices on one row, across the full footer width
-		gap: var(--wp--preset--spacing--20);
-		margin-top: var(--wp--preset--spacing--30);
-		padding-top: var(--wp--preset--spacing--24);
-		border-top: 1px solid var(--footer-rule);
+		grid-template-columns: var(--wp--custom--size--517) var(--wp--custom--size--128) var(--wp--custom--size--329) minmax(0, 1fr);
+		padding-bottom: var(--wp--preset--spacing--18);
+		border-bottom: 1px solid var(--wp--custom--zp--footer-rule);
+	}
 
-		@media (max-width: #{$bp-footer-wide - 1}) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	.zoc-footer__logo {
+		display: block;
+		width: var(--wp--custom--size--236);
+		height: auto;
+	}
+
+	.zoc-footer__text {
+		max-width: var(--wp--custom--size--440);
+		margin: var(--wp--preset--spacing--4) 0 0 var(--wp--preset--spacing--10);
+		line-height: 1.4;
+	}
+
+	.zoc-footer__facts {
+		margin: var(--wp--preset--spacing--24) 0 0 var(--wp--preset--spacing--9);
+
+		li {
+			position: relative;
+			padding-left: var(--wp--custom--size--13);
+			line-height: var(--wp--custom--size--207);
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: var(--wp--preset--spacing--9);
+				left: 0;
+				width: var(--wp--preset--spacing--4);
+				height: var(--wp--preset--spacing--4);
+				border-radius: 50%;
+				background: var(--wp--preset--color--zoc-blue);
+			}
 		}
 
-		@media (max-width: #{$bp-narrow}) {
-			grid-template-columns: minmax(0, 1fr);
+		strong {
+			color: var(--wp--preset--color--zoc-blue);
 		}
 	}
 
-	// Faint world map behind the offices (an image in the markup, loaded lazily; assets/images/zoctech/world-map.svg),
-	// reaching down beside the about column. Out of the grid's flow.
-	&-map {
-		position: absolute;
-		top: var(--wp--preset--spacing--24);
-		right: 0;
-		left: 0;
-		z-index: -1;
-		margin: 0;
-		pointer-events: none;
-
-		&.wp-block-image img {
-			width: 100%;
-			height: var(--wp--custom--size--260);
-			object-fit: contain;
-			object-position: center top;
-			opacity: 0.08;
-			filter: invert(1);
-		}
+	.zoc-footer__col {
+		padding-top: 0;
 	}
 
-	&-h {
-		margin: 0 0 var(--wp--preset--spacing--8);
-		font-size: var(--wp--preset--font-size--normal);
+	.zoc-footer__col--courses {
+		padding-left: var(--wp--custom--size--56);
+		border-left: 1px solid var(--wp--preset--color--zoc-blue);
+	}
+
+	.zoc-footer__col--mentor {
+		padding-left: var(--wp--preset--spacing--26);
+		border-left: 1px solid var(--wp--preset--color--zoc-blue);
+	}
+
+	.zoc-footer__head {
+		font-family: var(--wp--preset--font-family--montserrat);
+		font-size: var(--wp--custom--zp--fs-15);
 		font-weight: 700;
 		line-height: 1.3;
 	}
 
-	&-address {
+	.zoc-footer__head--gap {
+		margin-top: var(--wp--preset--spacing--26);
+	}
+
+	.zoc-footer__head--lg {
+		margin-top: var(--wp--preset--spacing--14);
+		font-size: var(--wp--custom--zp--fs-14);
+	}
+
+	.zoc-footer__list {
+		margin-top: var(--wp--preset--spacing--2);
+
+		li {
+			line-height: var(--wp--custom--size--196);
+		}
+	}
+
+	.zoc-footer__list--under {
+		margin: var(--wp--preset--spacing--6) 0 0 calc(var(--wp--preset--spacing--7) * -1);
+
+		a {
+			font-size: var(--wp--custom--zp--fs-13);
+			line-height: var(--wp--custom--size--168);
+			text-decoration: underline;
+		}
+
+		li {
+			line-height: var(--wp--custom--size--168);
+		}
+	}
+
+	.zoc-footer__list--courses {
+		margin-top: var(--wp--preset--spacing--4);
+
+		li {
+			font-size: var(--wp--custom--zp--fs-13);
+			line-height: var(--wp--custom--size--227);
+		}
+	}
+
+	.zoc-footer__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--wp--preset--spacing--3);
+		width: var(--wp--custom--size--218);
+		margin-top: var(--wp--preset--spacing--8);
+		padding: var(--wp--preset--spacing--2);
+		border: 1px solid var(--wp--preset--color--grey-200);
+		border-radius: var(--wp--preset--spacing--4);
+		background: var(--wp--custom--zp--form-frame);
+
+		input {
+			width: 100%;
+			height: var(--wp--custom--size--28);
+			padding: 0 var(--wp--preset--spacing--14);
+			border: 0;
+			border-radius: var(--wp--preset--spacing--2);
+			background: var(--wp--preset--color--white);
+			color: var(--wp--preset--color--ink);
+			font-family: inherit;
+			font-size: var(--wp--custom--zp--fs-125);
+
+			&::placeholder {
+				color: var(--wp--preset--color--ink);
+			}
+		}
+
+		button {
+			height: var(--wp--custom--size--28);
+			border: 0;
+			border-radius: var(--wp--preset--spacing--2);
+			background: var(--wp--preset--color--zoc-blue);
+			color: var(--wp--preset--color--white);
+			font-family: var(--wp--preset--font-family--inter);
+			font-size: var(--wp--custom--zp--fs-12);
+			cursor: pointer;
+		}
+	}
+
+	.zoc-footer__phone {
+		display: flex;
+		align-items: center;
+		background: var(--wp--preset--color--white);
+
+		img {
+			width: var(--wp--preset--spacing--20);
+			height: auto;
+			margin-left: var(--wp--preset--spacing--7);
+		}
+
+		input {
+			padding-left: var(--wp--preset--spacing--14);
+		}
+	}
+
+	.zoc-footer__follow {
+		margin-top: var(--wp--preset--spacing--14);
+		font-family: var(--wp--preset--font-family--montserrat);
+		font-size: var(--wp--custom--zp--fs-13);
+		font-weight: 700;
+	}
+
+	.zoc-footer__li img {
+		display: block;
+		width: var(--wp--custom--size--110);
+		height: auto;
+		margin-top: var(--wp--preset--spacing--2);
+	}
+
+	.zoc-footer__presence {
+		padding: var(--wp--preset--spacing--7) 0 var(--wp--preset--spacing--22) var(--wp--preset--spacing--10);
+		border-bottom: 1px solid var(--wp--custom--zp--footer-rule);
+	}
+
+	.zoc-footer__offices {
+		display: grid;
+		grid-template-columns: var(--wp--custom--size--267) var(--wp--custom--size--229) var(--wp--custom--size--301) var(--wp--custom--size--250) minmax(0, 1fr);
+		margin-top: var(--wp--preset--spacing--3);
+	}
+
+	.zoc-office__city {
+		color: var(--wp--preset--color--zoc-blue);
+		font-size: var(--wp--custom--zp--fs-16);
+		font-weight: 700;
+	}
+
+	.zoc-office__addr {
 		position: relative;
-		padding-left: var(--wp--preset--spacing--23);
-		font-size: var(--wp--preset--font-size--14);
-		line-height: 1.5;
+		margin-top: 0;
+		padding: 0 var(--wp--preset--spacing--14) 0 var(--wp--preset--spacing--26);
+		font-size: var(--wp--custom--zp--fs-15);
+		line-height: var(--wp--custom--size--196);
 
 		&::before {
 			content: "";
 			position: absolute;
 			top: var(--wp--preset--spacing--4);
-			left: 0;
-			width: var(--wp--custom--size--14);
-			height: var(--wp--custom--size--14);
-			background: currentcolor;
-			mask: $footer-icon-pin center / contain no-repeat;
+			left: var(--wp--preset--spacing--4);
+			width: var(--wp--custom--size--11);
+			height: var(--wp--preset--spacing--14);
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat;
 		}
 	}
 
-	// ---- Doctorate programs by country ----
-	// One Details block: on phones the "Doctorate Programs by Country" row; from 768px up always open, no summary, a
-	// heading per country over its row of links divided by "|" (design).
-	&-countries {
-		margin-top: var(--wp--preset--spacing--30);
+	.zoc-footer__acc {
+		border-bottom: 1px solid var(--wp--custom--zp--footer-rule);
 
-		// From 768px up: a "Doctorate Programs by Country" toggle with a caret, opening a rounded box of six columns,
-		// one per country (heading over its links). Closed by default (footer-accordion.js).
-		@media (min-width: #{$bp-tablet}) {
-
-			.zoctech-footer-acc-countries > summary {
-				display: inline-flex;
-				align-items: center;
-				gap: var(--wp--preset--spacing--8);
-				margin: 0;
-				font-size: var(--wp--preset--font-size--14);
-				font-weight: 700;
-				letter-spacing: 0.02em;
-				text-transform: uppercase;
-				cursor: pointer;
-				pointer-events: auto;
-
-				&::after {
-					content: "";
-					width: var(--wp--custom--size--9);
-					height: var(--wp--custom--size--15);
-					background: currentcolor;
-					mask: $footer-icon-caret center / contain no-repeat;
-					transition: transform 0.2s ease;
-				}
-			}
-
-			.zoctech-footer-acc-countries[open] > summary::after {
-				transform: rotate(180deg);
-			}
-
-			.zoctech-footer-country-grid {
-				display: grid;
-				grid-template-columns: repeat(6, minmax(0, 1fr));
-				gap: var(--wp--preset--spacing--24) var(--wp--preset--spacing--20);
-				margin-top: var(--wp--preset--spacing--20);
-				padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--30);
-				border: 1px solid var(--footer-rule);
-				border-radius: var(--wp--preset--border-radius--8);
-
-				@media (max-width: #{$bp-footer-wide - 1}) {
-					grid-template-columns: repeat(3, minmax(0, 1fr));
-				}
-			}
-
-			.zoctech-footer-country-h {
-				margin-top: 0;
-			}
-
-			// One link per line in each column (no "|" dividers).
-			.zoctech-footer-country-list {
-				display: block;
-
-				li {
-					padding-block: var(--wp--preset--spacing--4);
-				}
-
-				li:not(:last-child)::after {
-					content: none;
-				}
-			}
-		}
-	}
-
-	&-country-h {
-		display: inline-block;
-		margin: var(--wp--preset--spacing--24) 0 var(--wp--preset--spacing--10);
-		padding-bottom: var(--wp--preset--spacing--4);
-		border-bottom: var(--wp--custom--size--2) solid var(--wp--preset--color--white);
-		font-size: var(--wp--preset--font-size--small);
-		font-weight: 700;
-		line-height: 1.4;
-
-		&:first-child {
-			margin-top: 0;
-		}
-	}
-
-	&-country-list {
-		display: flex;
-		flex-wrap: wrap;
-		row-gap: var(--wp--preset--spacing--4);
-		margin: 0;
-		padding: 0;
-		font-size: var(--wp--preset--font-size--14);
-		list-style: none;
-
-		li:not(:last-child)::after {
-			content: "|";
-			margin-inline: var(--wp--preset--spacing--6);
-		} // a divider between links, none after the last one
-	}
-
-	// ---- White recognition strip ----
-	&-copy { font-size: var(--wp--preset--font-size--small); }
-
-	&-bottom {
-		box-sizing: border-box;
-		min-height: var(--wp--custom--size--82);
-		padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--20);
-
-		> .wp-block-group {
-			min-height: var(--wp--custom--size--62);
-		}
-
-		a {
-			color: inherit;
-		}
-	}
-
-	&-logos {
-		gap: var(--wp--preset--spacing--20);
-		padding-right: var(--wp--preset--spacing--4); // not margin: core's flex layout resets child margins
-
-		.wp-block-image {
-			margin: 0;
-		}
-
-		.wp-block-image img {
-			display: block;
-			width: var(--wp--custom--size--103);
-			height: auto;
-		}
-
-		@media (max-width: #{$bp-footer}) {
-			padding-right: 0;
-		}
-	}
-
-	// ---- Phone: the phone design's order ----
-	// Logo beside the name, about text, Follow Us, Quick Links (boxed rows), Doctorate Programs by Country, Our
-	// Presence (offices as boxed rows with a flag), the referral, the page tabs as a list, then the copyright on navy
-	// over the recognition logos. The column wrappers step aside (display: contents) so every part is a grid item.
-	@media (max-width: #{$bp-tablet - 1}) {
-
-		&-inner {
-			display: grid;
-			grid-template-areas:
-				"logo brand"
-				"about about"
-				"follow follow"
-				"quick quick"
-				"links links"
-				"countries countries"
-				"presence presence"
-				"offices offices"
-				"refer refer"
-				"tabs tabs";
-			grid-template-columns: auto minmax(0, 1fr);
-			column-gap: var(--wp--preset--spacing--12);
-			align-items: center;
-			padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--16);
-		}
-
-		// The constrained layout centres its children with auto side margins (core marks them !important), which
-		// shrinks a grid item to its content; a full width leaves the margins nothing to take.
-		#{&}-inner > * {
-			box-sizing: border-box;
-			width: 100%;
-		}
-
-		:is(&-main, &-about-col, &-right, &-top, &-top-contact) {
-			display: contents;
-		}
-
-		// The phone design has no Call Us card (each office lists its number).
-		&-call {
-			display: none;
-		}
-
-		&-logo {
-			grid-area: logo;
-			width: var(--wp--custom--size--50);
-			height: var(--wp--custom--size--50);
-			border-radius: var(--wp--preset--border-radius--6);
-
-			.wp-block-site-logo img {
-				width: var(--wp--custom--size--42);
-			}
-		}
-
-		&-brand {
-			grid-area: brand;
-			margin: 0;
-			font-size: var(--wp--preset--font-size--large);
-		}
-
-		&-about {
-			grid-area: about;
-			margin: var(--wp--preset--spacing--12) 0 0;
-			font-size: var(--wp--preset--font-size--caption);
-		}
-
-		&-bullets {
-			display: none;
-		}
-
-		&-follow {
-			grid-area: follow;
-			gap: var(--wp--preset--spacing--8);
-			margin-top: var(--wp--preset--spacing--12);
-			padding: 0 0 var(--wp--preset--spacing--16);
-			border-top: 0;
-			border-bottom: 1px solid var(--footer-rule);
-		}
-
-		&-mobile-label {
-			display: block;
-			margin-top: var(--wp--preset--spacing--16);
-			margin-bottom: var(--wp--preset--spacing--10);
-			font-size: var(--wp--preset--font-size--14);
-			font-weight: 700;
-		}
-
-		&-quick {
-			grid-area: quick;
-		}
-
-		&-links {
-			grid-area: links;
-		}
-
-		&-countries {
-			grid-area: countries;
-			margin-top: var(--wp--preset--spacing--10);
-			padding-bottom: var(--wp--preset--spacing--16);
-			border-bottom: 1px solid var(--footer-rule);
-		}
-
-		// Each country is its own group, so every heading is a first child: the space goes on the group instead.
-		&-country + &-country {
-			margin-top: var(--wp--preset--spacing--12);
-		}
-
-		&-country-h {
-			margin-top: var(--wp--preset--spacing--12);
-			font-size: var(--wp--preset--font-size--14);
-		}
-
-		&-country-list {
-			display: block;
-			margin-bottom: var(--wp--preset--spacing--4);
-			font-size: var(--wp--preset--font-size--14);
-
-			li {
-				padding-block: var(--wp--preset--spacing--4);
-				border-bottom: 1px solid var(--footer-rule);
-			}
-
-			li:not(:last-child)::after {
-				content: none;
-			}
-		}
-
-		&-presence {
-			grid-area: presence;
-		}
-
-		&-offices {
-			grid-area: offices;
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--wp--preset--spacing--8);
-			margin-top: 0;
-			padding-top: 0;
-			border-top: 0;
-		}
-
-		&-map {
-			top: 0;
-		}
-
-		// Each office: a boxed row with its round flag, the address and phone.
-		&-office {
+		summary {
 			display: flex;
+			gap: var(--wp--preset--spacing--16);
 			align-items: center;
-			gap: var(--wp--preset--spacing--10);
-			padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--12);
-			border: 1px solid var(--footer-rule);
-			border-radius: var(--wp--preset--border-radius--6);
+			padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--6);
+			font-family: var(--wp--preset--font-family--montserrat);
+			font-size: var(--wp--custom--zp--fs-15);
+			font-weight: 700;
+			line-height: var(--wp--preset--spacing--24);
+			list-style: none;
+			cursor: pointer;
 
-			&::before {
-				content: "";
-				flex: none;
-				width: var(--wp--custom--size--22);
-				height: var(--wp--custom--size--22);
-				border-radius: 50%;
-				background: var(--flag) center / cover no-repeat;
-			}
-
-			.zoctech-footer-h {
+			&::-webkit-details-marker {
 				display: none;
 			}
-		}
 
-		&-office-ae { --flag: url(../../../assets/images/zoctech/flag-ae.png); }
-
-		&-office-us { --flag: url(../../../assets/images/zoctech/flag-us.png); }
-
-		&-office-sg { --flag: url(../../../assets/images/zoctech/flag-sg.png); }
-
-		&-office-gb { --flag: url(../../../assets/images/zoctech/flag-gb.png); }
-
-		&-office-in { --flag: url(../../../assets/images/zoctech/flag-in.png); }
-
-		&-office-de { --flag: url(../../../assets/images/zoctech/flag-de.svg); }
-
-		&-address {
-			padding-left: 0;
-			font-size: var(--wp--preset--font-size--caption);
-
-			&::before {
-				content: none;
+			&::after {
+				content: "";
+				width: var(--wp--preset--spacing--12);
+				height: var(--wp--preset--spacing--12);
+				background: $zoc-caret center / contain no-repeat;
 			}
 		}
 
-		&-refer {
-			grid-area: refer;
-			margin-top: var(--wp--preset--spacing--24);
-			padding-bottom: var(--wp--preset--spacing--20);
-			text-align: center;
-
-			p {
-				font-size: var(--wp--preset--font-size--14);
-				font-weight: 600;
-			}
-
-			.wp-block-buttons {
-				justify-content: center;
-				margin-top: var(--wp--preset--spacing--12);
-			}
-
-			.wp-block-button .wp-block-button__link {
-				padding: var(--wp--preset--spacing--6) var(--wp--preset--spacing--14);
-				font-size: var(--wp--preset--font-size--caption);
-			}
+		&[open] summary::after {
+			transform: rotate(180deg);
 		}
 
-		// Page tabs: a list, Accreditation as a gold bar, then the design's order.
-		&-tabs {
-			grid-area: tabs;
-			flex-direction: column;
-			align-items: stretch;
-			gap: 0;
-			margin: var(--wp--preset--spacing--16) 0 0;
-
-			.wp-block-button {
-				width: 100%;
-			}
-
-			.wp-block-button:nth-child(4) { order: 2; }
-
-			.wp-block-button:nth-child(3) { order: 3; }
-
-			.wp-block-button:nth-child(5) { order: 4; }
-
-			.wp-block-button:nth-child(2) { order: 5; }
-
-			.wp-block-button .wp-block-button__link {
-				width: 100%;
-				box-sizing: border-box;
-				padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--14);
-				border: 0;
-				border-bottom: 1px solid var(--footer-rule);
-				border-radius: 0;
-				font-size: var(--wp--preset--font-size--14);
-				text-align: left;
-			}
-
-			.zoctech-footer-tab-accent .wp-block-button__link {
-				border-radius: var(--wp--preset--border-radius--3);
-			}
-		}
-
-		// Copyright on the navy band, the logos in one row on white.
-		&-bottom {
-			padding: 0;
-
-			> .wp-block-group {
-				flex-direction: column;
-				align-items: stretch;
-				gap: 0;
-			}
-		}
-
-		&-copy {
-			padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--16);
-			border-top: 1px solid var(--footer-rule);
-			background: var(--wp--preset--color--navy-night);
-			color: var(--wp--preset--color--white);
-			font-size: var(--wp--preset--font-size--caption);
-			text-align: center;
-		}
-
-		&-logos {
-			flex-wrap: nowrap;
-			justify-content: space-between;
-			gap: var(--wp--preset--spacing--8);
-			padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--16);
-
-			.wp-block-image img {
-				width: var(--wp--custom--size--50);
-			}
+		+ .zoc-footer__acc summary {
+			padding-block: var(--wp--preset--spacing--12);
 		}
 	}
-}
 
-// Footer Call Us: a white card, phone icon beside "Call Us:" over the number. Near the end of the file: it outranks the footer's plain link rules above.
-.zoctech-footer .zoctech-footer-call a {
-	display: grid;
-	grid-template-columns: auto auto;
-	grid-template-rows: auto auto;
-	column-gap: var(--wp--preset--spacing--12);
-	align-items: center;
-	padding: var(--wp--preset--spacing--6) var(--wp--preset--spacing--14);
-	border-radius: var(--wp--preset--border-radius--6);
-	background: var(--wp--preset--color--white);
-	color: var(--wp--preset--color--navy-night);
-	line-height: 1.25;
-
-	&::before {
-		content: "";
-		grid-row: 1 / 3;
-		width: var(--wp--custom--size--26);
-		height: var(--wp--custom--size--26);
-		background: var(--wp--preset--color--blue);
-		mask: $footer-icon-phone center / contain no-repeat;
+	.zoc-footer__inline {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--6) var(--wp--preset--spacing--24);
+		padding: 0 var(--wp--preset--spacing--6) var(--wp--preset--spacing--14);
 	}
 
-	&:hover,
-	&:focus-visible {
-		text-decoration: none;
+	.zoc-footer__disclaimer {
+		padding: var(--wp--preset--spacing--18) 0 var(--wp--preset--spacing--14);
+		text-align: center;
 	}
 
-	strong {
-		font-family: var(--wp--preset--font-family--montserrat);
-		font-size: var(--wp--preset--font-size--normal);
+	.zoc-footer__disc-text {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: var(--wp--custom--zp--fs-16);
+		line-height: var(--wp--preset--spacing--24);
+		text-align: left;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+
+		&.is-open {
+			display: block;
+		}
+	}
+
+	.zoc-footer__more {
+		margin-top: var(--wp--preset--spacing--2);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--wp--custom--zp--text-dark);
+		font-family: inherit;
+		font-size: var(--wp--custom--zp--fs-16);
 		font-weight: 700;
+		text-decoration: underline;
+		cursor: pointer;
 	}
-}
 
-// Footer "Follow Us": the LinkedIn logo is 22px tall, so its link gets a 44px tap target, pulled back so the row keeps
-// its height. Last in the file: it outranks the footer's plain link rules above.
-.zoctech-footer .zoctech-footer-follow .zoctech-footer-linkedin a {
-	display: inline-flex;
-	align-items: center;
-	min-height: var(--wp--custom--size--44);
-	margin-block: calc(-1 * var(--wp--preset--spacing--10));
-}
+	.zoc-footer__bar {
+		background: var(--wp--preset--color--zoc-blue);
+		color: var(--wp--preset--color--white);
 
-@keyframes zoctech-nav-panel-in {
+		a:hover {
+			color: var(--wp--preset--color--white);
+			text-decoration: underline;
+		}
+	}
 
-	from { translate: 100% 0; }
+	.zoc-footer__bar-inner {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--4) var(--wp--custom--size--44);
+		align-items: center;
+		width: min(var(--wp--custom--size--1367), 100% - var(--wp--preset--spacing--40));
+		min-height: var(--wp--preset--spacing--48);
+		margin-inline: auto;
+		font-size: var(--wp--custom--zp--fs-18);
 
-	to { translate: 0 0; }
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+
+		li + li::before {
+			content: "";
+			display: inline-block;
+			width: var(--wp--preset--spacing--6);
+			height: var(--wp--preset--spacing--6);
+			margin: 0 var(--wp--preset--spacing--12);
+			border-radius: 50%;
+			background: var(--wp--preset--color--white);
+			vertical-align: middle;
+		}
+	}
+
+	.zoc-footer__contact {
+		display: flex;
+		align-items: stretch;
+		min-height: var(--wp--custom--size--67);
+		padding-left: max(var(--wp--preset--spacing--20), calc(50% - var(--wp--custom--size--562)));
+		border-top: var(--wp--preset--spacing--2) solid var(--wp--preset--color--white);
+		background: var(--wp--custom--zp--footer-navy);
+		color: var(--wp--preset--color--white);
+		font-family: var(--wp--preset--font-family--montserrat);
+		font-size: var(--wp--custom--zp--fs-21);
+		font-weight: 500;
+	}
+
+	.zoc-footer__c {
+		display: flex;
+		gap: var(--wp--preset--spacing--15);
+		align-items: center;
+		padding-right: var(--wp--custom--size--52);
+		color: var(--wp--preset--color--white);
+
+		&:hover {
+			color: var(--wp--preset--color--white);
+			text-decoration: underline;
+		}
+	}
+
+	.zoc-footer__c-ico {
+		display: block;
+		flex: none;
+		background: var(--wp--preset--color--zoc-blue) center / var(--wp--preset--spacing--24) no-repeat;
+	}
+
+	.zoc-footer__c--phone .zoc-footer__c-ico,
+	.zoc-footer__c--mail .zoc-footer__c-ico {
+		align-self: stretch;
+		margin-top: calc(var(--wp--preset--spacing--2) * -1);
+	}
+
+	.zoc-footer__c--phone .zoc-footer__c-ico {
+		width: var(--wp--custom--size--83);
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2zM15 2a7 7 0 0 1 7 7M15 5.5A3.5 3.5 0 0 1 18.5 9'/%3E%3C/svg%3E");
+	}
+
+	.zoc-footer__c--mail {
+		font-size: var(--wp--custom--zp--fs-20);
+		font-weight: 400;
+
+		.zoc-footer__c-ico {
+			width: var(--wp--custom--size--76);
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 4l9 6.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z'/%3E%3Cpath d='m3 10.5 9 6 9-6'/%3E%3C/svg%3E");
+		}
+	}
+
+	.zoc-footer__c--chat {
+		padding: 0 var(--wp--custom--size--52);
+		background: var(--wp--preset--color--zoc-blue);
+		font-family: var(--wp--preset--font-family--inter);
+		font-size: var(--wp--custom--zp--fs-20);
+		font-weight: 700;
+
+		.zoc-footer__c-ico {
+			width: var(--wp--preset--spacing--32);
+			height: var(--wp--preset--spacing--26);
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='7' y='1' width='24' height='15' rx='4'/%3E%3Cpath d='M5 8H5a4 4 0 0 0-4 4v5a4 4 0 0 0 4 4h1v4l5-4h7a4 4 0 0 0 4-4'/%3E%3Ccircle cx='14' cy='8.5' r='1.2' fill='%23fff'/%3E%3Ccircle cx='19' cy='8.5' r='1.2' fill='%23fff'/%3E%3Ccircle cx='24' cy='8.5' r='1.2' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+	}
+
+	.zoc-footer__c--enquire {
+		padding: 0 max(var(--wp--preset--spacing--20), calc(50% - var(--wp--custom--size--650))) 0 var(--wp--custom--size--55);
+		font-family: var(--wp--preset--font-family--inter);
+		font-size: var(--wp--custom--zp--fs-20);
+		font-weight: 700;
+
+		.zoc-footer__c-ico {
+			width: var(--wp--preset--spacing--26);
+			height: var(--wp--preset--spacing--16);
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h23M19 2l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+		}
+	}
+
+	@media (max-width: #{$bp-zoc-desktop - 1}) {
+
+		.zoc-footer__top {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--wp--preset--spacing--30);
+		}
+
+		.zoc-footer__col--company,
+		.zoc-footer__col--courses,
+		.zoc-footer__col--mentor {
+			margin-left: 0;
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.zoc-footer__offices {
+			grid-template-columns: repeat(auto-fit, minmax(var(--wp--custom--size--220), 1fr));
+			gap: var(--wp--preset--spacing--16);
+		}
+
+		.zoc-footer__contact {
+			flex-wrap: wrap;
+			padding-left: 0;
+			font-size: var(--wp--custom--zp--fs-17);
+		}
+
+		.zoc-footer__c {
+			flex: 1 1 50%;
+			min-height: var(--wp--custom--size--56);
+			padding-right: var(--wp--preset--spacing--16);
+		}
+
+		.zoc-footer__c--chat,
+		.zoc-footer__c--enquire {
+			justify-content: center;
+			margin-left: 0;
+			padding: 0 var(--wp--preset--spacing--16);
+			font-size: var(--wp--custom--zp--fs-17);
+		}
+	}
+
+	@media (max-width: #{$bp-phone - 1}) {
+
+		.zoc-footer__top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.zoc-footer__bar-inner {
+			justify-content: center;
+			padding-block: var(--wp--preset--spacing--10);
+			font-size: var(--wp--custom--zp--fs-15);
+			text-align: center;
+		}
+
+		.zoc-footer__disc-text,
+		.zoc-footer__more {
+			font-size: var(--wp--custom--zp--fs-14);
+		}
+
+		.zoc-footer__c {
+			flex-basis: 100%;
+		}
+
+		.zoc-footer__c--phone .zoc-footer__c-ico,
+		.zoc-footer__c--mail .zoc-footer__c-ico {
+			width: var(--wp--custom--size--56);
+			margin-top: 0;
+		}
+	}
 }

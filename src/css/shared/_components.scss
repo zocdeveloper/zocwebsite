@@ -306,7 +306,7 @@ $page: ':is(.wp-block-post-content, .zoctech-page-content, .is-root-container)';
 // ---- Details (FAQ look) for plain page content ------------------------------------------------------------------
 // Not inside an Zoctech section (the section blocks style their own accordions; extra padding here added 32px to every item) or
 // the footer (its link groups are Details blocks too).
-.wp-block-details:not(.zoctech-section *, .zoctech-footer *) {
+.wp-block-details:not(.zoctech-section *, .zoctech-footer *, .zoc-footer *, .zoc-page *) {
 	padding-block: var(--wp--preset--spacing--16);
 	border-bottom: 1px solid var(--wp--preset--color--line);
 	font-size: var(--wp--preset--font-size--medium);

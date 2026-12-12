@@ -55,7 +55,12 @@ const asymmetric = [];
 const theme = JSON.parse(
 	fs.readFileSync(path.join(root, 'theme.json'), 'utf8')
 ).settings;
-const kebab = (k) => k.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+// As WordPress's _wp_to_kebab_case: camelCase and letter/digit boundaries both get a dash (h1 → h-1, s28 → s-28).
+const kebab = (k) =>
+	k
+		.replace(/([a-z])([A-Z])/g, '$1-$2')
+		.replace(/([a-zA-Z])(\d)/g, '$1-$2')
+		.toLowerCase();
 const defined = new Set();
 const preset = (group, list) =>
 	list.forEach((x) => defined.add(`--wp--preset--${group}--${x.slug}`));

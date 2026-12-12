@@ -2,6 +2,49 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.124 - 2026-12-12
+
+### Added
+
+- Course pages from fields: the Courses post type (`zoc_course`, `/courses/<slug>/`) from the new companion plugin `zoctech-core` holds each course's content in fields, and the theme renders every course in the PMP layout. New `templates/single-zoc_course.html` with the server-rendered `zoctech/course-page` block (prints nothing without the plugin). A new course in wp-admin opens filled with the PMP content (`zoctech_core/course_defaults`), and the plugin's Duplicate action copies a course. Sections with no content are left out, the tab bar lists only the sections on the page, and the enquiry form lists the published courses.
+- `inc/Modules/Course/`: `CourseSections` (course data → the ZOC page markup, as plain HTML for the block or as Group blocks for the pattern), `CourseSample` (the PMP content as course data) and `CoursePage` (the block and the defaults filter).
+
+### Changed
+
+- The "PMP Course Page (ZOC Learnings)" pattern is built by `CourseSections` from `CourseSample`, so the pattern and course pages share one markup. Same output as before, except the section tabs, which now read Related Programs and Testimonials (both said "Who can Join"), and the order of the cards in the second benefits row (the first row reversed).
+
+## 1.1.123 - 2026-12-09
+
+### Added
+
+- PMP course page in the ZOC Learnings design (pattern "PMP Course Page (ZOC Learnings)", `zoctech/pmp-course-page`, under Zoctech: Full Pages): hero with the enrolled/rating badges, the certification-bodies card and the corporate pill; section tabs; Key Features and Skills with the Enquire Now form and the High-in-Demand Programs card; the stats band; Why Choose; Exam Info; Related Courses; the three pricing plans; Curriculum; the PMP framework diagram; Students Take Away; Training Modalities; Corporate Training with the Get Corporate Proposal form; About PMP and Prerequisites; FAQs. Core blocks only, styled in `src/css/shared/_zoc-page.scss` (scoped under `.zoc-page`). Images cropped from the design are in `assets/images/zoc/`.
+- ZOC colour palette (`zoc-*`), gradients (`zocRefer`, `zocHero`, `zocPrograms`, `zocRelated`) and sizes (`custom.zoc`) in `theme.json`.
+
+### Changed
+
+- PMP course page, header, announcement bar and footer rebuilt to the updated ZOC design (11/2/26). The page now has: the hero with the certification-bodies card; section tabs; Key Features with Enquire Now; the training fee card with the 15% grant ribbon; eligibility accordions; curriculum terms; scrolling benefit cards; related programs; the career snapshot with charts, stats and top job roles; Learn More tabs with skills; testimonials; blogs; and FAQs. Fonts are Figtree and Source Sans 3 (added to `assets/fonts`). Images are in `assets/images/zoc/v2/`, and design values are under `custom.zp` and `custom.size` in `theme.json`. The placeholder copy from the design is kept as is (Heat Pump bar, IMET and doctorate text).
+- Header, promo bar and footer replaced with the ZOC Learnings design (every page): logo, All Courses menu, What we do / Who we are / Contact Us / Blog, search; the Refer & Earn bar; a light grey footer with Company, Business and Best-Selling Courses columns, the mentorship form, LinkedIn, the four offices, top categories and courses, the disclaimer with Read More and the blue copyright bar. The header now sits in the page flow instead of floating, so the header clearance tokens are 0.
+- `src/css/shared/_header-footer.scss` rewritten for the new header and footer (the IMET pill, promo and navy footer rules are gone).
+
+### Fixed
+
+- ZOC page matched to the design at 1440px: section titles 33px (large ones 35px) and the hero title 36px. Their tokens were named `h1`/`h2`, which WordPress outputs as `--…--h-1`, so they did nothing. The hero is the design's 626px band with the blurred office background, and its photo is never rescaled, so the logos card sits exactly over its copy in the photo. Header menu and search sit where the design has them. The section tabs are spaced 174px apart. Key Features fills the left column first (15px). Skills pills are 18px and never wrap. Stats, Exam Info (19px), Related Courses (1180px row), plan names (26px), curriculum buttons (62px), the corporate form's consent text (was white on white), the About card (1250px), FAQ (22px, plus sign) and the footer columns and mentorship form (212px) are fixed too. The theme's glass-flash shine is off on ZOC buttons.
+- ZOC page, header and footer on phones and tablets:
+  - The menu is a hamburger below 1024px, and its overlay is a plain list with dividers and indented sub-menus (they were floating dropdown cards). The Blog dropdown opens leftwards, so the page no longer scrolls sideways on tablets.
+  - The refer bar fits on one line.
+  - In the hero, the Enrolled and Rating badges share a row, ticks line up with the first line, the main button is full width and the corporate pill wraps neatly. The chips have no shine.
+  - Skills pills wrap to their own width, with space before the Enquire form.
+  - Smaller fixes: the programs button gap, Exam Info bullets, Related Courses (title and arrow on one line), full-width plan and curriculum buttons, a framework diagram you can swipe sideways, and smaller footer link lists and copyright on phones.
+- ZOC page between 1024px and 1366px:
+  - The header, refer bar and page switch to their desktop layouts at 1200px (new `$bp-zoc-desktop`) instead of 1024px. Below 1200px the menu labels wrapped, and a skills pill was clipped by the programs card.
+  - The hero shows its photo only from 1366px (`$bp-zoc-hero`). Below that, the logos card collided with the corporate pill. The hero text also stays clear of the face.
+  - The refer bar drops its left illustration below 1366px, so the title stays on one line.
+- High-in-Demand Programs card: the design's blurred tech-icons photo is behind its gradient (new `assets/images/zoc/programs-bg.webp`, cleaned of the design's text and cards).
+- Header search shows "What you want to learn". The site-wide search field rule in `_components.scss` was overriding its 12px text, padding and border.
+- The consent checkboxes are back to the design's size.
+- On phones the footer links are 37px tap targets, and in-page jumps land below the sticky header.
+- `bin/audit-tokens.js` names custom tokens the way WordPress does (a dash between letters and digits), so a token like `h1` is reported as undefined instead of silently failing.
+
 ## 1.1.122 - 2026-12-08
 
 ### Removed

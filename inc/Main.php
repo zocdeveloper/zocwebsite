@@ -55,6 +55,7 @@ class Main {
 		Modules\Admin\PluginNotices::class,
 		Modules\Blocks\ButtonIcons::class,
 		Modules\Blocks\FaqLinks::class,
+		Modules\Course\CoursePage::class,
 	];
 
 	/**

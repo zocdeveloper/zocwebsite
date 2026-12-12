@@ -23,7 +23,7 @@
 
 // Page content and the editor canvas only: the header and footer have their own, smaller buttons. The Zoctech section
 // blocks use the same button values (src/blocks-shared/_buttons.scss adds the older size aliases).
-$content: ':is(.wp-block-post-content, .zoctech-page-content, .is-root-container):not(.zoctech-footer *, .zoctech-promo *, .zoctech-pill *)';
+$content: ':is(.wp-block-post-content, .zoctech-page-content, .is-root-container):not(.zoctech-footer *, .zoctech-promo *, .zoctech-pill *, .zoc-footer *, .zoc-header *, .zoc-refer *)';
 
 #{$content} .wp-block-button__link {
 	display: inline-flex;

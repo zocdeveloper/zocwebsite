@@ -6,4 +6,6 @@ $bp-tablet: 768px; // phones below, promo bar and accordions switch here
 $bp-footer: 1000px; // footer columns stack below
 $bp-footer-wide: 1200px; // footer link columns size to their content from here up
 $bp-desktop: 1024px;
+$bp-zoc-desktop: 1200px; // the ZOC header, refer bar and page take their desktop layouts from here up (menu + search need ~1160px)
+$bp-zoc-hero: 1366px; // the ZOC hero shows its photo from here up (narrower, its logos card meets the corporate pill)
 $bp-nav: 1200px; // below this the menu collapses into the overlay (six items plus the button need 1160px)
