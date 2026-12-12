@@ -24,6 +24,12 @@ writable in the REST API (`meta._zoc_course_data` on `/wp/v2/zoc_course`). For t
 Filters: `zoctech_core/course_schema` (sections and fields), `zoctech_core/course_defaults` (a new course's values; the
 theme supplies the PMP sample).
 
+## Documentation
+
+Full guides live in the theme, in `docs/course-pages/`: how it works (`README.md`), reusing the layout for a
+new course (`reuse.md`), redesigning a section or adding fields and sections (`redesign-a-section.md`) and deploying
+(`deploy.md`).
+
 ## Layout
 
 ```
