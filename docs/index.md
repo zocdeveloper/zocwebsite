@@ -3,13 +3,14 @@
 Developer documentation for the Zoctech block theme: setup, local development, the design system, assets and deployment.
 Start with [Getting Started](getting-started.md).
 
-| I want to…                         | Read                                      |
-| ---------------------------------- | ----------------------------------------- |
-| Get the theme running locally      | [Getting Started](getting-started.md)     |
-| Edit source, run checks, and build | [Local development](local-development.md) |
-| Use or change design tokens        | [Design system](design-system.md)         |
-| Add a PHP class or feature by hand | [Development guide](../DEVELOPMENT.md)    |
-| Deploy to the server               | [Deployment](DEPLOYMENT.md)               |
+| I want to…                          | Read                                      |
+| ----------------------------------- | ----------------------------------------- |
+| Get the theme running locally       | [Getting Started](getting-started.md)     |
+| Edit source, run checks, and build  | [Local development](local-development.md) |
+| Use or change design tokens         | [Design system](design-system.md)         |
+| Add a PHP class or feature by hand  | [Development guide](../DEVELOPMENT.md)    |
+| Deploy to the server                | [Deployment](DEPLOYMENT.md)               |
+| Add, reuse or redesign course pages | [Course pages](course-pages/README.md)    |
 
 ## Further reading
 
