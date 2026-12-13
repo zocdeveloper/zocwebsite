@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/specializations",
+	"title": "Zoctech Specializations",
+	"category": "zoctech",
+	"icon": "tag",
+	"description": "Our Programs: linked program cards, 4 per view, continuous marquee scroll.",
+	"keywords": [
+		"zoctech",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "section specs",
+		"anchor": "specializations"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Four per view (scrolling)",
+			"isDefault": true
+		},
+		{
+			"name": "five",
+			"label": "Five per row"
+		},
+		{
+			"name": "home",
+			"label": "Home"
+		}
+	]
+}

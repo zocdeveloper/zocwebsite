@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/tabs",
+	"title": "Zoctech Tabs",
+	"category": "zoctech",
+	"icon": "index-card",
+	"description": "Header, a row of tab labels and one panel per label (e.g. Skills / Who should do / Careers / Tools). The first tab is open.",
+	"keywords": [
+		"zoctech",
+		"section",
+		"tabs"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "section tabs",
+		"anchor": "learn-more"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "home",
+			"label": "Home"
+		}
+	]
+}

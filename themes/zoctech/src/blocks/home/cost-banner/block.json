@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/cost-banner",
+	"title": "Zoctech Cost Banner",
+	"category": "zoctech",
+	"icon": "money-alt",
+	"description": "Rounded fee card: price, scholarship ribbon and eligibility button.",
+	"keywords": [
+		"zoctech",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "cost-banner",
+		"anchor": ""
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	],
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "home",
+			"label": "Home"
+		}
+	]
+}

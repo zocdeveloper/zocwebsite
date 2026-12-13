@@ -1,0 +1,187 @@
+/* Success Stories page (pattern zoctech/success-stories-page). It is the Blog page's layout (bl-hero, bl-main,
+   bl-card, bl-aside, _blog-page.scss) with three additions, all scoped to ss-* classes: the gold "by: …" author line on
+   the story cards, the Related Programs band and the Case Studies box. Design: "Zoctech Main file (14)".
+   Tokens only, except the case cards' three pastel backgrounds from the design. */
+
+/* Hero: the convocation photo (from the design, ss-hero-bg.webp) under the Figma's "Rectangle 4448" gradient, left to
+   right: peach at 32% (the photo shows at the left), peach and light blue nearly solid behind the text so it reads
+   clearly (UI review), light blue at 41% (the photo shows at the right). Colours on the rule below. */
+.zoctech-section.ss-hero .bl-hero-bg img { object-position: center 35%; }
+
+.zoctech-section.ss-hero::before {
+	background: linear-gradient(90deg, rgb(255 230 186 / 0.32) 0%, rgb(251 230 192 / 0.88) 30%, rgb(209 233 249 / 0.88) 60%, rgb(204 233 255 / 0.41) 100%); /* token-ok: design gradient (#FFE6BA, #FBE6C0, #D1E9F9, #CCE9FF) */
+}
+
+/* Story cards: the author as the card's eyebrow (UI review), in the theme's eyebrow face and gold, above the title. */
+.zoctech-section .bl-card .ss-by {
+	margin: var(--wp--preset--spacing--14) var(--wp--preset--spacing--12) 0;
+	color: var(--wp--custom--eyebrow--color);
+	font-family: var(--wp--custom--eyebrow--font-family);
+	font-size: var(--wp--preset--font-size--14);
+	font-weight: var(--wp--custom--eyebrow--font-weight);
+	letter-spacing: var(--wp--custom--letter-spacing--1);
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+.zoctech-section .bl-card .ss-by::before { content: "By "; }
+
+.zoctech-section .bl-card .ss-by + .bl-title { margin-top: var(--wp--preset--spacing--6); }
+
+/* The column holds two rows of cards with the band between them, then View More and the Case Studies box. */
+.zoctech-section .ss-col { display: flex; flex-direction: column; }
+
+.zoctech-section .ss-col > .ss-query + .ss-programs,
+.zoctech-section .ss-col > .ss-programs + .ss-query { margin-top: var(--wp--preset--spacing--20); }
+
+/* ---------- Related Programs band ---------- */
+.zoctech-section .ss-programs {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--wp--preset--spacing--24);
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--24);
+	background: linear-gradient(180deg, var(--wp--preset--color--peach), var(--wp--preset--color--sky));
+}
+
+.zoctech-section .ss-programs h2 {
+	margin: var(--wp--custom--eyebrow--gap) 0 0;
+	color: var(--wp--preset--color--ink);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.zoctech-section .ss-programs-links { display: flex; flex-direction: column; gap: var(--wp--preset--spacing--10); }
+
+.zoctech-section .ss-program-link { margin: 0; }
+
+.zoctech-section .ss-program-link a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--20);
+	min-width: var(--wp--custom--size--155);
+	padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--12);
+	border-radius: var(--wp--preset--border-radius--4);
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--ink);
+	font-family: var(--head);
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+}
+
+.zoctech-section .ss-program-link a::after {
+	content: "";
+	flex: none;
+	width: var(--wp--custom--size--22);
+	height: var(--wp--custom--size--22);
+	background: currentcolor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15m-6-7 7 7-7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.zoctech-section .ss-program-link a:is(:hover, :focus-visible) { color: var(--wp--preset--color--navy); box-shadow: var(--wp--preset--shadow--card); }
+
+/* ---------- Case Studies box ---------- */
+.zoctech-section .ss-cases {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) calc(var(--wp--custom--size--260) + var(--wp--preset--spacing--40)); /* design: wide text, a narrow column of cases */
+	align-items: center;
+	gap: var(--wp--preset--spacing--32);
+	margin-top: var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--24) var(--wp--preset--spacing--32);
+	border-radius: var(--wp--preset--border-radius--16);
+	background: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--white);
+}
+
+.zoctech-section .ss-cases h2 {
+	margin: var(--wp--custom--eyebrow--gap) 0 0;
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.zoctech-section .ss-cases-text > p:not(.eyebrow-line) { margin-top: var(--wp--preset--spacing--12); color: var(--wp--preset--color--white); font-size: var(--wp--preset--font-size--medium); }
+
+.zoctech-section .ss-cases-text .wp-block-buttons { margin-top: var(--wp--preset--spacing--20); }
+
+.zoctech-section .ss-case-list { display: flex; flex-direction: column; gap: var(--wp--preset--spacing--18); } /* room for the heads above each row */
+
+/* As in the design: a large cut-out photo on the row's bottom edge, the head rising above the row (.is-cutout); a photo
+   with its own background stays inside the row. */
+.zoctech-section .ss-case {
+	display: grid;
+	grid-template-columns: 32% minmax(0, 1fr);
+	align-items: center;
+	gap: var(--wp--preset--spacing--10);
+	padding-right: var(--wp--preset--spacing--10);
+	color: var(--wp--preset--color--ink);
+}
+
+.zoctech-section .ss-case.is-1 { background: #f1e1ff; } /* token-ok: design pastel */
+
+.zoctech-section .ss-case.is-2 { background: #e5fff3; } /* token-ok: design pastel */
+
+.zoctech-section .ss-case.is-3 { background: #ffedcd; } /* token-ok: design pastel */
+
+.zoctech-section .ss-case-photo { align-self: end; margin: 0 0 0 var(--wp--preset--spacing--10); line-height: 0; }
+
+.zoctech-section .ss-case.is-cutout .ss-case-photo { position: relative; align-self: stretch; }
+
+/* The photo is the row's height plus 12px, standing on its bottom edge: the head always rises above the row. */
+.zoctech-section .ss-case.is-cutout .ss-case-photo img {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: calc(100% + var(--wp--preset--spacing--12));
+	object-fit: cover; /* fills the row's height: a little of the shoulders may go, never the head */
+	object-position: center top;
+}
+
+.zoctech-section .ss-case-photo img { display: block; width: 100%; height: auto; }
+
+.zoctech-section .ss-case-text { padding-block: var(--wp--preset--spacing--10); }
+
+.zoctech-section .ss-case-text p { margin: 0; color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--caption); line-height: 1.35; }
+
+.zoctech-section .ss-case-text .ss-case-name { margin-top: var(--wp--preset--spacing--8); font-family: var(--head); font-weight: 700; }
+
+/* Each alumni card opens the case studies (UI review: "side banner into case study"): the name's link covers the
+   whole card, which lifts on hover. */
+.zoctech-section .ss-case { position: relative; transition: transform var(--wp--custom--motion--fast) ease, box-shadow var(--wp--custom--motion--fast) ease; }
+
+.zoctech-section .ss-case-name a { color: inherit; text-decoration: none; }
+
+.zoctech-section .ss-case-name a::after { content: ""; position: absolute; inset: 0; }
+
+.zoctech-section .ss-case:hover { box-shadow: var(--wp--preset--shadow--card); transform: translateY(calc(-1 * var(--wp--preset--spacing--3))); }
+
+.zoctech-section .ss-case-name a:focus-visible { outline: none; }
+
+.zoctech-section .ss-case:has(a:focus-visible) { outline: var(--wp--custom--size--2) solid var(--wp--preset--color--gold); outline-offset: var(--wp--custom--size--2); }
+
+@media (prefers-reduced-motion: reduce) {
+
+	.zoctech-section .ss-case { transition: none; }
+
+	.zoctech-section .ss-case:hover { transform: none; }
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 900px) {
+
+	.zoctech-section .ss-programs,
+	.zoctech-section .ss-cases { grid-template-columns: minmax(0, 1fr); }
+
+	.zoctech-section .ss-cases { padding: var(--wp--preset--spacing--24); }
+
+	/* One column: the eyebrow centres (base.scss), so its heading, text and button centre with it. */
+	.zoctech-section :is(.ss-programs-text, .ss-cases-text) { text-align: center; }
+
+	.zoctech-section .ss-cases-text .wp-block-buttons { justify-content: center; }
+}

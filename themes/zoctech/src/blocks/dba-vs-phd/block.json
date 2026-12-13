@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/dba-vs-phd",
+	"title": "Zoctech Comparison Table",
+	"category": "zoctech",
+	"icon": "columns",
+	"description": "Header and a DBA vs PhD comparison table with a highlighted DBA column.",
+	"keywords": [
+		"zoctech",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "section vs",
+		"anchor": "dba-vs-phd"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	]
+}

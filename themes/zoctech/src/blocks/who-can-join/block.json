@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/who-can-join",
+	"title": "Zoctech Who Can Join",
+	"category": "zoctech",
+	"icon": "groups",
+	"description": "Accordion (one open at a time, smooth animation) beside a photo.",
+	"keywords": [
+		"zoctech",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "section join",
+		"anchor": "who-can-join"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js",
+	"styles": [
+		{
+			"name": "default",
+			"label": "Lines",
+			"isDefault": true
+		},
+		{
+			"name": "boxed",
+			"label": "Boxed"
+		}
+	]
+}

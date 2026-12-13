@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/offices-map",
+	"title": "Zoctech Offices Map",
+	"category": "zoctech",
+	"icon": "location-alt",
+	"description": "World map of the Zoctech offices: one tab per office, the country highlighted with an arc from Dubai and a card with the address. Edit the office names and addresses in the list.",
+	"keywords": [
+		"zoctech",
+		"section",
+		"map",
+		"offices",
+		"locations"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "section offices-map",
+		"anchor": "offices"
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js"
+}

@@ -1,0 +1,13 @@
+/* MBA category page (its hero uses the "MBA" class): a more compact advisor form and videos
+   without the on-image captions, as in the Figma. Scoped so the other pages keep their own look. Tokens only. */
+$mba: ":is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.hero.is-style-mba)";
+
+#{$mba} .zoctech-section .h-form .zoctech-advisor-form :is(input:not([type="checkbox"]), textarea, select) {
+	padding-block: var(--wp--preset--spacing--10);
+	font-size: var(--wp--preset--font-size--14);
+}
+
+#{$mba} .zoctech-section .zoctech-advisor-form__label { font-size: var(--wp--preset--font-size--14); }
+
+#{$mba} .video-main figcaption,
+#{$mba} .video-item figcaption { display: none; }

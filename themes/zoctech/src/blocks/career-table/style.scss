@@ -1,0 +1,125 @@
+/* Zoctech Career Path Table (zoctech/career-table). Root element: .zoctech-section.career
+   Centred header, then a table: 5 columns (navy header + 5 rows each). The first row shows; "See More" (on the
+   bottom border) opens the rest and becomes "Close" (view.js). Columns share row heights through subgrid, so
+   each row lines up across the table. */
+.zoctech-section.career { padding: 14px 0 24px; }
+
+.zoctech-section.career .sec-head { margin-bottom: var(--wp--preset--spacing--32); } /* room between the intro and the table */
+
+.zoctech-section .career-table {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	grid-template-rows: auto repeat(5, auto);
+	width: 100%; /* the container's width, like every section around it */
+	margin: 0 auto;
+	border: 1px solid #e3a531;
+	border-radius: 10px 10px 16px 16px;
+	overflow: hidden;
+}
+
+.zoctech-section .ct-col {
+	display: grid;
+	grid-row: span 6;
+	grid-template-rows: subgrid;
+	border-left: 1px solid #e3a531;
+}
+
+.zoctech-section .ct-col:first-child { border-left: 0; }
+
+.zoctech-section .ct-col :is(h3, h4) {
+	display: grid;
+	place-items: center;
+	min-height: 102px;
+	padding: 12px 20px;
+	background: var(--navy-band);
+	color: #fff;
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.zoctech-section .ct-col p {
+	display: grid;
+	place-items: center;
+	padding: 24px 18px;
+	border-top: 1px solid #f0d9a8;
+	color: #222;
+	font-size: clamp(0.9375rem, 0.85rem + 0.2vw, 1.0625rem); /* 15px → 17px */
+	font-weight: 400;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.zoctech-section .ct-col p:nth-of-type(odd) { background: #f6f6f6; }
+
+.zoctech-section .ct-col p:first-of-type { border-top: 0; padding-bottom: 52px; } /* room for "See More" when closed */
+
+/* Closed (front end only; the editor shows every row) */
+:where(body:not(.editor-styles-wrapper)) .zoctech-section .career-table:not(.is-open) { grid-template-rows: auto auto; }
+
+:where(body:not(.editor-styles-wrapper)) .zoctech-section .career-table:not(.is-open) .ct-col { grid-row: span 2; }
+
+:where(body:not(.editor-styles-wrapper)) .zoctech-section .career-table:not(.is-open) .ct-col p:nth-of-type(n+2) { display: none; }
+
+.zoctech-section .career-table.is-open .ct-col p:first-of-type { padding-bottom: 24px; }
+
+.zoctech-section .career-table.is-open .ct-col p:last-of-type { padding-bottom: 52px; }
+
+.zoctech-section .career-table.is-open .ct-col p { animation: zoctech-ct-in .3s ease-out; }
+
+@keyframes zoctech-ct-in {
+
+ from { opacity: 0; } }
+
+/* "See More" / "Close" sits on the table's bottom border */
+.zoctech-section .ct-more { position: relative; z-index: 1; justify-content: center; margin-top: -26px; }
+
+.zoctech-section .ct-more .wp-block-button__link { min-width: 180px; }
+
+/* Four-column variant (MBA page): same table, one column fewer. Only above the tablet width, where the
+   2-column and 1-column layouts below take over. */
+@media (min-width: 1001px) {
+
+	.zoctech-section.career.is-four .career-table { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+	.zoctech-section.career.is-four .ct-col :is(h3, h4) { min-height: var(--wp--custom--size--88); font-weight: 400; }
+}
+
+@media (max-width: 1000px) {
+
+	.zoctech-section .career-table { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+
+	.zoctech-section .ct-col { grid-row: auto; grid-template-rows: none; border-left: 0; border-top: 1px solid #e3a531; }
+
+	.zoctech-section .ct-col:nth-child(even) { border-left: 1px solid #e3a531; }
+
+	.zoctech-section .ct-col:nth-child(-n+2) { border-top: 0; }
+
+	:where(body:not(.editor-styles-wrapper)) .zoctech-section .career-table:not(.is-open) { grid-template-rows: none; }
+
+	:where(body:not(.editor-styles-wrapper)) .zoctech-section .career-table:not(.is-open) .ct-col { grid-row: auto; }
+
+	.zoctech-section .ct-col :is(h3, h4) { min-height: 0; padding: 16px; }
+
+	.zoctech-section .ct-col p:first-of-type { padding-bottom: 24px; }
+
+	.zoctech-section .career-table.is-open .ct-col p:last-of-type { padding-bottom: 24px; }
+
+	.zoctech-section .ct-more { margin-top: 16px; }
+}
+
+@media (max-width: 640px) {
+
+	.zoctech-section .career-table { grid-template-columns: 1fr; }
+
+	.zoctech-section .ct-col:nth-child(even) { border-left: 0; }
+
+	.zoctech-section .ct-col:nth-child(2) { border-top: 1px solid #e3a531; }
+}
+
+/* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
+@media (max-width: 640px) {
+
+	.zoctech-section.career { padding: 48px 0; }
+}

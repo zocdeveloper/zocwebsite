@@ -1,0 +1,197 @@
+/* Zoctech Comparison Table (zoctech/dba-vs-phd). Root element: .zoctech-section.vs */
+.zoctech-section.vs { padding: 28px 0 56px; }
+
+.zoctech-section.vs .eyebrow-line { margin-bottom: 15px; }
+
+.zoctech-section.vs .title { margin-bottom: 11px; }
+
+.zoctech-section.vs .sub { max-width: var(--wp--custom--size--916); margin-inline: auto; margin-bottom: 62px; }
+
+.zoctech-section .vs-table {
+	position: relative;
+	margin-top: 0;
+	max-width: 1160px;
+	padding-left: 4px;
+	overflow: visible; /* core's .wp-block-table scrolls (overflow-x: auto), which would clip the DBA card and spark */
+}
+
+.zoctech-section .vs-table table {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 292fr) minmax(0, 454fr) minmax(0, 410fr);
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.zoctech-section .vs-table thead,
+.zoctech-section .vs-table tbody,
+.zoctech-section .vs-table tr {
+	display: contents;
+}
+
+/* Highlighted DBA column card and the little spark above it. */
+.zoctech-section .vs-table table::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: -14px;
+	left: calc(100% * 292 / 1156);
+	width: calc(100% * 454 / 1156);
+	border: 1px solid var(--gold);
+	border-radius: 22px;
+	background: linear-gradient(135deg, #f6f6fd, #fff 50%, #fdf6ec);
+}
+
+.zoctech-section .vs-table table::after {
+	content: "";
+	position: absolute;
+	top: calc(-1 * var(--wp--preset--spacing--24)); /* on the card's top-right corner, clear of the intro text (UI review) */
+	left: calc(100% * 746 / 1156 - var(--wp--preset--spacing--14));
+	z-index: 2;
+	width: var(--wp--custom--size--26);
+	height: var(--wp--custom--size--33);
+	background: url(../../../images/zoctech/spark.png) center / contain no-repeat;
+}
+
+.zoctech-section .vs-table th,
+.zoctech-section .vs-table td {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--16);
+	min-height: var(--wp--custom--size--72);
+	padding: var(--wp--preset--spacing--16) 0;
+	border: 0;
+	font-size: var(--wp--preset--font-size--normal); /* 16px, was 18px (UI review) */
+	line-height: 1.5;
+	color: var(--text-navy);
+	text-align: left;
+	font-weight: 400;
+	background: none;
+}
+
+.zoctech-section .vs-table th {
+	min-height: 0;
+	padding: 14px 0 12px;
+	justify-content: center;
+	font-size: clamp(1.875rem, 1.6769rem + 0.8451vw, 2.4375rem);
+	font-weight: 600;
+	line-height: 1.2;
+	color: #000;
+	font-family: var(--head);
+}
+
+/* Beats the theme's `table thead:first-child tr:first-child th { border-block-start }` */
+.zoctech-section .vs-table thead tr:first-child th { border-block-start: 0; }
+
+.zoctech-section .vs-table th:first-child { visibility: hidden; }
+
+.zoctech-section .vs-table th:nth-child(2) { color: var(--gold); }
+
+.zoctech-section .vs-table td:nth-child(1) {
+	color: #000;
+	font-weight: 600;
+	gap: var(--wp--preset--spacing--16);
+	border-bottom: 1px solid var(--line);
+}
+
+.zoctech-section .vs-table td:nth-child(2) { padding-inline: var(--wp--preset--spacing--22) var(--wp--preset--spacing--18); } /* centred like the label and the PhD answer, so each row reads straight across (UI review) */
+
+.zoctech-section .vs-table td:nth-child(3) { padding-left: 24px; border-bottom: 1px solid var(--line); }
+
+.zoctech-section .vs-table tbody tr:last-child td { border-bottom: 0; }
+
+.zoctech-section .vs-table td::before {
+	content: "";
+	flex-shrink: 0;
+	background: center / contain no-repeat;
+}
+
+.zoctech-section .vs-table td:nth-child(1)::before { width: 24px; height: 26px; }
+
+.zoctech-section .vs-table td:nth-child(2)::before {
+	width: 22px;
+	height: 22px;
+	background-image: url(../../../images/zoctech/tick-green.svg);
+}
+
+.zoctech-section .vs-table td:nth-child(3)::before {
+	width: 22px;
+	height: 22px;
+	background-image: url(../../../images/zoctech/tick-grey.svg);
+}
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+1) td:first-child::before { background-image: url(../../../images/zoctech/vs-focus.png); }
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+2) td:first-child::before { background-image: url(../../../images/zoctech/vs-time.png); }
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+3) td:first-child::before { background-image: url(../../../images/zoctech/vs-outcome.png); }
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+4) td:first-child::before { background-image: url(../../../images/zoctech/vs-dissertation.png); }
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+5) td:first-child::before { background-image: url(../../../images/zoctech/vs-credibility.png); }
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+6) td:first-child::before { background-image: url(../../../images/zoctech/vs-flexibility.png); }
+
+.zoctech-section .vs-table tbody tr:nth-child(7n+7) td:first-child::before { background-image: url(../../../images/zoctech/vs-visibility.png); }
+
+@media (max-width: 782px) {
+
+	.zoctech-section .vs-table { margin-top: 20px; padding-left: 0; }
+
+	.zoctech-section .vs-table table { grid-template-columns: 1fr 1fr; column-gap: 10px; }
+
+	.zoctech-section .vs-table table::before,
+	.zoctech-section .vs-table table::after,
+	.zoctech-section .vs-table th:first-child {
+		display: none;
+	}
+
+	.zoctech-section .vs-table th { font-size: 1.5rem; padding: 0 0 6px; }
+
+	.zoctech-section .vs-table td {
+		font-size: 0.9062rem;
+		gap: 8px;
+		min-height: 0;
+	}
+
+	.zoctech-section .vs-table td:nth-child(1) {
+		grid-column: 1 / -1;
+		padding: 18px 0 8px;
+		border-bottom: 0;
+		border-top: 1px solid var(--line);
+		gap: 12px;
+	}
+
+	.zoctech-section .vs-table td:nth-child(2),
+	.zoctech-section .vs-table td:nth-child(3) {
+		padding: 10px;
+		border-bottom: 0;
+		border-radius: 10px;
+		align-items: flex-start;
+	}
+
+	.zoctech-section .vs-table td:nth-child(2) { background: #fdf6ec; border: 1px solid #f0d9ae; }
+
+	.zoctech-section .vs-table td:nth-child(3) { background: #f6f6f6; }
+
+	.zoctech-section .vs-table td:nth-child(2)::before,
+	.zoctech-section .vs-table td:nth-child(3)::before {
+		width: 18px;
+		height: 18px;
+		margin-top: 2px;
+	}
+}
+
+/* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
+@media (max-width: 640px) {
+
+	.zoctech-section.vs { padding: 48px 0; }
+}
+
+/* Phones: the comparison is left out (UI review), and so is its sub-navigation link */
+@media (max-width: 640px) {
+
+	.zoctech-section.vs { display: none; }
+}

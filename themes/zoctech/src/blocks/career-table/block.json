@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/career-table",
+	"title": "Zoctech Career Path Table",
+	"category": "zoctech",
+	"icon": "editor-table",
+	"description": "Our USP's table: 5 columns × 5 rows. The first row shows; See More / Close opens the rest. Keep five entries per column.",
+	"keywords": [
+		"zoctech",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [
+			"full"
+		]
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "section career",
+		"anchor": ""
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	],
+	"viewScript": "file:./view.js"
+}

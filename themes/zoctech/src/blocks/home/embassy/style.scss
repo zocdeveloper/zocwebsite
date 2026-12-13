@@ -1,0 +1,136 @@
+/* Zoctech Recognition Logos (zoctech/embassy). Root element: .zoctech-section.embassy
+   Figma: centred header, then 6 emblems (about 128px tall) with captions, 180px apart. */
+.zoctech-section.embassy { padding: 26px 0 31px; }
+
+.zoctech-section.embassy .sub { margin-bottom: 15px; }
+
+.zoctech-section .emblem-row {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 0;
+	max-width: 1080px;
+	margin: 0 auto;
+}
+
+.zoctech-section .emblem { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.zoctech-section .emblem img { width: auto; height: 140px; max-width: 150px; object-fit: contain; }
+
+.zoctech-section .emblem figcaption {
+	margin: 0;
+	color: #222;
+	font-family: var(--ui);
+	font-size: 0.7812rem;
+	font-weight: 600;
+	text-align: center;
+}
+
+@media (max-width: 1100px) {
+
+	.zoctech-section .emblem-row { grid-template-columns: repeat(3, 1fr); row-gap: 24px; }
+}
+
+@media (max-width: 640px) {
+
+	.zoctech-section .emblem-row { grid-template-columns: repeat(2, 1fr); }
+
+	.zoctech-section .emblem img { height: 100px; }
+}
+
+/* Style "Logos" (block style, e.g. "Our Alumni at Top Organizations" on the DBA Course Page): company logos without
+   captions, in one centred row that wraps on smaller screens. */
+.zoctech-section.embassy.is-style-logos .sub { margin-bottom: 30px; }
+
+.zoctech-section.embassy.is-style-logos .emblem-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 24px 72px;
+	max-width: 1000px;
+}
+
+.zoctech-section.embassy.is-style-logos .emblem img { height: auto; max-height: 86px; max-width: 190px; }
+
+.zoctech-section.embassy.is-style-logos .emblem figcaption { display: none; }
+
+@media (max-width: 640px) {
+
+	.zoctech-section.embassy.is-style-logos .emblem-row { gap: 20px 36px; }
+
+	.zoctech-section.embassy.is-style-logos .emblem img { max-height: 56px; max-width: 120px; }
+}
+
+/* ---------- Style "Home" (block style, the Home page), three uses (Home page, 1440 frame):
+   accreditation logos (.is-accred, 128px logos 100px apart), embassy emblems (80px emblems 80px apart) and the alumni employer
+   logos (.is-employers, two rows of 102 x 52 logo tiles that glide sideways). ---------- */
+.zoctech-section.embassy.is-style-home { padding: 20px 0 50px; border-top: 0; }
+
+.zoctech-section.embassy.is-style-home .sec-head .sub { max-width: 941px; margin-bottom: 0; }
+
+.zoctech-section.embassy.is-style-home .emblem-row {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-between;
+	align-items: center;
+	width: min(1040px, 100% - 40px);
+	max-width: none;
+	margin: 20px auto 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.zoctech-section.embassy.is-style-home .emblem-row::-webkit-scrollbar { display: none; }
+
+.zoctech-section.embassy.is-style-home .emblem { flex: 0 0 auto; }
+
+.zoctech-section.embassy.is-style-home .emblem img { width: 80px; height: auto; max-width: none; max-height: 91px; object-fit: contain; }
+
+.zoctech-section.embassy.is-style-home .emblem figcaption { display: none; }
+
+.zoctech-section.embassy.is-style-home.is-accred { padding: 30px 0; }
+
+.zoctech-section.embassy.is-style-home.is-accred .emblem-row { height: 83px; }
+
+.zoctech-section.embassy.is-style-home.is-accred .emblem img { width: 128px; max-height: 77px; }
+
+.zoctech-section.embassy.is-style-home.is-accred .wp-block-buttons { justify-content: center; margin-top: 20px; }
+
+.zoctech-section.embassy.is-style-home.is-employers { padding: 20px 0 30px; }
+
+.zoctech-section.embassy.is-style-home.is-employers .sec-head .sub { margin-top: var(--wp--preset--spacing--8); } /* the shared header rhythm (UI review) */
+
+.zoctech-section.embassy.is-style-home.is-employers .emblem-row { justify-content: flex-start; gap: 15px; margin-top: 0; }
+
+.zoctech-section.embassy.is-style-home.is-employers .emblem-row { padding: 3px 0; }
+
+.zoctech-section.embassy.is-style-home.is-employers .sec-head + .emblem-row { margin-top: 0; } /* the header's own 32px is the gap */
+
+.zoctech-section.embassy.is-style-home.is-employers .emblem-row + .emblem-row { margin-top: 24px; }
+
+.zoctech-section.embassy.is-style-home.is-employers .emblem img { width: 102px; height: 52px; border: 1px solid #ececec; border-radius: 8px; object-fit: contain; background: #fff; }
+
+.zoctech-section.embassy.is-style-home.is-employers .emblem-row.is-marquee { gap: 15px; }
+
+@media (max-width: 1100px) {
+
+	.zoctech-section.embassy.is-style-home .emblem-row { display: flex; }
+}
+
+/* Phones: every .section gets the same vertical rhythm (overrides the padding above). */
+@media (max-width: 640px) {
+
+	.zoctech-section.embassy { padding: 48px 0; }
+
+	.zoctech-section.embassy.is-style-home { padding: 32px 0; }
+}
+
+/* Embassy emblems with captions (Home page "Internationally Validated" row): six emblems, bold name under each. */
+.zoctech-section.embassy.is-style-home.is-embassy .sec-head .sub { max-width: var(--wp--custom--size--1012); font-size: var(--wp--preset--font-size--small); }
+
+/* The gap keeps the captions apart when the row is narrower than the six emblems (phones, where it scrolls). */
+.zoctech-section.embassy.is-style-home.is-embassy .emblem-row { gap: var(--wp--preset--spacing--24); width: min(var(--wp--custom--size--916), 100% - var(--wp--preset--spacing--40)); }
+
+.zoctech-section.embassy.is-style-home.is-embassy .emblem img { width: auto; height: var(--wp--custom--size--102); max-height: none; }
+
+.zoctech-section.embassy.is-style-home.is-embassy .emblem figcaption { display: block; font-size: var(--wp--preset--font-size--caption); font-weight: 700; }

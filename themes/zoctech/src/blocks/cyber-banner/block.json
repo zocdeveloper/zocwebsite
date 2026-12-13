@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zoctech/cyber-banner",
+	"title": "Zoctech CTA Banner with Avatars",
+	"category": "zoctech",
+	"icon": "megaphone",
+	"description": "Blue rounded card: heading, two buttons and floating avatars.",
+	"keywords": [
+		"zoctech",
+		"section"
+	],
+	"version": "1.0.0",
+	"textdomain": "zoctech",
+	"supports": {
+		"anchor": true,
+		"html": false
+	},
+	"zoctech": {
+		"tagName": "section",
+		"className": "cyber",
+		"anchor": ""
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"zoctech-base",
+		"file:./style-index.css"
+	]
+}
