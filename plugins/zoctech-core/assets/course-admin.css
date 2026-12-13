@@ -1,0 +1,134 @@
+/* Course page box. */
+.zoc-cf__tools {
+	margin: 0 0 8px;
+	text-align: right;
+}
+
+.zoc-cf__section {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	margin-bottom: 8px;
+	background: #fff;
+}
+
+.zoc-cf__section > summary {
+	padding: 10px 14px;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+	background: #f6f7f7;
+}
+
+.zoc-cf__section[open] > summary {
+	border-bottom: 1px solid #dcdcde;
+}
+
+.zoc-cf__body {
+	padding: 12px 14px 4px;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 16px;
+}
+
+.zoc-cf__body > .description,
+.zoc-cf__body > .zoc-cf__field--textarea,
+.zoc-cf__body > .zoc-cf__field--list,
+.zoc-cf__body > .zoc-cf__field--image,
+.zoc-cf__body > .zoc-cf__repeater {
+	grid-column: 1 / -1;
+}
+
+.zoc-cf__field {
+	margin-bottom: 12px;
+}
+
+.zoc-cf__field > label,
+.zoc-cf__repeater-label {
+	display: block;
+	font-weight: 600;
+	margin: 0 0 4px;
+}
+
+.zoc-cf__image {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.zoc-cf__image img {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	background: #f0f0f1;
+	border-radius: 3px;
+	flex: none;
+}
+
+.zoc-cf__image .button {
+	flex: none;
+}
+
+.zoc-cf__repeater {
+	margin-bottom: 14px;
+}
+
+.zoc-cf__rows {
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+	counter-reset: zoc-row;
+}
+
+.zoc-cf__row {
+	display: flex;
+	gap: 8px;
+	padding: 10px 10px 0 34px;
+	margin: 0 0 6px;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	background: #fbfbfc;
+	position: relative;
+	counter-increment: zoc-row;
+}
+
+.zoc-cf__row::before {
+	content: counter(zoc-row);
+	position: absolute;
+	left: 10px;
+	top: 12px;
+	color: #787c82;
+	font-weight: 600;
+}
+
+.zoc-cf__row-fields {
+	flex: 1;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 0 10px;
+	min-width: 0;
+}
+
+.zoc-cf__row-fields > .zoc-cf__field--textarea,
+.zoc-cf__row-fields > .zoc-cf__field--image {
+	grid-column: 1 / -1;
+}
+
+.zoc-cf__row-tools {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding-bottom: 10px;
+}
+
+.zoc-cf__row-tools .button-link {
+	font-size: 15px;
+	line-height: 1;
+	padding: 3px 5px;
+	text-decoration: none;
+}
+
+@media (max-width: 782px) {
+	.zoc-cf__body {
+		grid-template-columns: 1fr;
+	}
+}
