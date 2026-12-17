@@ -811,6 +811,18 @@ $zoc-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
 
 	@media (max-width: #{$bp-phone - 1}) {
 
+		// The address may break on small phones instead of pushing the page sideways.
+		.zoc-footer__c--mail {
+			min-width: 0;
+			font-size: var(--wp--custom--zp--fs-17);
+			overflow-wrap: anywhere;
+
+			.zoc-footer__c-ico {
+				flex: none;
+				width: var(--wp--custom--size--56);
+			}
+		}
+
 		.zoc-footer__top {
 			grid-template-columns: minmax(0, 1fr);
 		}

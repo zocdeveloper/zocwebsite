@@ -136,7 +136,8 @@ class CoursePage implements Registrable {
 			]
 		);
 
-		$names = array_map( static fn ( int $id ): string => get_the_title( $id ), $ids );
+		// Untitled courses would show as blank options.
+		$names = array_values( array_filter( array_map( static fn ( int $id ): string => trim( wp_strip_all_tags( get_the_title( $id ) ) ), $ids ) ) );
 
 		return [] === $names ? CourseSample::course_names() : $names;
 	}

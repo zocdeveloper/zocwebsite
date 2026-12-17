@@ -2,6 +2,32 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.126 - 2026-12-17
+
+### Fixed
+
+- Course pages: Blogs on "auto" fell back to nothing on a site with no published posts, so the section disappeared; it now shows the posts typed in the box.
+- Course pages: the enquiry form's course list skips untitled courses (they showed as blank options).
+
+## 1.1.125 - 2026-12-17
+
+### Added
+
+- Course pages: two new sections before the blogs, from the IMET design. **About us**: heading and text, then a blue box with a ticked list beside "Our key highlights are:" (on a blue line) and a button. **Course framework** ("What is the PMP Framework ?"): a card beside a slowly turning dashed ring with an icon per card around "18+ Years" and the ZOC Learnings logo; pointing at, focusing or tapping an icon shows its card (fade in), the cards step every 4 seconds until someone interacts (not with reduced motion), and the icons are a keyboard tab list (`src/js/frontend/course-framework.js`, loaded only on pages with the section). New zoctech-core fields for both, sample content for new courses, eight ring icons to pick from.
+- Course pages, Latest blogs: posts are picked automatically by default ("Posts shown: Related posts"): the newest posts tagged or filed under the topic field (empty: the first word of the course name, so "PMP" on the PMP course), then posts that mention it, then the latest posts. "The posts listed below" keeps the hand-picked rows.
+- Course pages: rich text in the course fields. The larger text boxes (intro, subheadings, feature, benefit and term texts, quotes, FAQ answers, Learn-more tab headings…) have a small editor in the Course page box (zoctech-core): Bold, Italic, Link, Remove link, Line break (Enter also adds one) and an HTML view; pasted text loses its formatting, and rows added later get the editor too. The plugin saves only `<strong>`, `<em>`, `<a href>` and `<br>` (new field type `rich`, `Fields::clean_rich()`; links that open a new tab get `rel="noopener"`), and `CourseSections` prints those fields through the same list instead of escaping them, turning plain line breaks in older values and the sample into `<br>`. Image descriptions (alt text) stay plain.
+- Course pages, Learn-more tabs: Who should do, Exam Info and Student Take Away are cards in the "Who Should Join" design: heading centred on top, items in two columns (one on tablets and phones) with green round checks. A line written "Title – text" or "Title: text" prints the title in bold.
+
+### Changed
+
+- Course pages: one spacing rhythm for every section (the "Spacing" block at the end of `_zoc-page.scss`). Each section has 60px above and below (40px on phones; it was anything from 13 to 53px above and 0 to 70px below, with two extra 70px margins), the eyebrow sits 8px over the heading, the subheading 10px under it, and the content starts 30px below the heading block (24px on phones; it was 0–38px). The hero, the tab bar and the fee banner keep their own layout (the banner has 30px above and below). The Testimonials' bottom rule is gone, so no double line before About us.
+- Course pages: type matched to zoctech.com. Every section heading is Montserrat 33px/700 (26px on phones; it was anything from 22 to 48px at weights 500–700, some in Figtree), every section description Figtree 18px/500 with 30px lines, body text Figtree 16px/500 with 24px lines, card headings (eligibility items, benefit cards, snapshot panels, trends and job roles) Figtree 20px/700, FAQ answers Figtree 20px/500 (were 22px), eyebrows 18px (were 22px), and the hero title Figtree 40px/700 with a Figtree 18px/500 lead. The scale is four mixins at the top of `_zoc-page.scss` (`zoc-type-h2`, `zoc-type-sub`, `zoc-type-body`, `zoc-type-card-head`), so a section added later picks it up with one line. The fee banner keeps its larger display type.
+
+### Fixed
+
+- Course pages, responsive audit (320 to 1920px): no sideways scroll at any width. At 1280–1365px the Eligibility row's 31px nudge pushed its photo off screen (now from 1366px up only); on small phones the framework ring scales with its column (container units instead of a fixed 288px), the "5000+ Leaders Supported" pill wraps onto two lines instead of being cut, the fee banner's "Check Your Eligibility" button takes the full width and grows instead of clipping, and skill pills wrap. FAQ questions no longer run 10px past their box (the plus icon's negative margin). Site footer: the email address may break on phones (it pushed every page 16px sideways at 320px).
+- Course pages, touch and loading: the enquiry consent box is 20px (was 14px), the testimonials' LinkedIn link and "View More" have a 44px tap area (were 12px and 22px), and the eligibility, statistic, skill and LinkedIn images load lazily (they are below the fold).
+
 ## 1.1.124 - 2026-12-12
 
 ### Added

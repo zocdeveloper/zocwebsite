@@ -32,8 +32,9 @@ Then:
 | What you see in the box              | How to fill it                                                                                     |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | One-line box                         | Plain text. HTML tags are removed.                                                                 |
-| Larger box                           | Plain text. Line breaks are kept, but only the Learn-more tab headings show them on the page.      |
-| "one per line" box                   | A list: each line is one item, and empty lines are ignored.                                        |
+| Larger box with a toolbar           | Rich text: **B** bold, *I* italic, 🔗 link (an address, `/page/` or `#section`), remove link, ↵ line break (or press Enter). Pasted text loses its formatting. `</>` shows the HTML. Only bold, italic, links and line breaks are kept. |
+| Larger box without a toolbar         | Plain text, used for image descriptions (alt text).                                                |
+| "one per line" box                   | A list: each line is one item, and empty lines are ignored. In the Learn-more tabs (Who should do, Exam Info, Take away), write `Title – text` or `Title: text` and the title shows in bold. |
 | Link box                             | `/page/` (on this site), `#enquire` (jump on the page) or a full `https://…` address.              |
 | Image (thumbnail + **Choose image**) | Click **Choose image** and pick or upload in the Media Library, or paste an image address.         |
 | Numbered rows with ↑ ↓ ✕             | Repeating items: **+ Add row** adds one at the bottom, ↑ ↓ reorder, ✕ removes (gone after Update). |
@@ -74,8 +75,10 @@ their "description (alt text)" field with the numbers, so screen readers and sea
 | Career impact snapshot    | Charts, three stats, trend chart, top job roles              | Legend: up to 5 lines; job roles: up to 7 (the bar widths are styled for 7) |
 | Learn more tabs           | Four tabs: skills, who should do, exam info, take-away       | A tab with an empty list is not shown                                       |
 | Testimonials              | Quote cards                                                  | LinkedIn link is optional                                                   |
-| Latest blogs              | Three coloured blog cards                                    | Empty list: the three latest posts                                          |
-| FAQs                      | "Other FAQs" links and the questions                         | Answers are plain text                                                      |
+| About us                  | Heading, text, blue box: ticked list, highlights, button     | Highlights hang on a blue line                                              |
+| Course framework          | A card beside a ring of icons around "18+ Years" and the logo | One icon per card; pointing at or tapping an icon shows its card, and the cards step every 4 seconds until someone interacts. Points: one per line |
+| Latest blogs              | Three coloured blog cards                                    | "Related posts" (default): posts tagged or filed under the topic (empty: the first word of the course name, e.g. PMP), then posts that mention it, then the latest. "The posts listed below" uses the rows |
+| FAQs                      | "Other FAQs" links and the questions                         | Answers take bold, links and line breaks                                     |
 
 ## What hides a section
 
@@ -91,6 +94,8 @@ Empty these to remove a section from one course (the tab bar then drops its tab)
 | Career snapshot  | Heading **and** Stats rows                               |
 | Learn more       | All four lists                                           |
 | Testimonials     | Testimonials rows                                        |
+| About us         | Heading, ticked list **and** highlights                  |
+| Course framework | Cards rows                                               |
 | Latest blogs     | Heading **and** Posts rows, or no blog posts on the site |
 | FAQs             | Questions rows                                           |
 

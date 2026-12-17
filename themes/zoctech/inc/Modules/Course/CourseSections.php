@@ -36,6 +36,36 @@ final class CourseSections {
 	];
 
 	/**
+	 * Framework ring icons: 24px stroke icons drawn in currentColor (key => SVG body).
+	 */
+	private const ICONS = [
+		'cap'       => '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+		'chart'     => '<path d="M3 3v18h18"/><path d="M7 17v-4M11 17v-7"/><circle cx="16.5" cy="8.5" r="3.5"/><path d="m21 13-2-2"/>',
+		'mic'       => '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
+		'check'     => '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+		'coin'      => '<circle cx="14" cy="12" r="8"/><path d="M16.5 9.2c-.6-.7-1.5-1-2.5-1-1.4 0-2.5.7-2.5 1.8 0 2.4 5 1.2 5 3.6 0 1.1-1.1 1.8-2.5 1.8-1 0-2-.4-2.6-1.1M14 6.5v1.7M14 15.8v1.7M1 9h3M1 12h2M1 15h3"/>',
+		'megaphone' => '<path d="m3 11 15-6v14L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+		'people'    => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/>',
+		'target'    => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+	];
+
+	/**
+	 * Tags a rich text field may print (the plugin's Fields::RICH_TAGS): bold, italic, links and line breaks.
+	 */
+	private const RICH_TAGS = [
+		'strong' => [],
+		'b'      => [],
+		'em'     => [],
+		'i'      => [],
+		'br'     => [],
+		'a'      => [
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+		],
+	];
+
+	/**
 	 * Course data.
 	 *
 	 * @var array<string, array<string, mixed>>
@@ -73,6 +103,8 @@ final class CourseSections {
 			[ 'section', '', 'zoc-snap', $this->snapshot() ],
 			[ 'section', '', 'zoc-learn', $this->learn() ],
 			[ 'section', 'testimonials', 'zoc-testi', $this->testimonials() ],
+			[ 'section', 'about', 'zoc-about', $this->about() ],
+			[ 'section', 'framework', 'zoc-fw', $this->framework() ],
 			[ 'section', '', 'zoc-blogs', $this->blogs() ],
 			[ 'section', 'faq', 'zoc-faq', $this->faq() ],
 		];
@@ -256,7 +288,7 @@ final class CourseSections {
 			$items = '';
 			foreach ( $this->rows( $o, 'features' ) as $f ) {
 				$label  = $this->s( $f, 'label' ) ? '<strong>' . esc_html( $f['label'] ) . '</strong> ' : '';
-				$items .= "\t<li>" . ( $this->s( $f, 'icon' ) ? $this->img( $f['icon'], '', 28, 28, '', '', false ) : '' ) . '<p>' . $label . esc_html( $this->s( $f, 'text' ) ) . "</p></li>\n";
+				$items .= "\t<li>" . ( $this->s( $f, 'icon' ) ? $this->img( $f['icon'], '', 28, 28, '', '', false ) : '' ) . '<p>' . $label . $this->rich( $this->s( $f, 'text' ) ) . "</p></li>\n";
 			}
 			$main .= '' !== $items ? '<ul class="zoc-features">' . "\n" . $items . "</ul>\n" : '';
 		}
@@ -333,7 +365,7 @@ final class CourseSections {
 
 		$acc = '';
 		foreach ( $items as $i => $item ) {
-			$acc .= '<details class="zoc-acc" name="zoc-elig"' . ( 0 === $i ? ' open' : '' ) . '><summary>' . ( $this->s( $item, 'icon' ) ? $this->img( $item['icon'], '', 30, 30, '', '', false ) : '' ) . esc_html( $this->s( $item, 'title' ) ) . '</summary>' . $this->p( '', $this->s( $item, 'text' ) ) . "</details>\n";
+			$acc .= '<details class="zoc-acc" name="zoc-elig"' . ( 0 === $i ? ' open' : '' ) . '><summary>' . ( $this->s( $item, 'icon' ) ? $this->img( $item['icon'], '', 30, 30 ) : '' ) . esc_html( $this->s( $item, 'title' ) ) . '</summary>' . $this->p( '', $this->s( $item, 'text' ) ) . "</details>\n";
 		}
 
 		return '<div class="zoc-elig__inner">' . "\n"
@@ -461,7 +493,7 @@ final class CourseSections {
 		$stats = '';
 		foreach ( $this->rows( $s, 'stats' ) as $st ) {
 			$colour = in_array( $this->s( $st, 'colour' ), [ 'green', 'gold', 'purple' ], true ) ? $st['colour'] : 'green';
-			$stats .= "\t<li>" . ( $this->s( $st, 'icon' ) ? $this->img( $st['icon'], '', 73, 73, '', '', false ) : '' ) . '<p><strong class="zoc-stats__n zoc-stats__n--' . $colour . '">' . esc_html( $this->s( $st, 'value' ) ) . '</strong> ' . esc_html( $this->s( $st, 'label' ) ) . "</p></li>\n";
+			$stats .= "\t<li>" . ( $this->s( $st, 'icon' ) ? $this->img( $st['icon'], '', 73, 73 ) : '' ) . '<p><strong class="zoc-stats__n zoc-stats__n--' . $colour . '">' . esc_html( $this->s( $st, 'value' ) ) . '</strong> ' . esc_html( $this->s( $st, 'label' ) ) . "</p></li>\n";
 		}
 		$html .= '' !== $stats ? '<ul class="zoc-stats">' . "\n" . $stats . "</ul>\n" : '';
 
@@ -497,7 +529,7 @@ final class CourseSections {
 
 		$skills = '';
 		foreach ( $this->rows( $l, 'skills' ) as $sk ) {
-			$skills .= "\t<li>" . ( $this->s( $sk, 'icon' ) ? $this->img( $sk['icon'], '', 28, 28, '', '', false ) : '' ) . esc_html( $this->s( $sk, 'text' ) ) . "</li>\n";
+			$skills .= "\t<li>" . ( $this->s( $sk, 'icon' ) ? $this->img( $sk['icon'], '', 28, 28 ) : '' ) . esc_html( $this->s( $sk, 'text' ) ) . "</li>\n";
 		}
 		if ( '' !== $skills ) {
 			$panels[1] = [ $this->s( $l, 'skills_tab' ), $this->s( $l, 'skills_head' ), '<ul class="zoc-skills">' . "\n" . $skills . "</ul>\n" ];
@@ -510,7 +542,11 @@ final class CourseSections {
 		] as $n => $key ) {
 			$items = $this->list( $l, $key );
 			if ( [] !== $items ) {
-				$panels[ $n ] = [ $this->s( $l, $key . '_tab' ), $this->s( $l, $key . '_head' ), $this->ul( 'zoc-learn__list', $items ) ];
+				$list = '';
+				foreach ( $items as $item ) {
+					$list .= "\t<li>" . $this->titled( $item ) . "</li>\n";
+				}
+				$panels[ $n ] = [ $this->s( $l, $key . '_tab' ), $this->s( $l, $key . '_head' ), '<ul class="zoc-learn__list">' . "\n" . $list . "</ul>\n" ];
 			}
 		}
 
@@ -524,8 +560,8 @@ final class CourseSections {
 
 		foreach ( $panels as $n => [ $tab, $head, $content ] ) {
 			$tabs .= '<input type="radio" name="zoc-learn" id="zl-' . $n . '"' . ( $first ? ' checked' : '' ) . '><label for="zl-' . $n . '">' . esc_html( $tab ) . "</label>\n";
-			$body .= '<div class="zoc-learn__panel zoc-learn__panel--' . $n . '">' . "\n"
-				. ( '' !== $head ? '<h3 class="zoc-learn__head">' . nl2br( esc_html( $head ), false ) . "</h3>\n" : '' )
+			$body .= '<div class="zoc-learn__panel zoc-learn__panel--' . $n . ( 1 === $n ? '' : ' zoc-learn__panel--card' ) . '">' . "\n"
+				. ( '' !== $head ? '<h3 class="zoc-learn__head">' . $this->rich( $head ) . "</h3>\n" : '' )
 				. $content . "</div>\n";
 			$first = false;
 		}
@@ -549,7 +585,7 @@ final class CourseSections {
 
 		$grid = '';
 		foreach ( $items as $q ) {
-			$linkedin = $this->s( $q, 'linkedin' ) ? '<a href="' . esc_url( $q['linkedin'] ) . '" rel="noopener">' . $this->img( $this->theme_img( 'li-word.webp' ), 'LinkedIn profile', 74, 24, '', '', false ) . '</a>' : '';
+			$linkedin = $this->s( $q, 'linkedin' ) ? '<a href="' . esc_url( $q['linkedin'] ) . '" rel="noopener">' . $this->img( $this->theme_img( 'li-word.webp' ), 'LinkedIn profile', 74, 24 ) . '</a>' : '';
 			$grid    .= '<figure class="zoc-quote">' . "\n"
 				. '<blockquote>' . $this->p( '', $this->s( $q, 'quote' ) ) . "</blockquote>\n"
 				. '<figcaption><span><strong>' . esc_html( $this->s( $q, 'name' ) ) . '</strong> ' . esc_html( $this->s( $q, 'role' ) ) . '</span>' . $linkedin . "</figcaption>\n"
@@ -576,19 +612,18 @@ final class CourseSections {
 
 		$colours = [ 'green', 'purple', 'orange' ];
 
-		if ( [] === $posts ) {
-			foreach ( get_posts(
-				[
-					'numberposts'   => 3,
-					'no_found_rows' => true,
-				] 
-			) as $i => $post ) {
-				$posts[] = [
+		// Auto (the default): the site's own posts about the course. When the site has none yet, the posts typed in
+		// the box are shown instead, so the section never disappears on a site without a blog.
+		if ( 'manual' !== $this->s( $b, 'source' ) || [] === $posts ) {
+			$auto = [];
+			foreach ( $this->related_posts( $this->s( $b, 'topic' ) ) as $i => $post ) {
+				$auto[] = [
 					'title'  => get_the_title( $post ),
 					'url'    => (string) get_permalink( $post ),
 					'colour' => $colours[ $i % 3 ],
 				];
 			}
+			$posts = [] !== $auto ? $auto : $posts;
 		}
 
 		if ( [] === $posts ) {
@@ -605,6 +640,157 @@ final class CourseSections {
 			. $this->h( 2, 'zoc-h2 zoc-h2--xl zoc-center', $this->s( $b, 'title' ) )
 			. $this->p( 'zoc-sub zoc-center', $this->s( $b, 'subtitle' ) )
 			. '<ul class="zoc-blogs__list">' . "\n" . $items . "</ul>\n";
+	}
+
+	/**
+	 * Three blog posts about the course: the newest tagged or filed under the topic, then the newest that mention it,
+	 * then the latest posts. The topic is the field's value, or the first word of the course name ("PMP").
+	 *
+	 * @param string $topic Tag, category or word.
+	 *
+	 * @return array<int, \WP_Post>
+	 */
+	private function related_posts( string $topic ): array {
+		$want  = 3;
+		$found = [];
+
+		if ( '' === $topic ) {
+			$topic = (string) strtok( trim( wp_strip_all_tags( (string) ( $this->context['title'] ?? '' ) ) ), ' ' );
+		}
+
+		$add = static function ( array $args ) use ( &$found, $want ): void {
+			if ( count( $found ) >= $want ) {
+				return;
+			}
+
+			// Enough to fill the gap even when the posts already found come back again.
+			$posts = get_posts(
+				$args + [
+					'numberposts'      => $want,
+					'no_found_rows'    => true,
+					'suppress_filters' => false,
+				]
+			);
+
+			foreach ( $posts as $post ) {
+				if ( count( $found ) < $want ) {
+					$found[ $post->ID ] = $post;
+				}
+			}
+		};
+
+		if ( '' !== $topic ) {
+			$slug = sanitize_title( $topic );
+
+			$add(
+				[
+					'tax_query' => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- three posts, once per page view.
+						'relation' => 'OR',
+						[
+							'taxonomy' => 'post_tag',
+							'field'    => 'slug',
+							'terms'    => $slug,
+						],
+						[
+							'taxonomy' => 'category',
+							'field'    => 'slug',
+							'terms'    => $slug,
+						],
+					],
+				]
+			);
+			$add( [ 's' => $topic ] );
+		}
+
+		$add( [] );
+
+		return array_values( $found );
+	}
+
+	/**
+	 * About us: heading and text, then a blue box with a ticked list beside the highlights and a button.
+	 */
+	private function about(): string {
+		$a          = $this->d['about'] ?? [];
+		$ticks      = $this->list( $a, 'ticks' );
+		$highlights = $this->list( $a, 'highlights' );
+
+		if ( ! $this->s( $a, 'title' ) && [] === $ticks && [] === $highlights ) {
+			return '';
+		}
+
+		$side = ( $this->s( $a, 'highlights_title' ) ? '<p class="zoc-about__key-title">' . esc_html( $a['highlights_title'] ) . "</p>\n" : '' )
+			. ( [] !== $highlights ? $this->ul( 'zoc-about__key', $highlights ) : '' )
+			. ( $this->s( $a, 'button_label' ) && $this->s( $a, 'button_url' ) ? '<a class="zoc-btn zoc-btn--advisor zoc-about__btn" href="' . esc_url( $a['button_url'] ) . '">' . esc_html( $a['button_label'] ) . "</a>\n" : '' );
+
+		$box = [] !== $ticks || '' !== $side
+			? '<div class="zoc-about__box">' . "\n" . ( [] !== $ticks ? $this->ul( 'zoc-about__ticks', $ticks ) : '' ) . ( '' !== $side ? '<div class="zoc-about__side">' . "\n" . $side . "</div>\n" : '' ) . "</div>\n"
+			: '';
+
+		return $this->eyebrow( $this->s( $a, 'eyebrow' ), true )
+			. $this->h( 2, 'zoc-h2 zoc-center', $this->s( $a, 'title' ) )
+			. $this->p( 'zoc-sub zoc-sub--wide zoc-center', $this->s( $a, 'text' ) )
+			. $box;
+	}
+
+	/**
+	 * Course framework: a card beside a ring of icons around the logo. Each card has an icon on the ring; pointing at
+	 * an icon or tapping it shows that card (assets/js/frontend/course-framework.js), and the cards step on their own.
+	 */
+	private function framework(): string {
+		$f     = $this->d['framework'] ?? [];
+		$cards = array_values( array_filter( $this->rows( $f, 'cards' ), fn ( array $c ): bool => '' !== $this->s( $c, 'title' ) || '' !== $this->s( $c, 'text' ) ) );
+
+		if ( [] === $cards ) {
+			return '';
+		}
+
+		$count = count( $cards );
+		$uid   = 'zoc-fw-' . substr( md5( (string) wp_json_encode( $cards ) ), 0, 6 );
+		$panes = '';
+		$nodes = '';
+
+		foreach ( $cards as $i => $c ) {
+			$icon   = array_key_exists( $this->s( $c, 'icon' ), self::ICONS ) ? $c['icon'] : 'cap';
+			$title  = $this->s( $c, 'title' );
+			$points = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $this->s( $c, 'points' ) ) ?: [] ), 'strlen' );
+			$on     = 0 === $i;
+
+			$panes .= '<div class="zoc-fw__card' . ( $on ? ' is-active' : '' ) . '" id="' . $uid . '-' . $i . '" role="tabpanel" aria-labelledby="' . $uid . '-tab-' . $i . '"' . ( $on ? '' : ' hidden' ) . ">\n"
+				. '<h3 class="zoc-fw__title"><span class="zoc-fw__badge">' . $this->icon( $icon ) . '</span>' . esc_html( $title ) . "</h3>\n"
+				. $this->p( 'zoc-fw__text', $this->s( $c, 'text' ) )
+				. ( [] !== $points ? $this->ul( 'zoc-fw__points', array_values( $points ) ) : '' )
+				. "</div>\n";
+
+			$nodes .= '<button type="button" class="zoc-fw__node' . ( $on ? ' is-active' : '' ) . '" id="' . $uid . '-tab-' . $i . '" role="tab" aria-controls="' . $uid . '-' . $i . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' )
+				. ' aria-label="' . esc_attr( '' !== $title ? $title : (string) ( $i + 1 ) ) . '" style="--zoc-fw-angle:' . ( -90 + ( 360 / $count ) * $i ) . 'deg">' . $this->icon( $icon ) . "</button>\n";
+		}
+
+		// The default is the header logo cut before its "18+ Years" (the ring already shows the figure).
+		$own  = '' !== $this->s( $f, 'logo' );
+		$logo = $own ? $f['logo'] : get_theme_file_uri( 'assets/images/zoc/logo-header.webp' );
+		$core = '<div class="zoc-fw__core">'
+			. ( $this->s( $f, 'stat_value' ) ? '<strong>' . esc_html( $f['stat_value'] ) . '</strong>' : '' )
+			. ( $this->s( $f, 'stat_label' ) ? '<span>' . esc_html( $f['stat_label'] ) . '</span>' : '' )
+			. $this->img( $logo, 'ZOC Learnings', 432, 87, 'zoc-fw__logo' . ( $own ? '' : ' zoc-fw__logo--crop' ) )
+			. "</div>\n";
+
+		return $this->eyebrow( $this->s( $f, 'eyebrow' ), true )
+			. $this->h( 2, 'zoc-h2 zoc-center', $this->s( $f, 'title' ) )
+			. $this->p( 'zoc-sub zoc-sub--wide zoc-center', $this->s( $f, 'subtitle' ) )
+			. '<div class="zoc-fw__wrap" data-zoc-fw>' . "\n"
+			. '<div class="zoc-fw__cards">' . "\n" . $panes . "</div>\n"
+			. '<div class="zoc-fw__orbit">' . "\n" . '<div class="zoc-fw__ring" role="tablist" aria-label="' . esc_attr( $this->s( $f, 'title' ) ) . '">' . "\n" . $nodes . "</div>\n" . $core . "</div>\n"
+			. "</div>\n";
+	}
+
+	/**
+	 * An inline ring icon.
+	 *
+	 * @param string $key Icon key (self::ICONS).
+	 */
+	private function icon( string $key ): string {
+		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( self::ICONS[ $key ] ?? self::ICONS['cap'] ) . '</svg>';
 	}
 
 	/**
@@ -707,7 +893,33 @@ final class CourseSections {
 	 * @param string $text       Text.
 	 */
 	private function p( string $class_name, string $text ): string {
-		return '' === $text ? '' : '<p' . ( '' !== $class_name ? ' class="' . esc_attr( $class_name ) . '"' : '' ) . '>' . esc_html( $text ) . "</p>\n";
+		return '' === $text ? '' : '<p' . ( '' !== $class_name ? ' class="' . esc_attr( $class_name ) . '"' : '' ) . '>' . $this->rich( $text ) . "</p>\n";
+	}
+
+	/**
+	 * A list line with a bold title: "Title – text" (en or em dash, or a hyphen with spaces) or "Title: text" prints
+	 * the title in bold; a line without one prints as it is.
+	 *
+	 * @param string $text List line.
+	 */
+	private function titled( string $text ): string {
+		$parts = preg_split( '/(\s[–—-]\s|:\s)/u', $text, 2, PREG_SPLIT_DELIM_CAPTURE );
+
+		if ( ! is_array( $parts ) || count( $parts ) < 3 || '' === trim( $parts[0] ) || '' === trim( $parts[2] ) ) {
+			return esc_html( $text );
+		}
+
+		return '<strong>' . esc_html( trim( $parts[0] ) ) . '</strong>' . esc_html( rtrim( $parts[1] ) . ' ' . ltrim( $parts[2] ) );
+	}
+
+	/**
+	 * Rich text for printing: only bold, italic, links and line breaks survive; plain line breaks become <br>
+	 * (values saved before the rich editor, and the sample).
+	 *
+	 * @param string $text Field value.
+	 */
+	private function rich( string $text ): string {
+		return wp_kses( nl2br( $text, false ), self::RICH_TAGS );
 	}
 
 	/**
