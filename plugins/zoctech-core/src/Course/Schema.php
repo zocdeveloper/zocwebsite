@@ -14,7 +14,8 @@ namespace Zoctech\Core\Course;
  * the REST schema and the empty shape the theme renders from.
  *
  * Field types:
- * - text, textarea: plain text (a textarea keeps line breaks).
+ * - text, textarea: plain text (a textarea keeps line breaks; used for image descriptions).
+ * - rich: a short text with bold, italic, links and line breaks (Fields::RICH_TAGS), edited in a small visual editor.
  * - url: a web address, a site path (/pmp-brochure/) or an anchor (#enquire).
  * - image: an image address, picked from the Media Library.
  * - select: one of `options`.
@@ -32,7 +33,7 @@ final class Schema {
 		$icon_title_text = [
 			'icon'  => self::f( 'image', __( 'Icon', 'zoctech-core' ) ),
 			'title' => self::f( 'text', __( 'Title', 'zoctech-core' ) ),
-			'text'  => self::f( 'textarea', __( 'Text', 'zoctech-core' ) ),
+			'text'  => self::f( 'rich', __( 'Text', 'zoctech-core' ) ),
 		];
 
 		$sections = [
@@ -42,7 +43,7 @@ final class Schema {
 					'title'          => self::f( 'text', __( 'Heading (empty: the course title)', 'zoctech-core' ) ),
 					'enrolled'       => self::f( 'text', __( 'Enrolled badge', 'zoctech-core' ) ),
 					'rating'         => self::f( 'text', __( 'Rating badge', 'zoctech-core' ) ),
-					'lead'           => self::f( 'textarea', __( 'Intro line', 'zoctech-core' ) ),
+					'lead'           => self::f( 'rich', __( 'Intro line', 'zoctech-core' ) ),
 					'checks'         => self::f( 'list', __( 'Ticked points (one per line)', 'zoctech-core' ) ),
 					'advisor_label'  => self::f( 'text', __( 'Advisor button label', 'zoctech-core' ) ),
 					'brochure_label' => self::f( 'text', __( 'Brochure button label', 'zoctech-core' ) ),
@@ -67,7 +68,7 @@ final class Schema {
 						[
 							'icon'  => self::f( 'image', __( 'Icon', 'zoctech-core' ) ),
 							'label' => self::f( 'text', __( 'Bold label', 'zoctech-core' ) ),
-							'text'  => self::f( 'textarea', __( 'Text', 'zoctech-core' ) ),
+							'text'  => self::f( 'rich', __( 'Text', 'zoctech-core' ) ),
 						]
 					),
 					'form_title'      => self::f( 'text', __( 'Form heading', 'zoctech-core' ) ),
@@ -84,7 +85,7 @@ final class Schema {
 					'grant_pct'   => self::f( 'text', __( 'Ribbon, percentage', 'zoctech-core' ) ),
 					'grant_label' => self::f( 'text', __( 'Ribbon, last line', 'zoctech-core' ) ),
 					'head'        => self::f( 'text', __( 'Grant heading', 'zoctech-core' ) ),
-					'text'        => self::f( 'textarea', __( 'Grant text', 'zoctech-core' ) ),
+					'text'        => self::f( 'rich', __( 'Grant text', 'zoctech-core' ) ),
 					'button'      => self::f( 'text', __( 'Button label', 'zoctech-core' ) ),
 					'bg'          => self::f( 'image', __( 'Card background', 'zoctech-core' ) ),
 				],
@@ -94,7 +95,7 @@ final class Schema {
 				'fields' => [
 					'eyebrow'   => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'     => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'subtitle'  => self::f( 'textarea', __( 'Subheading', 'zoctech-core' ) ),
+					'subtitle'  => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
 					'items'     => self::repeater( __( 'Requirements (accordion)', 'zoctech-core' ), $icon_title_text ),
 					'photo'     => self::f( 'image', __( 'Side image', 'zoctech-core' ) ),
 					'photo_alt' => self::f( 'textarea', __( 'Side image description (alt text)', 'zoctech-core' ) ),
@@ -105,7 +106,7 @@ final class Schema {
 				'fields' => [
 					'eyebrow'      => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'        => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'text'         => self::f( 'textarea', __( 'Text', 'zoctech-core' ) ),
+					'text'         => self::f( 'rich', __( 'Text', 'zoctech-core' ) ),
 					'button_label' => self::f( 'text', __( 'Button label', 'zoctech-core' ) ),
 					'brochure_url' => self::f( 'url', __( 'Button link', 'zoctech-core' ) ),
 					'terms'        => self::repeater(
@@ -113,7 +114,7 @@ final class Schema {
 						[
 							'label' => self::f( 'text', __( 'Label (Term 1:)', 'zoctech-core' ) ),
 							'title' => self::f( 'text', __( 'Title', 'zoctech-core' ) ),
-							'text'  => self::f( 'textarea', __( 'Details', 'zoctech-core' ) ),
+							'text'  => self::f( 'rich', __( 'Details', 'zoctech-core' ) ),
 						]
 					),
 				],
@@ -123,7 +124,7 @@ final class Schema {
 				'fields' => [
 					'eyebrow'      => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'        => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'subtitle'     => self::f( 'textarea', __( 'Subheading', 'zoctech-core' ) ),
+					'subtitle'     => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
 					'items'        => self::repeater( __( 'Benefit cards', 'zoctech-core' ), $icon_title_text ),
 					'button_label' => self::f( 'text', __( 'Button label', 'zoctech-core' ) ),
 				],
@@ -133,7 +134,7 @@ final class Schema {
 				'fields' => [
 					'eyebrow'  => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'    => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'subtitle' => self::f( 'textarea', __( 'Subheading', 'zoctech-core' ) ),
+					'subtitle' => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
 					'links'    => self::repeater(
 						__( 'Programs', 'zoctech-core' ),
 						[
@@ -177,9 +178,9 @@ final class Schema {
 				'fields' => [
 					'eyebrow'       => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'         => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'subtitle'      => self::f( 'textarea', __( 'Subheading', 'zoctech-core' ) ),
+					'subtitle'      => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
 					'skills_tab'    => self::f( 'text', __( 'Tab 1 label', 'zoctech-core' ) ),
-					'skills_head'   => self::f( 'textarea', __( 'Tab 1 heading', 'zoctech-core' ) ),
+					'skills_head'   => self::f( 'rich', __( 'Tab 1 heading', 'zoctech-core' ) ),
 					'skills'        => self::repeater(
 						__( 'Tab 1: skills', 'zoctech-core' ),
 						[
@@ -188,13 +189,13 @@ final class Schema {
 						]
 					),
 					'who_tab'       => self::f( 'text', __( 'Tab 2 label', 'zoctech-core' ) ),
-					'who_head'      => self::f( 'textarea', __( 'Tab 2 heading', 'zoctech-core' ) ),
+					'who_head'      => self::f( 'rich', __( 'Tab 2 heading', 'zoctech-core' ) ),
 					'who'           => self::f( 'list', __( 'Tab 2 list (one per line)', 'zoctech-core' ) ),
 					'exam_tab'      => self::f( 'text', __( 'Tab 3 label', 'zoctech-core' ) ),
-					'exam_head'     => self::f( 'textarea', __( 'Tab 3 heading', 'zoctech-core' ) ),
+					'exam_head'     => self::f( 'rich', __( 'Tab 3 heading', 'zoctech-core' ) ),
 					'exam'          => self::f( 'list', __( 'Tab 3 list (one per line)', 'zoctech-core' ) ),
 					'takeaway_tab'  => self::f( 'text', __( 'Tab 4 label', 'zoctech-core' ) ),
-					'takeaway_head' => self::f( 'textarea', __( 'Tab 4 heading', 'zoctech-core' ) ),
+					'takeaway_head' => self::f( 'rich', __( 'Tab 4 heading', 'zoctech-core' ) ),
 					'takeaway'      => self::f( 'list', __( 'Tab 4 list (one per line)', 'zoctech-core' ) ),
 				],
 			],
@@ -203,11 +204,11 @@ final class Schema {
 				'fields' => [
 					'eyebrow'  => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'    => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'subtitle' => self::f( 'textarea', __( 'Subheading', 'zoctech-core' ) ),
+					'subtitle' => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
 					'items'    => self::repeater(
 						__( 'Testimonials', 'zoctech-core' ),
 						[
-							'quote'    => self::f( 'textarea', __( 'Quote', 'zoctech-core' ) ),
+							'quote'    => self::f( 'rich', __( 'Quote', 'zoctech-core' ) ),
 							'name'     => self::f( 'text', __( 'Name', 'zoctech-core' ) ),
 							'role'     => self::f( 'text', __( 'Role | company | country', 'zoctech-core' ) ),
 							'linkedin' => self::f( 'url', __( 'LinkedIn profile', 'zoctech-core' ) ),
@@ -216,13 +217,74 @@ final class Schema {
 					'more_url' => self::f( 'url', __( '“View More” link', 'zoctech-core' ) ),
 				],
 			],
+			'about'        => [
+				'label'  => __( 'About us', 'zoctech-core' ),
+				'help'   => __( 'Heading and text, then a blue box: a ticked list on the left, the highlights and a button on the right.', 'zoctech-core' ),
+				'fields' => [
+					'eyebrow'          => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
+					'title'            => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
+					'text'             => self::f( 'rich', __( 'Text', 'zoctech-core' ) ),
+					'ticks'            => self::f( 'list', __( 'Ticked list (one per line)', 'zoctech-core' ) ),
+					'highlights_title' => self::f( 'text', __( 'Highlights heading', 'zoctech-core' ) ),
+					'highlights'       => self::f( 'list', __( 'Highlights (one per line)', 'zoctech-core' ) ),
+					'button_label'     => self::f( 'text', __( 'Button label', 'zoctech-core' ) ),
+					'button_url'       => self::f( 'url', __( 'Button link', 'zoctech-core' ) ),
+				],
+			],
+			'framework'    => [
+				'label'  => __( 'Course framework', 'zoctech-core' ),
+				'help'   => __( 'A card beside a ring of icons around the logo. Each card below gets an icon on the ring; pointing at an icon (or tapping it) shows its card, and the cards also step on their own.', 'zoctech-core' ),
+				'fields' => [
+					'eyebrow'    => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
+					'title'      => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
+					'subtitle'   => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
+					'stat_value' => self::f( 'text', __( 'Centre figure (e.g. 18+)', 'zoctech-core' ) ),
+					'stat_label' => self::f( 'text', __( 'Centre label (e.g. Years)', 'zoctech-core' ) ),
+					'logo'       => self::f( 'image', __( 'Centre logo (empty: the ZOC Learnings logo)', 'zoctech-core' ) ),
+					'cards'      => self::repeater(
+						__( 'Cards', 'zoctech-core' ),
+						[
+							'icon'   => self::f(
+								'select',
+								__( 'Icon on the ring', 'zoctech-core' ),
+								[
+									'options' => [
+										'cap'       => __( 'Graduation cap', 'zoctech-core' ),
+										'chart'     => __( 'Chart', 'zoctech-core' ),
+										'mic'       => __( 'Microphone', 'zoctech-core' ),
+										'check'     => __( 'Tick', 'zoctech-core' ),
+										'coin'      => __( 'Coin', 'zoctech-core' ),
+										'megaphone' => __( 'Megaphone', 'zoctech-core' ),
+										'people'    => __( 'People', 'zoctech-core' ),
+										'target'    => __( 'Target', 'zoctech-core' ),
+									],
+								]
+							),
+							'title'  => self::f( 'text', __( 'Card heading', 'zoctech-core' ) ),
+							'text'   => self::f( 'rich', __( 'Card text', 'zoctech-core' ) ),
+							'points' => self::f( 'textarea', __( 'Points (one per line)', 'zoctech-core' ) ),
+						]
+					),
+				],
+			],
 			'blogs'        => [
 				'label'  => __( 'Latest blogs', 'zoctech-core' ),
-				'help'   => __( 'With no posts listed, the three latest blog posts are shown.', 'zoctech-core' ),
+				'help'   => __( 'Automatic: the newest posts tagged or filed under the topic (or the first word of the course name, e.g. PMP), then posts that mention it, then the latest posts.', 'zoctech-core' ),
 				'fields' => [
 					'eyebrow'  => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'    => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
-					'subtitle' => self::f( 'textarea', __( 'Subheading', 'zoctech-core' ) ),
+					'subtitle' => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
+					'source'   => self::f(
+						'select',
+						__( 'Posts shown', 'zoctech-core' ),
+						[
+							'options' => [
+								'auto'   => __( 'Related posts, picked automatically', 'zoctech-core' ),
+								'manual' => __( 'The posts listed below', 'zoctech-core' ),
+							],
+						]
+					),
+					'topic'    => self::f( 'text', __( 'Topic for automatic posts: a tag, category or word (empty: first word of the course name)', 'zoctech-core' ) ),
 					'posts'    => self::repeater(
 						__( 'Posts', 'zoctech-core' ),
 						[
@@ -249,7 +311,7 @@ final class Schema {
 						__( 'Questions', 'zoctech-core' ),
 						[
 							'question' => self::f( 'text', __( 'Question', 'zoctech-core' ) ),
-							'answer'   => self::f( 'textarea', __( 'Answer', 'zoctech-core' ) ),
+							'answer'   => self::f( 'rich', __( 'Answer', 'zoctech-core' ) ),
 						]
 					),
 				],

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Zoctech Core
  * Description:       Functionality for the Zoctech site that must outlive the theme: the Courses post type, whose fields hold every section of a course page (hero, overview, fee, eligibility, curriculum, benefits, related programs, career snapshot, learn-more tabs, testimonials, blogs and FAQs). The course page markup and styles live in the Zoctech theme.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Text Domain:       zoctech-core
@@ -15,7 +15,7 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZOCTECH_CORE_VERSION', '1.0.0' );
+define( 'ZOCTECH_CORE_VERSION', '1.1.0' );
 define( 'ZOCTECH_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZOCTECH_CORE_URL', plugin_dir_url( __FILE__ ) );
 

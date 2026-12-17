@@ -27,6 +27,22 @@ class Fields {
 	/** Form field name. */
 	public const INPUT = 'zoc_course';
 
+	/**
+	 * Tags a rich field may hold: bold, italic, links and line breaks. The theme prints rich fields through the same list.
+	 */
+	public const RICH_TAGS = [
+		'strong' => [],
+		'b'      => [],
+		'em'     => [],
+		'i'      => [],
+		'br'     => [],
+		'a'      => [
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+		],
+	];
+
 	private const NONCE        = 'zoc_course_nonce';
 	private const NONCE_ACTION = 'zoc_course_save';
 
@@ -176,6 +192,9 @@ class Fields {
 			case 'textarea':
 				return sanitize_textarea_field( $value );
 
+			case 'rich':
+				return self::clean_rich( $value );
+
 			case 'url':
 			case 'image':
 				return '' === $value ? '' : (string) esc_url_raw( $value );
@@ -187,6 +206,31 @@ class Fields {
 		}
 
 		return sanitize_text_field( $value );
+	}
+
+	/**
+	 * Clean a rich field: line breaks become <br>, only RICH_TAGS are kept, links that open a new tab get
+	 * rel="noopener", and breaks or spaces at either end are dropped.
+	 *
+	 * @param string $value Submitted HTML (or plain text with line breaks).
+	 */
+	public static function clean_rich( string $value ): string {
+		$value = (string) preg_replace( '/\r\n|\r|\n/', '<br>', $value );
+		$value = wp_kses( $value, self::RICH_TAGS );
+		$value = (string) preg_replace( '#<br\s*/?>#i', '<br>', $value );
+		$value = (string) preg_replace( '#^(?:\s|&nbsp;|<br>)+|(?:\s|&nbsp;|<br>)+$#', '', $value );
+
+		// A link that opens a new tab gets rel="noopener".
+		$tags = new \WP_HTML_Tag_Processor( $value );
+
+		while ( $tags->next_tag( 'a' ) ) {
+			if ( '_blank' === $tags->get_attribute( 'target' ) ) {
+				$rel = trim( (string) $tags->get_attribute( 'rel' ) );
+				$tags->set_attribute( 'rel', str_contains( $rel, 'noopener' ) ? $rel : trim( $rel . ' noopener' ) );
+			}
+		}
+
+		return $tags->get_updated_html();
 	}
 
 	/**
@@ -267,6 +311,11 @@ class Fields {
 
 			case 'textarea':
 				printf( '<textarea id="%s" name="%s" rows="3" class="widefat">%s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( (string) $value ) );
+				return;
+
+			case 'rich':
+				// The textarea holds the HTML and is what gets saved; course-admin.js puts a small visual editor over it.
+				printf( '<textarea id="%s" name="%s" rows="3" class="widefat code" data-zoc-rich>%s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_textarea( (string) $value ) );
 				return;
 
 			case 'select':
@@ -386,6 +435,13 @@ class Fields {
 			[
 				'mediaTitle'  => __( 'Choose image', 'zoctech-core' ),
 				'mediaButton' => __( 'Use this image', 'zoctech-core' ),
+				'bold'        => __( 'Bold', 'zoctech-core' ),
+				'italic'      => __( 'Italic', 'zoctech-core' ),
+				'link'        => __( 'Link', 'zoctech-core' ),
+				'unlink'      => __( 'Remove link', 'zoctech-core' ),
+				'lineBreak'   => __( 'Line break', 'zoctech-core' ),
+				'html'        => __( 'HTML', 'zoctech-core' ),
+				'linkPrompt'  => __( 'Link address: https://…, /page/ or #section', 'zoctech-core' ),
 			]
 		);
 	}
