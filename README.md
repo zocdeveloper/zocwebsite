@@ -10,7 +10,7 @@ ZOC course layout. The theme renders it (`templates/single-zoc_course.html` → 
 
 - **Course page** box: one collapsible panel per section of the page (hero, overview and enquiry form, training fee,
   eligibility, curriculum, benefits, related programs, career snapshot, learn-more tabs, testimonials, blogs, FAQs).
-  Repeatable rows can be added, removed and moved; images come from the Media Library; lists take one item per line.
+  Repeatable rows can be added, removed and moved; images come from the Media Library; lists take one item per line; text boxes have a small editor for bold, italic, links and line breaks.
 - A **new course** opens filled with the PMP content (from the theme), so you edit a copy of the layout.
 - **Duplicate** (Courses list, under a title) copies a course, fields and all, into a new draft.
 - An empty section is not shown on the page, and the tab bar only links to the sections that are there.
