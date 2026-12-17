@@ -152,6 +152,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$this->register_script( $this->handle( 'footer-accordion' ), 'js/frontend/footer-accordion' );
 		$this->register_script( $this->handle( 'header-scroll' ), 'js/frontend/header-scroll' );
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
+		$this->register_script( $this->handle( 'course-framework' ), 'js/frontend/course-framework' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
@@ -187,6 +188,11 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		// About Us, "What you gain with Zoctech": the interactive orbit (an Zoctech Section with the ab-gain-intro class).
 		if ( ! empty( $block['blockName'] ) && 'zoctech/section' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'ab-gain-intro' ) ) {
 			wp_enqueue_script( $this->handle( 'gain-orbit' ) );
+		}
+
+		// Course pages, "What is the … Framework?": the ring of icons (the course block, or the pattern's Group).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-fw' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'course-framework' ) );
 		}
 
 		// About Us, "Study from anywhere": the interactive partner-centre map (an Zoctech Section with the ab-map class).
