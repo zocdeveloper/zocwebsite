@@ -612,15 +612,18 @@ final class CourseSections {
 
 		$colours = [ 'green', 'purple', 'orange' ];
 
+		// Auto (the default): the site's own posts about the course. When the site has none yet, the posts typed in
+		// the box are shown instead, so the section never disappears on a site without a blog.
 		if ( 'manual' !== $this->s( $b, 'source' ) || [] === $posts ) {
-			$posts = [];
+			$auto = [];
 			foreach ( $this->related_posts( $this->s( $b, 'topic' ) ) as $i => $post ) {
-				$posts[] = [
+				$auto[] = [
 					'title'  => get_the_title( $post ),
 					'url'    => (string) get_permalink( $post ),
 					'colour' => $colours[ $i % 3 ],
 				];
 			}
+			$posts = [] !== $auto ? $auto : $posts;
 		}
 
 		if ( [] === $posts ) {

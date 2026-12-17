@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.126 - 2026-12-17
+
+### Fixed
+
+- Course pages: Blogs on "auto" fell back to nothing on a site with no published posts, so the section disappeared; it now shows the posts typed in the box.
+- Course pages: the enquiry form's course list skips untitled courses (they showed as blank options).
+
 ## 1.1.125 - 2026-12-17
 
 ### Added
