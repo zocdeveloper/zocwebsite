@@ -64,6 +64,13 @@ class CoursePage implements Registrable {
 				'title'           => __( 'Course Page', 'zoctech' ),
 				'description'     => __( 'Every section of the current course, from its fields (Courses post type).', 'zoctech' ),
 				'category'        => 'theme',
+				// On a page (the home page, say), the course to show: its ID. Empty on a course's own page.
+				'attributes'      => [
+					'course' => [
+						'type'    => 'integer',
+						'default' => 0,
+					],
+				],
 				'supports'        => [
 					'html'     => false,
 					'inserter' => false,
@@ -74,14 +81,18 @@ class CoursePage implements Registrable {
 	}
 
 	/**
-	 * Print the current course's page.
+	 * Print the current course's page, or the course the block names (`{"course":12702}`, for the home page).
 	 *
 	 * @since 1.1.124
+	 * @since 1.1.127 The `course` attribute.
+	 *
+	 * @param array<string, mixed> $attributes Block attributes.
 	 *
 	 * @return string The markup, empty outside a course or without zoctech-core.
 	 */
-	public function render(): string {
-		$post_id = (int) get_the_ID();
+	public function render( array $attributes = [] ): string {
+		$post_id = absint( $attributes['course'] ?? 0 );
+		$post_id = $post_id && 'publish' === get_post_status( $post_id ) ? $post_id : (int) get_the_ID();
 
 		if ( ! $post_id || self::POST_TYPE !== get_post_type( $post_id ) || ! function_exists( 'zoctech_core_course_data' ) ) {
 			return '';
