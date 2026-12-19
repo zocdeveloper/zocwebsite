@@ -256,7 +256,7 @@ final class CourseSample {
 				'more_url' => '/testimonials/',
 			],
 			'about'        => [
-				'eyebrow'          => '',
+				'eyebrow'          => 'About Us',
 				'title'            => 'About ZOC Worldwide',
 				'text'             => 'At ZOC Learnings, learning goes beyond classrooms: we transform your career story through global mentoring, scholarships, and flexible EMI options. With one-on-one guidance from certified trainers, you prepare with confidence and earn a credential employers recognise worldwide. We also reshape your professional identity, from LinkedIn and articles to PR, podcasts, and personal websites. Guided by expert mentors, you move from simply posting to being recognized, followed, and featured.',
 				'ticks'            => [ 'Globally recognized and professionally valued.', 'Issued under an accredited and affiliated framework.', 'Unique ID for easy verification worldwide.', 'Eligible for MHRD, MCA, and Embassy attestation.', 'Highlights your chosen specialization (e.g., Cybersecurity, AI).', 'Symbol of academic excellence and leadership credibility.' ],
