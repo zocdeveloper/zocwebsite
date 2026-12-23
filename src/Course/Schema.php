@@ -130,7 +130,7 @@ final class Schema {
 				],
 			],
 			'related'      => [
-				'label'  => __( 'Related programs', 'zoctech-core' ),
+				'label'  => __( 'Related programs (scrolling cards)', 'zoctech-core' ),
 				'fields' => [
 					'eyebrow'  => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'    => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
@@ -138,8 +138,11 @@ final class Schema {
 					'links'    => self::repeater(
 						__( 'Programs', 'zoctech-core' ),
 						[
-							'label' => self::f( 'text', __( 'Label', 'zoctech-core' ) ),
-							'url'   => self::f( 'url', __( 'Link', 'zoctech-core' ) ),
+							'badge'     => self::f( 'text', __( 'Badge (e.g. DBA)', 'zoctech-core' ) ),
+							'label'     => self::f( 'text', __( 'Program name', 'zoctech-core' ) ),
+							'image'     => self::f( 'image', __( 'Card photo (square)', 'zoctech-core' ) ),
+							'url'       => self::f( 'url', __( 'Know More link', 'zoctech-core' ) ),
+							'apply_url' => self::f( 'url', __( 'Apply Now link (empty: the enquiry form)', 'zoctech-core' ) ),
 						]
 					),
 				],
@@ -154,8 +157,16 @@ final class Schema {
 					'donut'        => self::f( 'image', __( 'Industry chart image', 'zoctech-core' ) ),
 					'donut_alt'    => self::f( 'textarea', __( 'Industry chart description (alt text)', 'zoctech-core' ) ),
 					'legend'       => self::f( 'list', __( 'Industry legend (one per line, up to 5)', 'zoctech-core' ) ),
+					'shares'       => self::f( 'list', __( 'Industry shares in % (one number per line, same order as the legend; draws the chart instead of the image)', 'zoctech-core' ) ),
 					'salary'       => self::f( 'image', __( 'Salary chart image', 'zoctech-core' ) ),
 					'salary_alt'   => self::f( 'textarea', __( 'Salary chart description (alt text)', 'zoctech-core' ) ),
+					'salary_bars'  => self::repeater(
+						__( 'Salary bars (draws the chart instead of the image; last bar is highlighted)', 'zoctech-core' ),
+						[
+							'label' => self::f( 'text', __( 'Label', 'zoctech-core' ) ),
+							'value' => self::f( 'text', __( 'Amount (e.g. $120K)', 'zoctech-core' ) ),
+						]
+					),
 					'stats'        => self::repeater(
 						__( 'Stats', 'zoctech-core' ),
 						[
@@ -233,14 +244,14 @@ final class Schema {
 			],
 			'framework'    => [
 				'label'  => __( 'Course framework', 'zoctech-core' ),
-				'help'   => __( 'A card beside a ring of icons around the logo. Each card below gets an icon on the ring; pointing at an icon (or tapping it) shows its card, and the cards also step on their own.', 'zoctech-core' ),
+				'help'   => __( 'A card beside a ring of labelled icons around the figure. Each card below gets an icon and a short label on the ring (a row of pills on phones); choosing one shows its card, and the cards also step on their own.', 'zoctech-core' ),
 				'fields' => [
 					'eyebrow'    => self::f( 'text', __( 'Eyebrow', 'zoctech-core' ) ),
 					'title'      => self::f( 'text', __( 'Heading', 'zoctech-core' ) ),
 					'subtitle'   => self::f( 'rich', __( 'Subheading', 'zoctech-core' ) ),
 					'stat_value' => self::f( 'text', __( 'Centre figure (e.g. 18+)', 'zoctech-core' ) ),
-					'stat_label' => self::f( 'text', __( 'Centre label (e.g. Years)', 'zoctech-core' ) ),
-					'logo'       => self::f( 'image', __( 'Centre logo (empty: the ZOC Learnings logo)', 'zoctech-core' ) ),
+					'stat_label' => self::f( 'text', __( 'Centre label (e.g. Years of Excellence)', 'zoctech-core' ) ),
+					'tag'        => self::f( 'text', __( 'Centre tag (empty: the first word of the course name, e.g. PMP)', 'zoctech-core' ) ),
 					'cards'      => self::repeater(
 						__( 'Cards', 'zoctech-core' ),
 						[
@@ -250,6 +261,10 @@ final class Schema {
 								[
 									'options' => [
 										'cap'       => __( 'Graduation cap', 'zoctech-core' ),
+										'layers'    => __( 'Layers', 'zoctech-core' ),
+										'settings'  => __( 'Cog', 'zoctech-core' ),
+										'earth'     => __( 'Globe', 'zoctech-core' ),
+										'rocket'    => __( 'Rocket', 'zoctech-core' ),
 										'chart'     => __( 'Chart', 'zoctech-core' ),
 										'mic'       => __( 'Microphone', 'zoctech-core' ),
 										'check'     => __( 'Tick', 'zoctech-core' ),
@@ -260,9 +275,13 @@ final class Schema {
 									],
 								]
 							),
-							'title'  => self::f( 'text', __( 'Card heading', 'zoctech-core' ) ),
-							'text'   => self::f( 'rich', __( 'Card text', 'zoctech-core' ) ),
-							'points' => self::f( 'textarea', __( 'Points (one per line)', 'zoctech-core' ) ),
+							'node'      => self::f( 'text', __( 'Label on the ring (short, e.g. People)', 'zoctech-core' ) ),
+							'title'     => self::f( 'text', __( 'Card heading', 'zoctech-core' ) ),
+							'badge'     => self::f( 'text', __( 'Badge (e.g. 42% of Exam)', 'zoctech-core' ) ),
+							'text'      => self::f( 'rich', __( 'Card text', 'zoctech-core' ) ),
+							'points'    => self::f( 'textarea', __( 'Points (one per line)', 'zoctech-core' ) ),
+							'cta_label' => self::f( 'text', __( 'Button label (e.g. Download Full Syllabus)', 'zoctech-core' ) ),
+							'cta_url'   => self::f( 'url', __( 'Button link (empty: the enquiry form)', 'zoctech-core' ) ),
 						]
 					),
 				],
@@ -303,8 +322,11 @@ final class Schema {
 					'pills'   => self::repeater(
 						__( '“Other FAQs” links', 'zoctech-core' ),
 						[
-							'label' => self::f( 'text', __( 'Label', 'zoctech-core' ) ),
-							'url'   => self::f( 'url', __( 'Link', 'zoctech-core' ) ),
+							'badge'     => self::f( 'text', __( 'Badge (e.g. DBA)', 'zoctech-core' ) ),
+							'label'     => self::f( 'text', __( 'Program name', 'zoctech-core' ) ),
+							'image'     => self::f( 'image', __( 'Card photo (square)', 'zoctech-core' ) ),
+							'url'       => self::f( 'url', __( 'Know More link', 'zoctech-core' ) ),
+							'apply_url' => self::f( 'url', __( 'Apply Now link (empty: the enquiry form)', 'zoctech-core' ) ),
 						]
 					),
 					'items'   => self::repeater(
