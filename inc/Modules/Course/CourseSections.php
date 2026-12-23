@@ -39,13 +39,17 @@ final class CourseSections {
 	 * Framework ring icons: 24px stroke icons drawn in currentColor (key => SVG body).
 	 */
 	private const ICONS = [
-		'cap'       => '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+		'cap'       => '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+		'layers'    => '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
+		'people'    => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+		'settings'  => '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+		'earth'     => '<path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/>',
+		'rocket'    => '<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>',
 		'chart'     => '<path d="M3 3v18h18"/><path d="M7 17v-4M11 17v-7"/><circle cx="16.5" cy="8.5" r="3.5"/><path d="m21 13-2-2"/>',
 		'mic'       => '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
 		'check'     => '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
 		'coin'      => '<circle cx="14" cy="12" r="8"/><path d="M16.5 9.2c-.6-.7-1.5-1-2.5-1-1.4 0-2.5.7-2.5 1.8 0 2.4 5 1.2 5 3.6 0 1.1-1.1 1.8-2.5 1.8-1 0-2-.4-2.6-1.1M14 6.5v1.7M14 15.8v1.7M1 9h3M1 12h2M1 15h3"/>',
 		'megaphone' => '<path d="m3 11 15-6v14L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
-		'people'    => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/>',
 		'target'    => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
 	];
 
@@ -210,10 +214,14 @@ final class CourseSections {
 		if ( $this->s( $h, 'enrolled' ) || $this->s( $h, 'rating' ) ) {
 			$html .= '<div class="zoc-hero__proof">';
 			if ( $this->s( $h, 'enrolled' ) ) {
-				$html .= '<p class="zoc-hero__enrolled">' . $this->img( $this->theme_img( 'hero-proof.webp' ), '', 64, 26 ) . esc_html( $h['enrolled'] ) . '</p>';
+				$faces = '';
+				foreach ( [ 'face-1.webp', 'face-2.webp', 'face-3.webp' ] as $face ) {
+					$faces .= $this->img( $this->theme_img( $face ), '', 30, 30, '', '', false );
+				}
+				$html .= '<p class="zoc-hero__enrolled"><span class="zoc-hero__faces" aria-hidden="true">' . $faces . '</span>' . esc_html( $h['enrolled'] ) . '</p>';
 			}
 			if ( $this->s( $h, 'rating' ) ) {
-				$html .= '<p class="zoc-hero__rating">' . $this->img( $this->theme_img( 'google.webp' ), 'Google', 36, 36 ) . esc_html( $h['rating'] ) . '</p>';
+				$html .= '<p class="zoc-hero__rating">' . $this->img( $this->theme_img( 'google-g.webp' ), 'Google', 32, 32, 'zoc-hero__google', '', false ) . esc_html( $h['rating'] ) . '</p>';
 			}
 			$html .= "</div>\n";
 		}
@@ -443,6 +451,103 @@ final class CourseSections {
 	}
 
 	/**
+	 * The salary bar chart, drawn from the bars (HTML and CSS, no image). Empty without bars.
+	 *
+	 * @param array<string, mixed> $s Snapshot fields.
+	 */
+	private function salary( array $s ): string {
+		$bars = [];
+		foreach ( array_slice( $this->rows( $s, 'salary_bars' ), 0, 4 ) as $bar ) {
+			$number = (float) preg_replace( '/[^0-9.]/', '', $this->s( $bar, 'value' ) );
+			if ( $number > 0 ) {
+				$bars[] = [ $this->s( $bar, 'label' ), $this->s( $bar, 'value' ), $number ];
+			}
+		}
+
+		if ( [] === $bars ) {
+			return '';
+		}
+
+		// Bars start from 60% of the smallest amount, so a difference between amounts is easy to see.
+		$numbers = array_column( $bars, 2 );
+		$floor   = min( $numbers ) * 0.6;
+		$range   = max( max( $numbers ) - $floor, 1 );
+		$last    = count( $bars ) - 1;
+		$items   = '';
+		$parts   = [];
+		foreach ( $bars as $i => [ $label, $value, $number ] ) {
+			$height  = (int) round( 25 + 75 * ( $number - $floor ) / $range );
+			$tone    = $i === $last ? 'top' : ( $i === $last - 1 ? 'mid' : 'low' );
+			$items  .= '<li class="zoc-sal__item zoc-sal__item--' . $tone . '" style="--zoc-sal-h:' . $height . '">'
+				. '<strong class="zoc-sal__value">' . esc_html( $value ) . '</strong><span class="zoc-sal__bar"></span>'
+				. '<span class="zoc-sal__label">' . esc_html( $label ) . "</span></li>\n";
+			$parts[] = trim( $label . ' ' . $value );
+		}
+
+		$alt = $this->s( $s, 'salary_alt' ) ? $s['salary_alt'] : 'Average salary: ' . implode( ', ', $parts );
+
+		return '<figure class="zoc-sal" role="img" aria-label="' . esc_attr( $alt ) . '">'
+			. '<svg class="zoc-sal__arrow" viewBox="0 0 200 110" aria-hidden="true"><path d="M6 100C70 92 124 68 166 30"/><path class="zoc-sal__tip" d="M150 14 194 4 180 48z"/></svg>'
+			. '<ul class="zoc-sal__bars" aria-hidden="true">' . "\n" . $items . '</ul></figure>';
+	}
+
+	/**
+	 * The industry donut chart, drawn from the shares (an SVG, no image). Empty without shares.
+	 *
+	 * @param array<string, mixed> $s Snapshot fields.
+	 */
+	private function donut( array $s ): string {
+		$legend = array_slice( $this->list( $s, 'legend' ), 0, 5 );
+		$shares = [];
+		foreach ( array_slice( $this->list( $s, 'shares' ), 0, 5 ) as $value ) {
+			$number = (float) str_replace( [ '%', ',' ], [ '', '.' ], $value );
+			if ( $number > 0 ) {
+				$shares[] = $number;
+			}
+		}
+
+		$total = array_sum( $shares );
+		if ( $total <= 0 ) {
+			return '';
+		}
+
+		$cx     = 130;
+		$cy     = 125;
+		$radius = 68;
+		$start  = 0.0;
+		$rings  = '';
+		$labels = '';
+		$parts  = [];
+		foreach ( $shares as $i => $share ) {
+			$length = $share / $total * 100;
+			$rings .= sprintf(
+				'<circle class="zoc-donut__slice zoc-donut__slice--%1$d" cx="%2$d" cy="%3$d" r="%4$d" pathLength="100" stroke-dasharray="%5$.2f %6$.2f" stroke-dashoffset="%7$.2f"/>',
+				$i + 1,
+				$cx,
+				$cy,
+				$radius,
+				max( $length - 0.4, 0.1 ),
+				100 - max( $length - 0.4, 0.1 ),
+				-$start
+			);
+
+			$angle   = deg2rad( ( $start + $length / 2 ) * 3.6 - 90 );
+			$x       = $cx + cos( $angle ) * 112;
+			$y       = $cy + sin( $angle ) * 108;
+			$anchor  = abs( cos( $angle ) ) < 0.3 ? 'middle' : ( cos( $angle ) > 0 ? 'start' : 'end' );
+			$text    = rtrim( rtrim( number_format( $share, 1, '.', '' ), '0' ), '.' ) . '%';
+			$labels .= sprintf( '<text x="%.1f" y="%.1f" text-anchor="%s" dominant-baseline="middle">%s</text>', $x, $y, $anchor, esc_html( $text ) );
+			$parts[] = ( $legend[ $i ] ?? '' ) . ' ' . $text;
+			$start  += $length;
+		}
+
+		$label = $this->s( $s, 'donut_alt' ) ? $s['donut_alt'] : 'Share of jobs by industry: ' . implode( ', ', array_map( 'trim', $parts ) );
+
+		return '<svg class="zoc-donut" viewBox="0 0 260 250" width="232" height="225" role="img" aria-label="' . esc_attr( $label ) . '">'
+			. '<g transform="rotate(-90 ' . $cx . ' ' . $cy . ')">' . $rings . '</g>' . $labels . '</svg>';
+	}
+
+	/**
 	 * Related programs.
 	 */
 	private function related(): string {
@@ -453,15 +558,31 @@ final class CourseSections {
 			return '';
 		}
 
-		$items = '';
-		foreach ( $links as $l ) {
-			$items .= "\t<li>" . $this->link( $this->s( $l, 'url' ), $this->s( $l, 'label' ) ) . "</li>\n";
+		// At least five cards, so the track is wider than the screen before it loops.
+		$links = array_merge( ...array_fill( 0, (int) ceil( 5 / count( $links ) ), $links ) );
+
+		// A card without its own photo gets one of the theme's program photos.
+		$photos = [ 'digital-transformation', 'cybersecurity', 'project-management', 'artificial-intelligence', 'business-analytics' ];
+
+		$cards = '';
+		foreach ( $links as $i => $l ) {
+			$apply  = $this->s( $l, 'apply_url' ) ? $l['apply_url'] : '#enquire';
+			$photo  = $this->s( $l, 'image' ) ? $l['image'] : get_theme_file_uri( 'assets/images/zoc/programs/' . $photos[ $i % count( $photos ) ] . '.webp' );
+			$cards .= '<li class="zoc-prog"><div class="zoc-prog__media">'
+				. $this->img( $photo, '', 294, 294, 'zoc-prog__img' )
+				. ( $this->s( $l, 'badge' ) ? '<span class="zoc-prog__badge">' . esc_html( $l['badge'] ) . '</span>' : '' )
+				. $this->h( 3, 'zoc-prog__title', $this->s( $l, 'label' ) ) . '</div>'
+				. '<p class="zoc-prog__ctas"><a class="zoc-prog__btn zoc-prog__btn--apply" href="' . esc_url( $apply ) . '">Apply Now</a>'
+				. ( $this->s( $l, 'url' ) ? '<a class="zoc-prog__btn zoc-prog__btn--more" href="' . esc_url( $l['url'] ) . '">Know More</a>' : '' )
+				. "</p></li>\n";
 		}
 
 		return $this->eyebrow( $this->s( $r, 'eyebrow' ), true )
 			. $this->h( 2, 'zoc-h2 zoc-h2--xl zoc-center', $this->s( $r, 'title' ) )
 			. $this->p( 'zoc-sub zoc-center', $this->s( $r, 'subtitle' ) )
-			. '<ul class="zoc-related__list">' . "\n" . $items . "</ul>\n";
+			. '<div class="zoc-related__marquee"><ul class="zoc-related__track">' . "\n" . $cards
+			. str_replace( [ '<li class="zoc-prog">', '<a class=' ], [ '<li aria-hidden="true" class="zoc-prog">', '<a tabindex="-1" class=' ], $cards )
+			. "</ul></div>\n";
 	}
 
 	/**
@@ -477,11 +598,12 @@ final class CourseSections {
 		$demand = '';
 		if ( $this->s( $s, 'donut' ) || $this->list( $s, 'legend' ) ) {
 			$demand = '<div class="zoc-snap__panel zoc-snap__panel--demand">'
-				. ( $this->s( $s, 'donut' ) ? $this->img( $s['donut'], $this->s( $s, 'donut_alt' ), 232, 225 ) : '' )
+				. ( $this->donut( $s ) ?: ( $this->s( $s, 'donut' ) ? $this->img( $s['donut'], $this->s( $s, 'donut_alt' ), 232, 225 ) : '' ) )
 				. '<div>' . $this->h( 3, 'zoc-snap__head', $this->s( $s, 'demand_title' ) ) . $this->ul( 'zoc-legend', array_slice( $this->list( $s, 'legend' ), 0, 5 ) ) . "</div></div>\n";
 		}
 
-		$salary = $this->s( $s, 'salary' ) ? '<div class="zoc-snap__panel zoc-snap__panel--salary">' . $this->img( $s['salary'], $this->s( $s, 'salary_alt' ), 372, 248 ) . "</div>\n" : '';
+		$bars   = $this->salary( $s );
+		$salary = '' !== $bars || $this->s( $s, 'salary' ) ? '<div class="zoc-snap__panel zoc-snap__panel--salary">' . ( $bars ?: $this->img( $s['salary'], $this->s( $s, 'salary_alt' ), 372, 248 ) ) . "</div>\n" : '';
 
 		$html = '<div class="zoc-snap__card">' . "\n"
 			. $this->eyebrow( $this->s( $s, 'eyebrow' ), true )
@@ -525,14 +647,21 @@ final class CourseSections {
 	private function learn(): string {
 		$l = $this->d['learn'] ?? [];
 
+		// Every tab is the same card: a two-column checklist (a bold lead-in, then the detail) and, when a line starts
+		// with "Outcome:", that line as the card's footer.
 		$panels = [];
 
-		$skills = '';
+		$skills        = '';
+		$skill_outcome = '';
 		foreach ( $this->rows( $l, 'skills' ) as $sk ) {
-			$skills .= "\t<li>" . ( $this->s( $sk, 'icon' ) ? $this->img( $sk['icon'], '', 28, 28 ) : '' ) . esc_html( $this->s( $sk, 'text' ) ) . "</li>\n";
+			if ( preg_match( '/^\s*outcome\s*:\s*(.+)$/iu', $this->s( $sk, 'text' ), $m ) ) {
+				$skill_outcome = $m[1];
+			} elseif ( $this->s( $sk, 'text' ) ) {
+				$skills .= "\t<li" . ( $this->s( $sk, 'icon' ) ? ' class="has-icon">' . $this->img( $sk['icon'], '', 22, 22 ) : '>' ) . $this->titled( $sk['text'] ) . "</li>\n";
+			}
 		}
 		if ( '' !== $skills ) {
-			$panels[1] = [ $this->s( $l, 'skills_tab' ), $this->s( $l, 'skills_head' ), '<ul class="zoc-skills">' . "\n" . $skills . "</ul>\n" ];
+			$panels[1] = [ $this->s( $l, 'skills_tab' ), $this->s( $l, 'skills_head' ), $skills, $skill_outcome ];
 		}
 
 		foreach ( [
@@ -540,13 +669,17 @@ final class CourseSections {
 			3 => 'exam',
 			4 => 'takeaway',
 		] as $n => $key ) {
-			$items = $this->list( $l, $key );
-			if ( [] !== $items ) {
-				$list = '';
-				foreach ( $items as $item ) {
-					$list .= "\t<li>" . $this->titled( $item ) . "</li>\n";
+			$list    = '';
+			$outcome = '';
+			foreach ( $this->list( $l, $key ) as $item ) {
+				if ( preg_match( '/^\s*outcome\s*:\s*(.+)$/iu', $item, $m ) ) {
+					$outcome = $m[1];
+					continue;
 				}
-				$panels[ $n ] = [ $this->s( $l, $key . '_tab' ), $this->s( $l, $key . '_head' ), '<ul class="zoc-learn__list">' . "\n" . $list . "</ul>\n" ];
+				$list .= "\t<li>" . $this->titled( $item ) . "</li>\n";
+			}
+			if ( '' !== $list ) {
+				$panels[ $n ] = [ $this->s( $l, $key . '_tab' ), $this->s( $l, $key . '_head' ), $list, $outcome ];
 			}
 		}
 
@@ -554,22 +687,26 @@ final class CourseSections {
 			return '';
 		}
 
-		$tabs  = '';
-		$body  = '';
-		$first = true;
+		$inputs = '';
+		$labels = '';
+		$body   = '';
+		$first  = true;
 
-		foreach ( $panels as $n => [ $tab, $head, $content ] ) {
-			$tabs .= '<input type="radio" name="zoc-learn" id="zl-' . $n . '"' . ( $first ? ' checked' : '' ) . '><label for="zl-' . $n . '">' . esc_html( $tab ) . "</label>\n";
-			$body .= '<div class="zoc-learn__panel zoc-learn__panel--' . $n . ( 1 === $n ? '' : ' zoc-learn__panel--card' ) . '">' . "\n"
+		foreach ( $panels as $n => [ $tab, $head, $items, $outcome ] ) {
+			$inputs .= '<input type="radio" name="zoc-learn" id="zl-' . $n . '"' . ( $first ? ' checked' : '' ) . ">\n";
+			$labels .= '<label for="zl-' . $n . '">' . esc_html( $tab ) . "</label>\n";
+			$body   .= '<div class="zoc-learn__panel zoc-learn__panel--' . $n . '">' . "\n"
 				. ( '' !== $head ? '<h3 class="zoc-learn__head">' . $this->rich( $head ) . "</h3>\n" : '' )
-				. $content . "</div>\n";
-			$first = false;
+				. '<ul class="zoc-learn__list">' . "\n" . $items . "</ul>\n"
+				. ( '' !== $outcome ? '<p class="zoc-learn__outcome"><strong>Outcome:</strong> ' . esc_html( $outcome ) . "</p>\n" : '' )
+				. "</div>\n";
+			$first   = false;
 		}
 
 		return $this->eyebrow( $this->s( $l, 'eyebrow' ), true )
 			. $this->h( 2, 'zoc-h2 zoc-h2--xl zoc-center', $this->s( $l, 'title' ) )
 			. $this->p( 'zoc-sub zoc-sub--wide zoc-center', $this->s( $l, 'subtitle' ) )
-			. '<div class="zoc-learn__tabs">' . "\n" . $tabs . $body . "</div>\n";
+			. '<div class="zoc-learn__tabs">' . "\n" . $inputs . '<div class="zoc-learn__bar">' . "\n" . $labels . "</div>\n" . $body . "</div>\n";
 	}
 
 	/**
@@ -583,6 +720,9 @@ final class CourseSections {
 			return '';
 		}
 
+		// At least four cards, so the track is wider than the screen before it loops.
+		$items = array_merge( ...array_fill( 0, (int) ceil( 4 / count( $items ) ), $items ) );
+
 		$grid = '';
 		foreach ( $items as $q ) {
 			$linkedin = $this->s( $q, 'linkedin' ) ? '<a href="' . esc_url( $q['linkedin'] ) . '" rel="noopener">' . $this->img( $this->theme_img( 'li-word.webp' ), 'LinkedIn profile', 74, 24 ) . '</a>' : '';
@@ -595,7 +735,9 @@ final class CourseSections {
 		return $this->eyebrow( $this->s( $t, 'eyebrow' ), true )
 			. $this->h( 2, 'zoc-h2 zoc-h2--xl zoc-center zoc-testi__title', $this->s( $t, 'title' ) )
 			. $this->p( 'zoc-sub zoc-center', $this->s( $t, 'subtitle' ) )
-			. '<div class="zoc-testi__grid">' . "\n" . $grid . "</div>\n"
+			. '<div class="zoc-testi__marquee"><div class="zoc-testi__grid">' . "\n" . $grid
+			. str_replace( [ '<figure class="zoc-quote">', '<a href=' ], [ '<figure aria-hidden="true" class="zoc-quote">', '<a tabindex="-1" href=' ], $grid )
+			. "</div></div>\n"
 			. ( $this->s( $t, 'more_url' ) ? '<p class="zoc-testi__more"><a href="' . esc_url( $t['more_url'] ) . '">View More</a></p>' . "\n" : '' );
 	}
 
@@ -719,18 +861,23 @@ final class CourseSections {
 			return '';
 		}
 
-		$side = ( $this->s( $a, 'highlights_title' ) ? '<p class="zoc-about__key-title">' . esc_html( $a['highlights_title'] ) . "</p>\n" : '' )
-			. ( [] !== $highlights ? $this->ul( 'zoc-about__key', $highlights ) : '' )
+		// One dark card: the heading, text and button on the left, the two lists as glass cards on the right.
+		$intro = $this->eyebrow( $this->s( $a, 'eyebrow' ) )
+			. $this->h( 2, 'zoc-h2', $this->s( $a, 'title' ) )
+			. $this->p( 'zoc-about__text', $this->s( $a, 'text' ) )
 			. ( $this->s( $a, 'button_label' ) && $this->s( $a, 'button_url' ) ? '<a class="zoc-btn zoc-btn--advisor zoc-about__btn" href="' . esc_url( $a['button_url'] ) . '">' . esc_html( $a['button_label'] ) . "</a>\n" : '' );
 
-		$box = [] !== $ticks || '' !== $side
-			? '<div class="zoc-about__box">' . "\n" . ( [] !== $ticks ? $this->ul( 'zoc-about__ticks', $ticks ) : '' ) . ( '' !== $side ? '<div class="zoc-about__side">' . "\n" . $side . "</div>\n" : '' ) . "</div>\n"
-			: '';
+		$lists = ( [] !== $ticks ? '<div class="zoc-about__glass">' . "\n" . $this->ul( 'zoc-about__ticks', $ticks ) . "</div>\n" : '' )
+			. ( [] !== $highlights
+				? '<div class="zoc-about__glass">' . "\n"
+					. ( $this->s( $a, 'highlights_title' ) ? '<p class="zoc-about__key-title">' . esc_html( $a['highlights_title'] ) . "</p>\n" : '' )
+					. $this->ul( 'zoc-about__ticks', $highlights ) . "</div>\n"
+				: '' );
 
-		return $this->eyebrow( $this->s( $a, 'eyebrow' ), true )
-			. $this->h( 2, 'zoc-h2 zoc-center', $this->s( $a, 'title' ) )
-			. $this->p( 'zoc-sub zoc-sub--wide zoc-center', $this->s( $a, 'text' ) )
-			. $box;
+		return '<div class="zoc-about__box">' . "\n"
+			. '<div class="zoc-about__intro">' . "\n" . $intro . "</div>\n"
+			. ( '' !== $lists ? '<div class="zoc-about__lists">' . "\n" . $lists . "</div>\n" : '' )
+			. "</div>\n";
 	}
 
 	/**
@@ -749,38 +896,56 @@ final class CourseSections {
 		$uid   = 'zoc-fw-' . substr( md5( (string) wp_json_encode( $cards ) ), 0, 6 );
 		$panes = '';
 		$nodes = '';
+		$pills = '';
 
 		foreach ( $cards as $i => $c ) {
 			$icon   = array_key_exists( $this->s( $c, 'icon' ), self::ICONS ) ? $c['icon'] : 'cap';
 			$title  = $this->s( $c, 'title' );
+			$label  = '' !== $this->s( $c, 'node' ) ? $c['node'] : $title;
 			$points = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $this->s( $c, 'points' ) ) ?: [] ), 'strlen' );
+			$cta    = $this->s( $c, 'cta_label' );
 			$on     = 0 === $i;
 
+			$items = '';
+			foreach ( $points as $pt ) {
+				$items .= '<li>' . esc_html( $pt ) . "</li>\n";
+			}
+
 			$panes .= '<div class="zoc-fw__card' . ( $on ? ' is-active' : '' ) . '" id="' . $uid . '-' . $i . '" role="tabpanel" aria-labelledby="' . $uid . '-tab-' . $i . '"' . ( $on ? '' : ' hidden' ) . ">\n"
-				. '<h3 class="zoc-fw__title"><span class="zoc-fw__badge">' . $this->icon( $icon ) . '</span>' . esc_html( $title ) . "</h3>\n"
+				. '<div class="zoc-fw__head"><span class="zoc-fw__badge">' . $this->icon( $icon ) . '</span><h3 class="zoc-fw__title">' . esc_html( $title ) . '</h3>'
+				. ( '' !== $this->s( $c, 'badge' ) ? '<span class="zoc-fw__tag">' . esc_html( $c['badge'] ) . '</span>' : '' ) . "</div>\n"
 				. $this->p( 'zoc-fw__text', $this->s( $c, 'text' ) )
-				. ( [] !== $points ? $this->ul( 'zoc-fw__points', array_values( $points ) ) : '' )
+				. ( '' !== $items ? '<ul class="zoc-fw__points">' . "\n" . $items . "</ul>\n" : '' )
+				. ( '' !== $cta ? '<a class="zoc-fw__cta" href="' . esc_url( '' !== $this->s( $c, 'cta_url' ) ? $c['cta_url'] : '#enquire' ) . '">' . esc_html( $cta ) . "</a>\n" : '' )
 				. "</div>\n";
 
+			// On the ring: evenly spaced from the top, clockwise, on a circle 41% of the box from its centre.
+			$deg    = deg2rad( -90 + ( 360 / $count ) * $i );
 			$nodes .= '<button type="button" class="zoc-fw__node' . ( $on ? ' is-active' : '' ) . '" id="' . $uid . '-tab-' . $i . '" role="tab" aria-controls="' . $uid . '-' . $i . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' )
-				. ' aria-label="' . esc_attr( '' !== $title ? $title : (string) ( $i + 1 ) ) . '" style="--zoc-fw-angle:' . ( -90 + ( 360 / $count ) * $i ) . 'deg">' . $this->icon( $icon ) . "</button>\n";
+				. ' style="left:' . number_format( 50 + 41 * cos( $deg ), 2, '.', '' ) . '%;top:' . number_format( 50 + 41 * sin( $deg ), 2, '.', '' ) . '%">'
+				. '<span class="zoc-fw__dot">' . $this->icon( $icon ) . '</span><span class="zoc-fw__label">' . esc_html( $label ) . "</span></button>\n";
+
+			// Phones: the same choices as a row of pills (the ring is hidden there).
+			$pills .= '<li><button type="button" class="zoc-fw__pill' . ( $on ? ' is-active' : '' ) . '" aria-pressed="' . ( $on ? 'true' : 'false' ) . '" aria-controls="' . $uid . '-' . $i . '">' . esc_html( $label ) . "</button></li>\n";
 		}
 
-		// The default is the header logo cut before its "18+ Years" (the ring already shows the figure).
-		$own  = '' !== $this->s( $f, 'logo' );
-		$logo = $own ? $f['logo'] : get_theme_file_uri( 'assets/images/zoc/logo-header.webp' );
-		$core = '<div class="zoc-fw__core">'
+		// The centre: the figure, its label and the course's tag: the field, or the first word of the course name
+		// ("PMP" on the PMP page, "CISA" on the CISA page), without trailing marks such as ® or a colon.
+		$tag  = '' !== $this->s( $f, 'tag' ) ? $f['tag'] : (string) preg_replace( '/[^\p{L}\p{N}]+$/u', '', (string) strtok( trim( wp_strip_all_tags( (string) ( $this->context['title'] ?? '' ) ) ), ' ' ) );
+		$core = '<div class="zoc-fw__core"><div>'
 			. ( $this->s( $f, 'stat_value' ) ? '<strong>' . esc_html( $f['stat_value'] ) . '</strong>' : '' )
 			. ( $this->s( $f, 'stat_label' ) ? '<span>' . esc_html( $f['stat_label'] ) . '</span>' : '' )
-			. $this->img( $logo, 'ZOC Learnings', 432, 87, 'zoc-fw__logo' . ( $own ? '' : ' zoc-fw__logo--crop' ) )
-			. "</div>\n";
+			. ( '' !== $tag ? '<em class="zoc-fw__course">' . esc_html( $tag ) . '</em>' : '' )
+			. "</div></div>\n";
 
 		return $this->eyebrow( $this->s( $f, 'eyebrow' ), true )
 			. $this->h( 2, 'zoc-h2 zoc-center', $this->s( $f, 'title' ) )
 			. $this->p( 'zoc-sub zoc-sub--wide zoc-center', $this->s( $f, 'subtitle' ) )
 			. '<div class="zoc-fw__wrap" data-zoc-fw>' . "\n"
+			. '<ul class="zoc-fw__pills">' . "\n" . $pills . "</ul>\n"
 			. '<div class="zoc-fw__cards">' . "\n" . $panes . "</div>\n"
-			. '<div class="zoc-fw__orbit">' . "\n" . '<div class="zoc-fw__ring" role="tablist" aria-label="' . esc_attr( $this->s( $f, 'title' ) ) . '">' . "\n" . $nodes . "</div>\n" . $core . "</div>\n"
+			. '<div class="zoc-fw__orbit"><span class="zoc-fw__circle" aria-hidden="true"></span><span class="zoc-fw__dash" aria-hidden="true"></span>' . "\n" . $core
+			. '<div class="zoc-fw__ring" role="tablist" aria-label="' . esc_attr( $this->s( $f, 'title' ) ) . '">' . "\n" . $nodes . "</div>\n</div>\n"
 			. "</div>\n";
 	}
 
@@ -790,7 +955,7 @@ final class CourseSections {
 	 * @param string $key Icon key (self::ICONS).
 	 */
 	private function icon( string $key ): string {
-		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( self::ICONS[ $key ] ?? self::ICONS['cap'] ) . '</svg>';
+		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( self::ICONS[ $key ] ?? self::ICONS['cap'] ) . '</svg>';
 	}
 
 	/**
@@ -811,10 +976,14 @@ final class CourseSections {
 			}
 		}
 
-		$list = '';
-		foreach ( $items as $q ) {
-			$list .= '<details class="zoc-faq__item" open><summary>' . esc_html( $this->s( $q, 'question' ) ) . '</summary>' . $this->p( '', $this->s( $q, 'answer' ) ) . "</details>\n";
+		// Two columns of cards (one below 1024px, in reading order). The first answer starts open; opening another
+		// closes it (one `name` for the whole group).
+		$cols = [ '', '' ];
+		$half = (int) ceil( count( $items ) / 2 );
+		foreach ( array_values( $items ) as $i => $q ) {
+			$cols[ $i < $half ? 0 : 1 ] .= '<details class="zoc-faq__item" name="zoc-faq"' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $this->s( $q, 'question' ) ) . '</summary>' . $this->p( '', $this->s( $q, 'answer' ) ) . "</details>\n";
 		}
+		$list = '<div class="zoc-faq__col">' . "\n" . $cols[0] . "</div>\n" . ( '' !== $cols[1] ? '<div class="zoc-faq__col">' . "\n" . $cols[1] . "</div>\n" : '' );
 
 		return $this->eyebrow( $this->s( $f, 'eyebrow' ), true )
 			. $this->h( 2, 'zoc-h2 zoc-h2--xl zoc-center', $this->s( $f, 'title' ) )

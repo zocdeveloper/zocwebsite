@@ -2,6 +2,46 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.131 - 2026-12-23
+
+### Changed
+
+- Course pages, Course framework: matched to the reference design in ZOC colours. A white card (gradient icon, heading, a pill badge such as "42% of Exam", text, a blue-ticked list and a "Download Full Syllabus" button) beside a 336px ring: a pale circle, a slowly turning dashed one, a white centre ("18+ / Years of Excellence" and a blue pill with the course's tag: the new Centre tag field, or the first word of the course name, e.g. PMP; it replaces the Centre logo field) and six labelled icons; the chosen icon fills blue with a halo. Phones get a scrolling row of pills instead of the ring. New card fields (needs zoctech-core 1.2.1): ring label, badge, button label and link; new ring icons: layers, cog, globe, rocket.
+- Course pages on phones: the enrolled pill and Google rating share one line; hero ticks sit beside the first line of a wrapped point; the on-page tab bar is white with a blue underline under the active tab; the career snapshot loses its card-in-a-card; bigger tap targets for the footer's location and disclaimer toggles and the strip's close button.
+
+## 1.1.130 - 2026-12-23
+
+### Changed
+
+- Course pages, Course insights (the Learn more tabs): matched to the reference design measure for measure, in ZOC colours. An ice-to-white band; an uppercase eyebrow with a short orange line; the title 672px wide; a 1120px bar of equal pill tabs (the active one navy to blue with a glow); one white card per tab (26px corners, 32px padding) with a two-column checklist of outlined green ticks and an orange "Outcome:" footer; rows lift on hover. A Skills line starting with "Outcome:" now becomes the card's footer too.
+
+## 1.1.129 - 2026-12-23
+
+### Changed
+
+- Layout: one page grid like the reference design. Content is 1248px wide and 16px from the screen edge at every size (header, hero, sections, fee banner and footer line up); Course insights and the framework 1120px; the About card and the card above the footer 1280px. Sections have 64px of space above and below (48px on phones).
+- Announcement strip: a slim ZOC navy-to-blue strip whose messages take turns (pause and close buttons; the first message stays without JavaScript or with reduced motion). New `js/frontend/announcement-strip.js`.
+- Header: a 64px frosted white bar with a hairline border, the menu centred with pill items, dropdown cards with a blue gradient bar (descriptions hidden), Contact Us as a blue gradient button.
+- Course pages, FAQ: white cards in two columns with a chevron; one answer open at a time (the first to start with); compact pills.
+- Course pages, Learn more: equal tabs in one bar (the active one a navy-to-blue pill, a 2 × 2 grid on phones); every tab the same card with a two-column checklist; a line starting with "Outcome:" becomes the card's footer.
+- Course pages, About: a ZOC-blue card with a faint grid; the text on the left, the two lists on white panels on the right.
+- Footer: the call-to-action band is replaced by a "Next batch enrolling" card above the footer (ZOC blue with a faint grid, a white box with the buttons, phone and email), on every page.
+
+## 1.1.128 - 2026-12-20
+
+### Added
+
+- Course pages, Related programs: scrolling program cards (photo, badge, title, Apply Now and Know More), with free fallback photos in `assets/images/zoc/programs/`. Testimonials scroll too.
+- Course pages, Career snapshot: the industry pie chart and the salary chart are drawn in code from the course fields (zoctech-core 1.2.0 adds `shares` and `salary_bars`); the uploaded images stay as the fallback.
+- Footer: rebuilt as a light footer: advisor call-to-action band, about with stats, link columns, offices, "Certification Courses by Location" and Disclaimer dropdowns, navy bottom bar. The contact strip (Call, Email, Chat, Enquire) is pinned to the bottom of the screen, one compact row below 1200px.
+- Offer bar: "Unlock Exclusive Learning Offers" with a cap icon and an Enroll Now button, in the brand colours.
+
+### Changed
+
+- Header menu: redesigned; dropdowns open on hover on desktop as cards with a line of description per course, a pill Contact Us; below 1200px a panel (a drawer from 640px) with the logo, accordion groups and a full-width Contact Us.
+- Course pages: one layout grid. Every section uses the same 1180px width (FAQ 980px), 80px section padding (60px below 1200px, 48px on phones), alternating white and frost bands instead of rule lines, one button size.
+- Course hero: on screens wider than 1440px (or zoomed out) the photo keeps its size in the centred frame with faded edges, instead of being stretched (which cut off the head). The "Enrolled" avatars are three round photos and the Google icon a transparent "G".
+
 ## 1.1.127 - 2026-12-19
 
 ### Fixed

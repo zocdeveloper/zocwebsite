@@ -42,10 +42,24 @@ final class CourseSample {
 			'linkedin' => 'https://www.linkedin.com/',
 		];
 
-		$related = [
-			'label' => 'Doctorate in Digital Transformation',
-			'url'   => '/programs/doctorate-digital-transformation/',
-		];
+		// Free Unsplash photos; credits in assets/images/zoc/programs/CREDITS.md.
+		$photo   = static fn ( string $file ): string => get_theme_file_uri( 'assets/images/zoc/programs/' . $file );
+		$related = [];
+		foreach ( [
+			[ 'Digital Transformation', 'digital-transformation.webp' ],
+			[ 'Cybersecurity', 'cybersecurity.webp' ],
+			[ 'Project Management', 'project-management.webp' ],
+			[ 'Artificial Intelligence', 'artificial-intelligence.webp' ],
+			[ 'Business Analytics', 'business-analytics.webp' ],
+		] as [ $name, $file ] ) {
+			$related[] = [
+				'badge'     => 'DBA',
+				'label'     => 'Doctorate in ' . $name,
+				'image'     => $photo( $file ),
+				'url'       => '/programs/doctorate-digital-transformation/',
+				'apply_url' => '',
+			];
+		}
 
 		$skills = [ 'Problem-Solving', 'Budget Planning', 'Conflict Resolution', 'Customer Service', 'Operations', 'Management', 'Project Risk Assessment', 'Risk Management', 'Team Building', 'Leadership' ];
 
@@ -186,7 +200,7 @@ final class CourseSample {
 				'eyebrow'  => 'Related Programs',
 				'title'    => 'Other Doctorate (DBA) Concentrations',
 				'subtitle' => 'IMET Worldwide also provides internationally marketable MBA majors to modern professionals:',
-				'links'    => array_fill( 0, 5, $related ),
+				'links'    => $related,
 			],
 			'snapshot'     => [
 				'eyebrow'      => 'Related Programs',
@@ -196,8 +210,19 @@ final class CourseSample {
 				'donut'        => $img( 'snap-donut.webp' ),
 				'donut_alt'    => 'Share of PMP jobs by industry: 37%, 27.7%, 18.5%, 9.3% and 4.3%',
 				'legend'       => [ 'Information Technology (IT)', 'Construction & Engineering', 'Finance & Banking', 'Healthcare and Biotech', 'Telecommunications' ],
+				'shares'       => [ '37', '27.7', '18.5', '9.3', '4.3' ],
 				'salary'       => $img( 'snap-bars.webp' ),
 				'salary_alt'   => 'Average salary: $100K non-certified, $120K certified professional',
+				'salary_bars'  => [
+					[
+						'label' => 'Non-Certified',
+						'value' => '$100K',
+					],
+					[
+						'label' => 'Certified Professional',
+						'value' => '$120K',
+					],
+				],
 				'stats'        => [
 					[
 						'icon'   => $img( 'st-1.webp' ),
@@ -267,47 +292,71 @@ final class CourseSample {
 			],
 			'framework'    => [
 				'eyebrow'    => 'Course Framework',
-				'title'      => 'What is the PMP Framework ?',
-				'subtitle'   => 'The PMP framework provides structured project management guidelines, integrating processes, knowledge areas, and best practices for successful project delivery.',
+				'title'      => 'What is the PMP Framework?',
+				'subtitle'   => 'A structured certification roadmap integrating core domains, practical methodologies and exam-readiness support.',
 				'stat_value' => '18+',
-				'stat_label' => 'Years',
-				'logo'       => '',
+				'stat_label' => 'Years of Excellence',
+				'tag'        => '',
 				'cards'      => [
 					[
-						'icon'   => 'cap',
-						'title'  => 'Our key highlights are:',
-						'text'   => 'Enrich your candidature with the PMP® credential, recognised by employers worldwide.',
-						'points' => "Learn the latest PMI® exam content outline\nLeadership skills development\nEnhanced problem-solving skills\nPublic speaking opportunities that enhance your self-branding\nGlobal recognition & networking",
+						'icon'      => 'cap',
+						'node'      => 'Highlights',
+						'title'     => 'Course Highlights',
+						'badge'     => '35 Contact Hours',
+						'text'      => 'Everything PMI expects from exam preparation, delivered live by experienced instructors.',
+						'points'    => "Instructor-led live sessions\nRecordings of every class\nWeekday and weekend batches\nSupport from enquiry to exam day",
+						'cta_label' => 'Download Full Syllabus',
+						'cta_url'   => '#enquire',
 					],
 					[
-						'icon'   => 'chart',
-						'title'  => 'Five process groups',
-						'text'   => 'Every project moves through the same five stages.',
-						'points' => "Initiating\nPlanning\nExecuting\nMonitoring and controlling\nClosing",
+						'icon'      => 'layers',
+						'node'      => '5 Processes',
+						'title'     => 'Five Process Groups',
+						'badge'     => 'Initiating to Closing',
+						'text'      => 'The lifecycle every project moves through, from authorisation to formal handover.',
+						'points'    => "Initiating: define and authorise\nPlanning: scope, schedule and budget\nExecuting and Monitoring: deliver and control\nClosing: hand over and capture lessons",
+						'cta_label' => 'Download Full Syllabus',
+						'cta_url'   => '#enquire',
 					],
 					[
-						'icon'   => 'people',
-						'title'  => 'People domain',
-						'text'   => 'Lead and support the team that delivers the project.',
-						'points' => "Build and lead high-performing teams\nManage conflict\nEngage stakeholders\nMentor and empower team members",
+						'icon'      => 'people',
+						'node'      => 'People',
+						'title'     => 'People Domain',
+						'badge'     => '42% of Exam',
+						'text'      => 'Lead, motivate and align cross-functional teams to deliver high-value project outcomes.',
+						'points'    => "Build and lead high-performing teams\nManage conflict and remove roadblocks\nEngage and align key stakeholders\nMentor and empower team members",
+						'cta_label' => 'Download Full Syllabus',
+						'cta_url'   => '#enquire',
 					],
 					[
-						'icon'   => 'check',
-						'title'  => 'Process domain',
-						'text'   => 'The technical side of managing a project.',
-						'points' => "Scope, schedule and budget\nQuality and risk\nProcurement and resources\nPredictive, agile and hybrid approaches",
+						'icon'      => 'settings',
+						'node'      => 'Process',
+						'title'     => 'Process Domain',
+						'badge'     => '50% of Exam',
+						'text'      => 'The technical side of delivery across predictive, agile and hybrid approaches.',
+						'points'    => "Plan scope, schedule, budget and resources\nManage risk, quality and procurement\nSelect the right methodology\nHandle change, issues and closure",
+						'cta_label' => 'Download Full Syllabus',
+						'cta_url'   => '#enquire',
 					],
 					[
-						'icon'   => 'target',
-						'title'  => 'Business environment',
-						'text'   => 'Connect the project to the organisation\'s strategy.',
-						'points' => "Deliver business value\nPlan for compliance\nSupport organisational change\nTrack benefits",
+						'icon'      => 'earth',
+						'node'      => 'Business',
+						'title'     => 'Business Environment Domain',
+						'badge'     => '8% of Exam',
+						'text'      => 'Connect every project to organisational strategy, compliance and value.',
+						'points'    => "Plan and manage compliance\nEvaluate and deliver benefits\nRespond to external change\nSupport organisational change",
+						'cta_label' => 'Download Full Syllabus',
+						'cta_url'   => '#enquire',
 					],
 					[
-						'icon'   => 'megaphone',
-						'title'  => 'Exam ready',
-						'text'   => 'Training aligned with the PMI® exam outline.',
-						'points' => "35 contact hours certificate\nMock exams with feedback\nStudy guides and templates\nApplication support",
+						'icon'      => 'rocket',
+						'node'      => 'Exam Prep',
+						'title'     => 'Exam Preparation',
+						'badge'     => 'Mock Exams',
+						'text'      => 'Structured practice that turns knowledge into exam-day confidence.',
+						'points'    => "Full-length timed mock exams\nQuestion-type walkthroughs\nPersonal gap analysis\nFinal revision plan",
+						'cta_label' => 'Download Full Syllabus',
+						'cta_url'   => '#enquire',
 					],
 				],
 			],

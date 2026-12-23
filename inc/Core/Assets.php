@@ -151,6 +151,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		wp_style_add_data( $this->handle( 'core-navigation' ), 'path', ZOCTECH_PATH . '/assets/build/css/frontend/core-navigation.css' );
 		$this->register_script( $this->handle( 'footer-accordion' ), 'js/frontend/footer-accordion' );
 		$this->register_script( $this->handle( 'header-scroll' ), 'js/frontend/header-scroll' );
+		$this->register_script( $this->handle( 'announcement-strip' ), 'js/frontend/announcement-strip' );
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
 		$this->register_script( $this->handle( 'course-framework' ), 'js/frontend/course-framework' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
@@ -181,8 +182,14 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		}
 
 		// The footer's link groups are Details blocks that collapse on phones.
-		if ( ! empty( $block['blockName'] ) && 'core/details' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'zoctech-footer-acc' ) ) {
+		$is_footer_acc = 'core/details' === ( $block['blockName'] ?? '' ) && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'zoctech-footer-acc' );
+		if ( $is_footer_acc || ( 'core/html' === ( $block['blockName'] ?? '' ) && str_contains( $markup, 'zoctech-footer-acc' ) ) ) {
 			wp_enqueue_script( $this->handle( 'footer-accordion' ) );
+		}
+
+		// The announcement strip above the header (parts/promo-bar.html): rotating messages, pause and close.
+		if ( 'core/html' === ( $block['blockName'] ?? '' ) && str_contains( $markup, 'zoc-ann__list' ) ) {
+			wp_enqueue_script( $this->handle( 'announcement-strip' ) );
 		}
 
 		// About Us, "What you gain with Zoctech": the interactive orbit (an Zoctech Section with the ab-gain-intro class).
