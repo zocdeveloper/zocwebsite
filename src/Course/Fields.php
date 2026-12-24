@@ -112,7 +112,8 @@ class Fields {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function shape( array $data ): array {
-		$out = Schema::blank();
+		$data = self::migrate( $data );
+		$out  = Schema::blank();
 
 		foreach ( $out as $section => $fields ) {
 			foreach ( array_keys( $fields ) as $key ) {
@@ -126,6 +127,34 @@ class Fields {
 	}
 
 	/**
+	 * Values saved by earlier versions, moved to the current fields: the snapshot's two parallel lists (industry
+	 * names, shares) become one row per industry.
+	 *
+	 * @since 1.2.2
+	 *
+	 * @param array<string, mixed> $data Values.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function migrate( array $data ): array {
+		$snap = isset( $data['snapshot'] ) && is_array( $data['snapshot'] ) ? $data['snapshot'] : null;
+
+		if ( null !== $snap && empty( $snap['industries'] ) && ! empty( $snap['legend'] ) && is_array( $snap['legend'] ) ) {
+			$shares = isset( $snap['shares'] ) && is_array( $snap['shares'] ) ? array_values( $snap['shares'] ) : [];
+			$rows   = [];
+			foreach ( array_values( $snap['legend'] ) as $i => $name ) {
+				$rows[] = [
+					'name'  => (string) $name,
+					'share' => (string) ( $shares[ $i ] ?? '' ),
+				];
+			}
+			$data['snapshot']['industries'] = $rows;
+		}
+
+		return $data;
+	}
+
+	/**
 	 * Clean submitted values field by field (unknown keys dropped, empty rows dropped).
 	 *
 	 * @param mixed $data Submitted values.
@@ -133,7 +162,7 @@ class Fields {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function sanitize( $data ): array {
-		$data = is_array( $data ) ? $data : [];
+		$data = self::migrate( is_array( $data ) ? $data : [] );
 		$out  = [];
 
 		foreach ( Schema::sections() as $section => $def ) {
@@ -326,6 +355,10 @@ class Fields {
 				echo '</select>';
 				return;
 
+			case 'term':
+				$this->term_select( $id, $name, (string) $value );
+				return;
+
 			case 'image':
 				printf(
 					'<span class="zoc-cf__image"><img src="%1$s" alt=""%2$s><input type="text" id="%3$s" name="%4$s" value="%1$s" class="widefat code" placeholder="https://…"><button type="button" class="button" data-zoc-media>%5$s</button></span>',
@@ -343,6 +376,57 @@ class Fields {
 		}
 
 		printf( '<input type="text" id="%s" name="%s" value="%s" class="widefat">', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $value ) );
+	}
+
+	/**
+	 * A dropdown of the site's post tags and categories, each with its number of published posts. The value is
+	 * "post_tag:slug" or "category:slug"; empty means automatic (the first word of the course name). A word saved
+	 * before this field was a dropdown stays selectable.
+	 *
+	 * @since 1.2.2
+	 *
+	 * @param string $id    Input id.
+	 * @param string $name  Input name.
+	 * @param string $value Current value.
+	 */
+	private function term_select( string $id, string $name, string $value ): void {
+		$groups = [
+			'post_tag' => __( 'Tags', 'zoctech-core' ),
+			'category' => __( 'Categories', 'zoctech-core' ),
+		];
+
+		printf( '<select id="%s" name="%s" class="zoc-cf__term">', esc_attr( $id ), esc_attr( $name ) );
+		printf( '<option value="">%s</option>', esc_html__( 'Automatic: posts about the course name (e.g. PMP)', 'zoctech-core' ) );
+
+		$found = '' === $value;
+		foreach ( $groups as $taxonomy => $label ) {
+			$terms = get_terms(
+				[
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'orderby'    => 'name',
+				]
+			);
+			if ( ! is_array( $terms ) || [] === $terms ) {
+				continue;
+			}
+
+			printf( '<optgroup label="%s">', esc_attr( $label ) );
+			foreach ( $terms as $term ) {
+				$key    = $taxonomy . ':' . $term->slug;
+				$found  = $found || $key === $value;
+				$count  = sprintf( /* translators: %d: number of posts. */ _n( '%d post', '%d posts', (int) $term->count, 'zoctech-core' ), (int) $term->count );
+				printf( '<option value="%s"%s>%s (%s)</option>', esc_attr( $key ), selected( $value, $key, false ), esc_html( $term->name ), esc_html( $count ) );
+			}
+			echo '</optgroup>';
+		}
+
+		if ( ! $found ) {
+			/* translators: %s: a word saved earlier. */
+			printf( '<option value="%1$s" selected>%2$s</option>', esc_attr( $value ), esc_html( sprintf( __( 'Posts mentioning "%s"', 'zoctech-core' ), $value ) ) );
+		}
+
+		echo '</select>';
 	}
 
 	/**
