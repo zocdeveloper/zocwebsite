@@ -4212,7 +4212,7 @@ html:has(.zoc-pop[open]) {
 			&:focus {
 				border-color: var(--wp--preset--color--zoc-blue);
 				outline: none;
-				background: var(--wp--preset--color--white);
+				background-color: var(--wp--preset--color--white);
 				box-shadow: 0 0 0 var(--wp--preset--spacing--3) color-mix(in srgb, var(--wp--preset--color--zoc-blue) 20%, transparent);
 			}
 		}
@@ -4252,29 +4252,18 @@ html:has(.zoc-pop[open]) {
 		mask: $zoc-pop-phone center / contain no-repeat;
 	}
 
+	// Phone: the country-code picker (flag and dial code; country names while open) beside the number.
 	.zoc-pop__tel {
 		display: grid;
-		grid-template-columns: var(--wp--custom--size--85) minmax(0, 1fr);
+		grid-template-columns: auto minmax(0, 1fr);
 		gap: var(--wp--preset--spacing--8);
 	}
 
-	.zoc-pop__code {
-		display: flex;
-		gap: var(--wp--preset--spacing--6);
-		align-items: center;
-		justify-content: center;
-		height: var(--wp--custom--size--44);
-		border: 1px solid var(--wp--custom--zp--line-soft);
-		border-radius: var(--wp--custom--size--22);
-		background: color-mix(in srgb, var(--wp--preset--color--zoc-ice) 70%, var(--wp--preset--color--white));
-		font-size: var(--wp--custom--zp--fs-14);
+	.zoc-pop__form .zoc-pop__code {
+		width: auto;
+		min-width: var(--wp--custom--size--85);
 		font-weight: 600;
-
-		img {
-			width: var(--wp--preset--spacing--20);
-			height: auto;
-			border-radius: var(--wp--preset--spacing--2);
-		}
+		cursor: pointer;
 	}
 
 	.zoc-pop__form .zoc-pop__select {

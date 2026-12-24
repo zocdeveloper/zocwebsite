@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- Course pages, advisor popup: the fixed "🇨🇦 +1" chip is now the same 245-country picker as the Overview form (flag and dial code; country names while open), styled as a pill. Focused dropdowns in the popup keep their arrow.
 - Course enquiry form: the phone number is a `[phone_number* …]` tag (text field with the phone keypad, 6 to 15 digits checked on the server), not Contact Form 7's `[tel]`. Scripts that add their own country picker to every tel field (staging's intl-tel-input snippet) leave it alone, so only the theme's picker shows.
 - Course pages, hero: the intro is capped at 672px wide, so long text stays left of the photo.
 - Course pages, Overview enquiry form now runs on Contact Form 7. The course uses the form chosen in its new "Contact Form 7 form" field, else the form titled "Course Enquiry"; the static form shows only while the plugin is off. New `EnquiryForm` module (`inc/Modules/Course/EnquiryForm.php`):

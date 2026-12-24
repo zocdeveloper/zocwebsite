@@ -1238,7 +1238,7 @@ final class CourseSections {
 			. '<form class="zoc-pop__form" action="#" method="post" onsubmit="return false">' . "\n"
 			. '<div class="zoc-pop__field zoc-pop__field--name"><label class="screen-reader-text" for="zp-name">Full name</label><input id="zp-name" type="text" name="name" placeholder="Full name*" autocomplete="name" required></div>' . "\n"
 			. '<div class="zoc-pop__field zoc-pop__field--mail"><label class="screen-reader-text" for="zp-email">Email</label><input id="zp-email" type="email" name="email" placeholder="Work email*" autocomplete="email" required></div>' . "\n"
-			. '<div class="zoc-pop__tel"><span class="zoc-pop__code">' . $this->img( $this->theme_img( 'flag-ca.webp' ), 'Canada', 30, 20, '', '', false ) . '+1</span>'
+			. '<div class="zoc-pop__tel">' . Countries::select( 'zp-code', 'phone_code', 'CA', 'zoc-pop__select zoc-pop__code' )
 			. '<div class="zoc-pop__field zoc-pop__field--phone"><label class="screen-reader-text" for="zp-phone">Phone number</label><input id="zp-phone" type="tel" name="phone" placeholder="Phone number*" autocomplete="tel-national" required></div></div>' . "\n"
 			. '<label class="screen-reader-text" for="zp-course">Interested course</label><select class="zoc-pop__select" id="zp-course" name="course" required>' . $options . "</select>\n"
 			. '<label class="zoc-pop__consent"><input type="checkbox" name="consent" required> <span>I agree to ZOC Learnings’ <strong>Terms &amp; Conditions</strong> and <strong>Privacy Policy</strong></span></label>' . "\n"
