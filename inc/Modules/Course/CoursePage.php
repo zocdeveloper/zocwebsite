@@ -104,7 +104,7 @@ class CoursePage implements Registrable {
 			zoctech_core_course_data( $post_id ),
 			[
 				'title'   => $title,
-				'courses' => $this->course_names(),
+				'courses' => self::course_names(),
 				'current' => $title,
 			]
 		);
@@ -132,7 +132,7 @@ class CoursePage implements Registrable {
 	 *
 	 * @return array<int, string>
 	 */
-	private function course_names(): array {
+	public static function course_names(): array {
 		$ids = get_posts(
 			[
 				'post_type'              => self::POST_TYPE,

@@ -154,6 +154,8 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$this->register_script( $this->handle( 'announcement-strip' ), 'js/frontend/announcement-strip' );
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
 		$this->register_script( $this->handle( 'course-framework' ), 'js/frontend/course-framework' );
+		$this->register_script( $this->handle( 'course-popup' ), 'js/frontend/course-popup' );
+		$this->register_script( $this->handle( 'country-code' ), 'js/frontend/country-code' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
@@ -200,6 +202,16 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		// Course pages, "What is the … Framework?": the ring of icons (the course block, or the pattern's Group).
 		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-fw' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
 			wp_enqueue_script( $this->handle( 'course-framework' ) );
+		}
+
+		// Phone fields with a country-code dropdown (the course block's enquiry form).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'tel-country-code' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'country-code' ) );
+		}
+
+		// Course pages: the advisor popup (the course block, or the pattern's Group).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-pop' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'course-popup' ) );
 		}
 
 		// About Us, "Study from anywhere": the interactive partner-centre map (an Zoctech Section with the ab-map class).

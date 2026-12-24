@@ -30,11 +30,6 @@ final class CourseSample {
 	public static function data(): array {
 		$img = static fn ( string $file ): string => get_theme_file_uri( 'assets/images/zoc/v2/' . $file );
 
-		$benefit = [
-			'title' => 'Boardroom-Level Expertise',
-			'text'  => 'Acquire the strategic knowledge to provide direction on cybersecurity to the external executives.',
-		];
-
 		$testimonial = [
 			'quote'    => 'Our Online Doctorate in Business Administration (DBA) program is designed for senior professionals and executives looking to advance',
 			'name'     => 'Dr. Ayathur R.',
@@ -42,22 +37,18 @@ final class CourseSample {
 			'linkedin' => 'https://www.linkedin.com/',
 		];
 
-		// Free Unsplash photos; credits in assets/images/zoc/programs/CREDITS.md.
-		$photo   = static fn ( string $file ): string => get_theme_file_uri( 'assets/images/zoc/programs/' . $file );
 		$related = [];
 		foreach ( [
-			[ 'Digital Transformation', 'digital-transformation.webp' ],
-			[ 'Cybersecurity', 'cybersecurity.webp' ],
-			[ 'Project Management', 'project-management.webp' ],
-			[ 'Artificial Intelligence', 'artificial-intelligence.webp' ],
-			[ 'Business Analytics', 'business-analytics.webp' ],
-		] as [ $name, $file ] ) {
+			[ 'PRINCE2® Foundation', 'Principles, themes and processes', 'prince2-foundation' ],
+			[ 'PRINCE2® Practitioner', 'Applying PRINCE2 to live projects', 'prince2-practitioner' ],
+			[ 'Agile Scrum Master', 'Scrum roles, events and artefacts', 'agile-scrum-master' ],
+			[ 'SAFe® Agilist', 'Leading agile at enterprise scale', 'safe-agilist' ],
+			[ 'ITIL® v4 Foundation', 'Modern IT service management', 'itil-v4-foundation' ],
+		] as [ $name, $line, $slug ] ) {
 			$related[] = [
-				'badge'     => 'DBA',
-				'label'     => 'Doctorate in ' . $name,
-				'image'     => $photo( $file ),
-				'url'       => '/programs/doctorate-digital-transformation/',
-				'apply_url' => '',
+				'label' => $name,
+				'text'  => $line,
+				'url'   => '/courses/' . $slug . '/',
 			];
 		}
 
@@ -66,8 +57,6 @@ final class CourseSample {
 		return [
 			'hero'         => [
 				'title'          => 'PMP (Project Management Professional) Certification Training Course',
-				'enrolled'       => '8,950+ Enrolled',
-				'rating'         => '4.9/5 Rating',
 				'lead'           => 'Experience learning that delivers results. We\'re disrupting the way you learn new',
 				'checks'         => [
 					'Get 200+ prompts, tools, guides, and templates to accelerate your career',
@@ -75,14 +64,11 @@ final class CourseSample {
 					'Build a real-world project portfolio and showcase your Gen AI expertise',
 				],
 				'advisor_label'  => 'Speak to Advisor',
-				'brochure_label' => 'Download Brochure',
-				'brochure_url'   => '/pmp-brochure/',
+				'team_text'      => 'Training a team?',
+				'team_label'     => 'Request a corporate training quote',
 				'leaders'        => '5000+',
 				'leaders_label'  => 'Leaders Supported',
-				'bodies'         => 'Training Aligned with Global Certification Bodies',
-				'bodies_image'   => $img( 'certs.webp' ),
-				'bodies_alt'     => 'Scrum Alliance, ISACA, Project Management Institute, Scrum.org and AWS',
-				'bg'             => $img( 'hero-bg.webp' ),
+				'bg'             => $img( 'hero-photo-clean.webp' ),
 			],
 			'overview'     => [
 				'eyebrow'         => 'Overview',
@@ -119,15 +105,16 @@ final class CourseSample {
 			],
 			'fee'          => [
 				'title'       => 'PMP® Training Fee',
-				'amount'      => 'USD $ 350',
-				'note'        => '(Excludes PMI® Exam Fee)',
+				'currency'    => 'USD',
+				'amount'      => '$350',
+				'note'        => 'Excludes PMI® exam fee',
 				'grant_upto'  => 'Up to',
 				'grant_pct'   => '15%',
 				'grant_label' => 'Training Grant Available',
 				'head'        => 'PMP® Career Advancement Grant',
 				'text'        => 'Awarded to aspiring and experienced project leaders based on project delivery track record, leadership scope, and PMI® exam readiness. Includes mandatory 35 Contact Hours.',
 				'button'      => 'Check Your Eligibility',
-				'bg'          => $img( 'fee-bg.webp' ),
+				'ticks'       => [ '35 contact hours included', 'Mock exams included', 'Application support' ],
 			],
 			'eligibility'  => [
 				'eyebrow'   => 'Eligibility Criteria',
@@ -184,68 +171,115 @@ final class CourseSample {
 			],
 			'benefits'     => [
 				'eyebrow'      => 'Course Benefits',
-				'title'        => 'Benefits of enrolling in doctorate in cybersecurity program',
-				'subtitle'     => 'The Doctoral (DBA) program in cybersecurity is designed for experienced professionals who aim to combine leadership,',
-				'items'        => [
-					[ 'icon' => $img( 'ben-3.webp' ) ] + $benefit,
-					[ 'icon' => $img( 'ben-1.webp' ) ] + $benefit,
-					[ 'icon' => $img( 'ben-2.webp' ) ] + $benefit,
-					[ 'icon' => $img( 'ben-3.webp' ) ] + $benefit,
-					[ 'icon' => $img( 'ben-1.webp' ) ] + $benefit,
-					[ 'icon' => $img( 'ben-2.webp' ) ] + $benefit,
-				],
+				'title'        => 'Benefits of enrolling in our PMP certification course',
+				'subtitle'     => 'Designed for experienced professionals who want to pair delivery skills with leadership credibility.',
 				'button_label' => 'Speak to Advisor',
+				'items'        => [
+					[
+						'icon'  => 'target',
+						'title' => 'Real-world practice',
+						'text'  => 'Case-based sessions mirror the trade-offs senior project leaders face on scope, budget, risk and people.',
+					],
+					[
+						'icon'  => 'wrench',
+						'title' => 'Hands-on application',
+						'text'  => 'Apply each concept to scenarios drawn from technology and enterprise projects, not textbook examples.',
+					],
+					[
+						'icon'  => 'earth',
+						'title' => 'Globally recognised credential',
+						'text'  => 'PMP is recognised by employers across industries and countries, so it travels with your career.',
+					],
+					[
+						'icon'  => 'handshake',
+						'title' => 'Leadership skills',
+						'text'  => 'Strengthen stakeholder, team and conflict management alongside planning and control techniques.',
+					],
+					[
+						'icon'  => 'dollar',
+						'title' => 'Higher earning potential',
+						'text'  => 'PMI\'s salary survey reports higher median pay for PMP holders than for non-certified peers.',
+					],
+					[
+						'icon'  => 'rocket',
+						'title' => 'Career mobility',
+						'text'  => 'Open routes into program, portfolio and PMO leadership roles across sectors.',
+					],
+					[
+						'icon'  => 'repeat',
+						'title' => 'Agile and hybrid fluency',
+						'text'  => 'Work confidently across predictive, agile and hybrid delivery, the way projects are run today.',
+					],
+					[
+						'icon'  => 'clipboard',
+						'title' => 'Structured exam readiness',
+						'text'  => 'A study plan, question bank and timed mock exams keep preparation on track around a full-time role.',
+					],
+				],
 			],
 			'related'      => [
-				'eyebrow'  => 'Related Programs',
-				'title'    => 'Other Doctorate (DBA) Concentrations',
-				'subtitle' => 'IMET Worldwide also provides internationally marketable MBA majors to modern professionals:',
-				'links'    => $related,
+				'title'   => 'Explore other Project Management Courses',
+				'eyebrow' => 'Related Courses',
+				'links'   => $related,
 			],
 			'snapshot'     => [
-				'eyebrow'      => 'Related Programs',
+				'eyebrow'      => 'Market Insights',
 				'title'        => 'PMP Career Impact Snapshot',
-				'subtitle'     => 'Boost Your Career with PMP Certification Course',
+				'subtitle'     => 'Boost your career with the PMP certification course.',
 				'demand_title' => 'Industry & Job Demand',
-				'donut'        => $img( 'snap-donut.webp' ),
-				'donut_alt'    => 'Share of PMP jobs by industry: 37%, 27.7%, 18.5%, 9.3% and 4.3%',
-				'legend'       => [ 'Information Technology (IT)', 'Construction & Engineering', 'Finance & Banking', 'Healthcare and Biotech', 'Telecommunications' ],
-				'shares'       => [ '37', '27.7', '18.5', '9.3', '4.3' ],
-				'salary'       => $img( 'snap-bars.webp' ),
-				'salary_alt'   => 'Average salary: $100K non-certified, $120K certified professional',
+				'industries'   => [
+					[
+						'name'  => 'Information Technology (IT)',
+						'share' => '37',
+					],
+					[
+						'name'  => 'Construction & Engineering',
+						'share' => '27.7',
+					],
+					[
+						'name'  => 'Finance & Banking',
+						'share' => '18.5',
+					],
+					[
+						'name'  => 'Healthcare and Biotech',
+						'share' => '9.3',
+					],
+					[
+						'name'  => 'Telecommunications',
+						'share' => '4.3',
+					],
+				],
+				'salary_title' => 'Average Salary',
 				'salary_bars'  => [
 					[
 						'label' => 'Non-Certified',
-						'value' => '$100K',
+						'value' => '$100 K',
 					],
 					[
 						'label' => 'Certified Professional',
-						'value' => '$120K',
+						'value' => '$120 K',
 					],
 				],
 				'stats'        => [
 					[
-						'icon'   => $img( 'st-1.webp' ),
-						'value'  => '30%',
-						'label'  => 'More Job Opportunities',
-						'colour' => 'green',
+						'value' => '30%',
+						'label' => 'More Job Opportunities',
 					],
 					[
-						'icon'   => $img( 'st-2.webp' ),
-						'value'  => '25%',
-						'label'  => 'Higher Salary',
-						'colour' => 'gold',
+						'value' => '25%',
+						'label' => 'Higher Salary',
 					],
 					[
-						'icon'   => $img( 'st-3.webp' ),
-						'value'  => '45%',
-						'label'  => 'Career Growth',
-						'colour' => 'purple',
+						'value' => '45%',
+						'label' => 'Career Growth',
 					],
 				],
 				'trend_title'  => 'Industry & Job Demand Trends',
-				'trend'        => $img( 'trend.webp' ),
-				'trend_alt'    => 'Career progression from Entry Level to Project Manager, Program Manager and Program Director: a 25% increase anticipated in project management oriented roles globally by 2027. PMP, CISA, ITIL, Agile.',
+				'trend_sub'    => 'Career Progression',
+				'trend_steps'  => [ 'Entry Level', 'Project Manager', 'Program Manager', 'Program Director' ],
+				'trend_value'  => '25%',
+				'trend_text'   => 'increase anticipated in project management oriented roles globally by 2027',
+				'trend_tags'   => [ 'PMP', 'CISA', 'ITIL', 'Agile' ],
 				'roles_title'  => 'Top Job Roles',
 				'roles'        => [ 'Project Managers', 'Software Engineers', 'Project Engineers / Executives', 'Consultants / IT Heads', 'Associate / Assistant Managers', 'Team Managers / Team Leads', 'Business Analysts' ],
 			],
@@ -361,26 +395,23 @@ final class CourseSample {
 				],
 			],
 			'blogs'        => [
-				'eyebrow'  => 'Blogs',
-				'title'    => 'Latest Blogs',
-				'subtitle' => 'At ZOC Learnings, learning goes beyond classrooms: we transform your career story through',
+				'eyebrow'  => '',
+				'title'    => 'Our Latest Blogs',
+				'subtitle' => 'Discover expert insights, tips and guides for your certification journey.',
 				'source'   => 'auto',
 				'topic'    => '',
 				'posts'    => [
 					[
 						'title'  => 'When Is the Best Time to Invest in PMP Training and Certification in Canada?',
 						'url'    => '/blog/',
-						'colour' => 'green',
 					],
 					[
 						'title'  => 'Frequently Asked Questions in a CISA Certified Role Interview',
 						'url'    => '/blog/',
-						'colour' => 'purple',
 					],
 					[
 						'title'  => 'Top 5 Myths About the PMP Exams',
 						'url'    => '/blog/',
-						'colour' => 'orange',
 					],
 				],
 			],
@@ -423,6 +454,35 @@ final class CourseSample {
 						'answer'   => 'With a number of subject matter experts and technical trainers, ZOC has been in the business for 17 years and has implemented comparable programs all over the world. In addition to being traditional faculty, our trainers are highly skilled professionals with years of industry experience in a variety of industries. Since the majority of them have managed various processes or technologies and worked on various projects, they offer real-life experience, and as a result, their training will be realistic.',
 					],
 				],
+			],
+			'popup'        => [
+				'delay'      => '9',
+				'badge'      => 'New PMP batch enrolling',
+				'title'      => 'Get PMP-ready with a plan built around your schedule',
+				'text'       => 'Instructor-led training, realistic mock exams and hands-on help with your PMI application.',
+				'ticks'      => [ '35 contact hours', 'Mock exams included', 'Weekend batches', 'Application support' ],
+				'card_tag'   => 'On your advisor call',
+				'card_title' => 'A clear plan from eligibility to exam day',
+				'card_list'  => [ 'Eligibility check for your profile', 'Batch dates and fee breakdown', 'PMI application walkthrough' ],
+				'grant'      => '15%',
+				'stats'      => [
+					[
+						'value' => '18+',
+						'label' => 'Years',
+					],
+					[
+						'value' => '15+',
+						'label' => 'Countries',
+					],
+					[
+						'value' => '500+',
+						'label' => 'Global Alumni',
+					],
+				],
+				'form_title' => 'Talk to a PMP Advisor',
+				'form_text'  => 'Share your details and we will walk you through batches, fees and the training grant.',
+				'button'     => 'Speak to Advisor',
+				'phone'      => '1 (289) 768-6373',
 			],
 		];
 	}
