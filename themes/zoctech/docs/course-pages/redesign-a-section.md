@@ -109,7 +109,8 @@ Example: a "Duration" line under the fee amount.
            …
    ```
 
-   Field types: `text`, `textarea`, `url`, `image`, `select` (with `[ 'options' => [ 'value' => 'Label' ] ]`), `list`,
+   Field types: `text`, `textarea` (plain text, for alt text), `rich` (bold, italic, links and line breaks, with a
+   small editor; print it through `CourseSections::p()` or `rich()`), `url`, `image`, `select` (with `[ 'options' => [ 'value' => 'Label' ] ]`), `list`,
    and `repeater` (`self::repeater( $label, [ …sub-fields… ] )`, whose sub-fields can be any type except list and
    repeater). The type decides the input, the cleaning on save and the REST schema. Nothing else needs to change in the
    plugin.

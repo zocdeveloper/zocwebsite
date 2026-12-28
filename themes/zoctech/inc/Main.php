@@ -56,6 +56,7 @@ class Main {
 		Modules\Blocks\ButtonIcons::class,
 		Modules\Blocks\FaqLinks::class,
 		Modules\Course\CoursePage::class,
+		Modules\Course\EnquiryForm::class,
 	];
 
 	/**

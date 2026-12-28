@@ -1,7 +1,8 @@
 /**
  * Custom script required for the core Navigation block.
  *
- * The menu overlay (below 1200px; styles in _header-footer.scss) gets:
+ * The menu overlay of the Zoctech and ZOC headers (nav.zoctech-nav, nav.zoc-nav; below 1200px; styles in
+ * _header-footer.scss) gets:
  * - a top row with the site logo (a copy of the header's), beside the close button;
  * - the header's Contact Us button under the menu (the overlay hides the header button);
  * - the groups as an accordion (one open at a time; the group with the current page opens with the menu); for a group
@@ -30,17 +31,17 @@ const copy = (element) => {
 	return clone;
 };
 
-document.querySelectorAll('nav.zoctech-nav').forEach((nav) => {
+document.querySelectorAll('nav.zoctech-nav, nav.zoc-nav').forEach((nav) => {
 	const container = nav.querySelector(CONTAINER);
 	const dialog = nav.querySelector('.wp-block-navigation__responsive-dialog');
 	if (!container || !dialog) {
 		return;
 	}
 
-	const header = nav.closest('.zoctech-pill') || document;
+	const header = nav.closest('.zoctech-pill, .zoc-header') || document;
 
 	// Top row with the logo.
-	const logo = header.querySelector('.wp-block-site-logo');
+	const logo = header.querySelector('.wp-block-site-logo, .zoc-header__logo');
 	if (logo && !dialog.querySelector('.zoctech-nav-head')) {
 		const head = document.createElement('div');
 		head.className = 'zoctech-nav-head';
@@ -51,7 +52,9 @@ document.querySelectorAll('nav.zoctech-nav').forEach((nav) => {
 	}
 
 	// Contact Us under the menu.
-	const cta = header.querySelector('.zoctech-pill-cta .wp-block-button__link');
+	const cta = header.querySelector(
+		'.zoctech-pill-cta .wp-block-button__link'
+	);
 	if (cta && !dialog.querySelector('.zoctech-nav-foot')) {
 		const foot = document.createElement('div');
 		foot.className = 'zoctech-nav-foot';
@@ -88,8 +91,12 @@ document.querySelectorAll('nav.zoctech-nav').forEach((nav) => {
 				if (!container.classList.contains('is-menu-open')) {
 					return;
 				}
+				// In the ZOC header the groups open on hover on desktop, so their labels are links; in the overlay a tap
+				// on a group's label opens the group like its arrow does.
 				const hit = event.target.closest(
-					'.wp-block-navigation-submenu__toggle, a.wp-block-navigation-item__content:not([href])'
+					nav.classList.contains('zoc-nav')
+						? '.wp-block-navigation-submenu__toggle, a.wp-block-navigation-item__content'
+						: '.wp-block-navigation-submenu__toggle, a.wp-block-navigation-item__content:not([href])'
 				);
 				const group = hit?.parentElement;
 				if (!hit || !groups.includes(group)) {
