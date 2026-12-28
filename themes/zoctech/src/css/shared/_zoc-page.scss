@@ -987,7 +987,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 	.zoc-fee__card {
 		display: grid;
 		position: relative;
-		grid-template-columns: minmax(0, 425fr) minmax(0, 184fr) minmax(0, 671fr);
+		grid-template-columns: minmax(0, 290fr) minmax(0, 170fr) minmax(0, 788fr);
 		overflow: hidden;
 		border-radius: var(--wp--custom--size--28);
 		background:
@@ -1005,7 +1005,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		padding: var(--wp--preset--spacing--32) var(--wp--custom--size--28);
+		padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--16);
 		overflow: hidden;
 		background: linear-gradient(135deg, var(--wp--preset--color--zoc-blue) 0%, color-mix(in srgb, var(--wp--preset--color--zoc-blue) 55%, var(--wp--preset--color--zoc-sky)) 100%);
 		text-align: center;
@@ -1043,13 +1043,13 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 	}
 
 	.zoc-fee__cur {
-		margin-top: var(--wp--preset--spacing--10);
+		margin-top: var(--wp--preset--spacing--8);
 		color: color-mix(in srgb, var(--wp--preset--color--white) 85%, transparent);
 		font-size: var(--wp--custom--zp--fs-18);
 	}
 
 	.zoc-fee__num {
-		font-size: var(--wp--custom--size--60);
+		font-size: var(--wp--custom--size--48);
 		line-height: 1.25;
 	}
 
@@ -1069,7 +1069,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		padding: var(--wp--preset--spacing--32) var(--wp--preset--spacing--16) var(--wp--preset--spacing--40);
+		padding: var(--wp--preset--spacing--16) var(--wp--preset--spacing--12) var(--wp--preset--spacing--32);
 		background: var(--wp--preset--color--white);
 		color: var(--wp--preset--color--zoc-navy);
 		text-align: center;
@@ -1087,7 +1087,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 		background-clip: text;
 		color: transparent;
 		font-family: var(--wp--preset--font-family--sora);
-		font-size: var(--wp--custom--size--60);
+		font-size: var(--wp--custom--size--48);
 		font-weight: 800;
 		line-height: 1;
 	}
@@ -1111,7 +1111,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: var(--wp--preset--spacing--32) var(--wp--custom--size--28);
+		padding: var(--wp--preset--spacing--20) var(--wp--custom--size--28);
 	}
 
 	.zoc-fee__head {
@@ -1123,14 +1123,14 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 	}
 
 	.zoc-fee__text {
-		margin-top: var(--wp--preset--spacing--8);
+		margin-top: var(--wp--preset--spacing--4);
 		color: color-mix(in srgb, var(--wp--preset--color--white) 85%, transparent);
 		font-size: var(--wp--custom--zp--fs-14);
 		line-height: 1.43;
 	}
 
 	.zoc-fee__cta {
-		margin-top: var(--wp--preset--spacing--16);
+		margin-top: var(--wp--preset--spacing--12);
 	}
 
 	.zoc-fee__btn {
@@ -1189,6 +1189,14 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 				background: var(--wp--preset--color--zoc-sky);
 				mask: $zoc-fee-tick center / contain no-repeat;
 			}
+		}
+	}
+
+	// Tablets: a wider share for the fee and the ribbon, so the price fits.
+	@media (max-width: #{$bp-desktop - 1}) {
+
+		.zoc-fee__card {
+			grid-template-columns: minmax(0, 250fr) minmax(0, 140fr) minmax(0, 380fr);
 		}
 	}
 
@@ -1471,7 +1479,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 	.zoc-ben__panel {
 		display: flex;
 		flex-direction: column;
-		padding: var(--wp--custom--size--28);
+		padding: var(--wp--preset--spacing--24);
 		border-radius: var(--wp--preset--spacing--26);
 		background:
 			linear-gradient(90deg, var(--wp--custom--zp--grid-line) 1px, transparent 1px) 0 0 / var(--wp--preset--spacing--40) var(--wp--preset--spacing--40),
@@ -1505,14 +1513,14 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 	.zoc-ben__title {
 		margin-top: var(--wp--preset--spacing--12);
 		color: var(--wp--preset--color--white);
-		font-size: var(--wp--custom--zp--fs-36);
+		font-size: var(--wp--custom--zp--fs-30);
 		font-weight: 700;
 		line-height: 1.25;
 		letter-spacing: var(--wp--custom--zp--track-tight);
 	}
 
 	.zoc-ben__sub {
-		margin-top: var(--wp--preset--spacing--16);
+		margin-top: var(--wp--preset--spacing--12);
 		color: color-mix(in srgb, var(--wp--preset--color--white) 85%, transparent);
 		font-size: var(--wp--custom--zp--fs-16);
 		line-height: 1.5;
@@ -1522,7 +1530,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--wp--preset--spacing--8);
-		margin-top: var(--wp--preset--spacing--24);
+		margin-top: var(--wp--preset--spacing--16);
 
 		li {
 			display: grid;
@@ -1559,7 +1567,7 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 	.zoc-ben__cta {
 		margin-top: auto;
-		padding-top: var(--wp--preset--spacing--40);
+		padding-top: var(--wp--preset--spacing--20);
 	}
 
 	.zoc-ben__btn {
@@ -1606,8 +1614,8 @@ $zoc-fee-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 	.zoc-ben__item {
 		display: flex;
 		position: relative;
-		gap: var(--wp--preset--spacing--18);
-		padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) var(--wp--preset--spacing--20);
+		gap: var(--wp--preset--spacing--14);
+		padding: var(--wp--preset--spacing--14) var(--wp--preset--spacing--18);
 		background: var(--wp--preset--color--white);
 		transition: background-color 0.3s ease;
 
