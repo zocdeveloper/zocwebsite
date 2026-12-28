@@ -1213,6 +1213,20 @@ final class CourseSections {
 		foreach ( $courses as $course ) {
 			$options .= '<option' . selected( $current, (string) $course, false ) . '>' . esc_html( (string) $course ) . '</option>';
 		}
+		// The same Contact Form 7 form as "Enquire Now"; the static form below while it is off.
+		$form = EnquiryForm::render_popup( $this->s( $this->d['overview'] ?? [], 'form' ), $current, $button );
+		if ( '' === $form ) {
+			$form = '<form class="zoc-pop__form" action="#" method="post" onsubmit="return false">' . "\n"
+				. '<div class="zoc-pop__field zoc-pop__field--name"><label class="screen-reader-text" for="zp-name">Full name</label><input id="zp-name" type="text" name="name" placeholder="Full name*" autocomplete="name" required></div>' . "\n"
+				. '<div class="zoc-pop__field zoc-pop__field--mail"><label class="screen-reader-text" for="zp-email">Email</label><input id="zp-email" type="email" name="email" placeholder="Work email*" autocomplete="email" required></div>' . "\n"
+				. '<div class="zoc-pop__tel">' . Countries::select( 'zp-code', 'phone_code', 'CA', 'zoc-pop__select zoc-pop__code' )
+				. '<div class="zoc-pop__field zoc-pop__field--phone"><label class="screen-reader-text" for="zp-phone">Phone number</label><input id="zp-phone" type="tel" name="phone" placeholder="Phone number*" autocomplete="tel-national" required></div></div>' . "\n"
+				. '<label class="screen-reader-text" for="zp-course">Interested course</label><select class="zoc-pop__select" id="zp-course" name="course" required>' . $options . "</select>\n"
+				. '<label class="zoc-pop__consent"><input type="checkbox" name="consent" required> <span>I agree to ZOC Learnings’ <strong>Terms &amp; Conditions</strong> and <strong>Privacy Policy</strong></span></label>' . "\n"
+				. '<button class="zoc-pop__submit" type="submit">' . esc_html( $button ) . "</button>\n"
+				. "</form>\n";
+		}
+
 		$tel = preg_replace( '/[^\d+]/', '', $phone );
 		$tel = str_starts_with( (string) $tel, '+' ) ? $tel : '+' . $tel;
 
@@ -1234,15 +1248,7 @@ final class CourseSections {
 			. '<p class="zoc-pop__eyebrow">' . esc_html( $badge ) . "</p>\n"
 			. '<h2 class="zoc-pop__title" id="zoc-pop-title">' . esc_html( $or( 'form_title', 'Talk to a ' . $t . 'Advisor' ) ) . "</h2>\n"
 			. '<p class="zoc-pop__text" id="zoc-pop-text">' . esc_html( $or( 'form_text', 'Share your details and we will walk you through batches, fees and the training grant.' ) ) . "</p>\n"
-			. '<form class="zoc-pop__form" action="#" method="post" onsubmit="return false">' . "\n"
-			. '<div class="zoc-pop__field zoc-pop__field--name"><label class="screen-reader-text" for="zp-name">Full name</label><input id="zp-name" type="text" name="name" placeholder="Full name*" autocomplete="name" required></div>' . "\n"
-			. '<div class="zoc-pop__field zoc-pop__field--mail"><label class="screen-reader-text" for="zp-email">Email</label><input id="zp-email" type="email" name="email" placeholder="Work email*" autocomplete="email" required></div>' . "\n"
-			. '<div class="zoc-pop__tel">' . Countries::select( 'zp-code', 'phone_code', 'CA', 'zoc-pop__select zoc-pop__code' )
-			. '<div class="zoc-pop__field zoc-pop__field--phone"><label class="screen-reader-text" for="zp-phone">Phone number</label><input id="zp-phone" type="tel" name="phone" placeholder="Phone number*" autocomplete="tel-national" required></div></div>' . "\n"
-			. '<label class="screen-reader-text" for="zp-course">Interested course</label><select class="zoc-pop__select" id="zp-course" name="course" required>' . $options . "</select>\n"
-			. '<label class="zoc-pop__consent"><input type="checkbox" name="consent" required> <span>I agree to ZOC Learnings’ <strong>Terms &amp; Conditions</strong> and <strong>Privacy Policy</strong></span></label>' . "\n"
-			. '<button class="zoc-pop__submit" type="submit">' . esc_html( $button ) . "</button>\n"
-			. "</form>\n"
+			. $form
 			. '<p class="zoc-pop__call">' . esc_html( '' !== $this->s( $p, 'call_label' ) ? $p['call_label'] : 'Prefer to talk?' ) . ' <a href="tel:' . esc_attr( (string) $tel ) . '">Call ' . esc_html( $phone ) . "</a></p>\n"
 			. "</div>\n"
 			. "</dialog>\n";
