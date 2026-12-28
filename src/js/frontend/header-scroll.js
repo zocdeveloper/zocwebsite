@@ -3,6 +3,8 @@
  *
  * It stays in view near the top of the page, while a menu is open (dropdown, mobile overlay) and while focus is inside it,
  * so keyboard and touch users never lose the navigation. Without JavaScript the header simply stays sticky.
+ *
+ * It also keeps the header's height in --zoctech-header-height, so a sticky bar on the page (the course tabs) can sit under it.
  */
 const HEADER = document.querySelector(
 	'.wp-site-blocks > header.wp-block-template-part'
@@ -36,6 +38,14 @@ if (HEADER) {
 
 		lastY = y;
 	};
+
+	// The height changes when the announcement strip is closed and between screen sizes.
+	new window.ResizeObserver(() => {
+		document.documentElement.style.setProperty(
+			'--zoctech-header-height',
+			`${HEADER.offsetHeight}px`
+		);
+	}).observe(HEADER);
 
 	window.addEventListener(
 		'scroll',

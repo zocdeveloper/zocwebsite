@@ -26,13 +26,14 @@ final class CourseSections {
 	 * Tab bar labels, by section anchor (the defaults; the editor's "Tab bar" section can change each one).
 	 */
 	private const TABS = [
-		'overview'     => 'Program Overview',
-		'eligibility'  => 'Eligibility Criteria',
-		'curriculum'   => 'Curriculum',
-		'benefits'     => 'Course Benefits',
-		'programs'     => 'Programs',
-		'testimonials' => 'Testimonials',
-		'faq'          => 'FAQ',
+		'overview'        => 'Program Overview',
+		'eligibility'     => 'Eligibility Criteria',
+		'curriculum'      => 'Curriculum',
+		'benefits'        => 'Course Benefits',
+		'market-insights' => 'Market Insights',
+		'course-insights' => 'Course Insights',
+		'testimonials'    => 'Testimonials',
+		'faq'             => 'FAQ',
 	];
 
 	/**
@@ -109,8 +110,8 @@ final class CourseSections {
 			[ 'section', 'curriculum', 'zoc-curr', $this->curriculum() ],
 			[ 'section', 'benefits', 'zoc-benefits', $this->benefits() ],
 			[ 'section', 'programs', 'zoc-related', $this->related() ],
-			[ 'section', '', 'zoc-snap', $this->snapshot() ],
-			[ 'section', '', 'zoc-learn', $this->learn() ],
+			[ 'section', 'market-insights', 'zoc-snap', $this->snapshot() ],
+			[ 'section', 'course-insights', 'zoc-learn', $this->learn() ],
 			[ 'section', 'testimonials', 'zoc-testi', $this->testimonials() ],
 			[ 'section', 'about', 'zoc-about', $this->about() ],
 			[ 'section', 'framework', 'zoc-fw', $this->framework() ],
@@ -277,7 +278,6 @@ final class CourseSections {
 	 */
 	private function tabs( array $anchors ): string {
 		$items = '';
-		$first = true;
 
 		foreach ( self::TABS as $anchor => $label ) {
 			if ( ! in_array( $anchor, $anchors, true ) ) {
@@ -287,8 +287,7 @@ final class CourseSections {
 			// The editor's label for this tab, else the default.
 			$label = '' !== $this->s( $this->d['tabs'] ?? [], $anchor ) ? $this->d['tabs'][ $anchor ] : $label;
 
-			$items .= "\t<li><a" . ( $first ? ' class="is-active"' : '' ) . ' href="#' . esc_attr( $anchor ) . '">' . esc_html( $label ) . "</a></li>\n";
-			$first  = false;
+			$items .= "\t<li><a href=\"#" . esc_attr( $anchor ) . '">' . esc_html( $label ) . "</a></li>\n";
 		}
 
 		return '' === $items ? '' : '<ul class="zoc-tabs__list" aria-label="On this page">' . "\n" . $items . "</ul>\n";
