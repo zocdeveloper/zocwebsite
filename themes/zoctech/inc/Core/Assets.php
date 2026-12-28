@@ -155,6 +155,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
 		$this->register_script( $this->handle( 'course-framework' ), 'js/frontend/course-framework' );
 		$this->register_script( $this->handle( 'course-popup' ), 'js/frontend/course-popup' );
+		$this->register_script( $this->handle( 'course-tabs' ), 'js/frontend/course-tabs' );
 		$this->register_script( $this->handle( 'country-code' ), 'js/frontend/country-code' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
@@ -202,6 +203,11 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		// Course pages, "What is the … Framework?": the ring of icons (the course block, or the pattern's Group).
 		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-fw' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
 			wp_enqueue_script( $this->handle( 'course-framework' ) );
+		}
+
+		// Course pages: the sticky tab bar marks the section being read (the course block, or the pattern's Group).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'zoc-tabs__list' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'course-tabs' ) );
 		}
 
 		// Phone fields with a country-code dropdown (the course block's enquiry form).
