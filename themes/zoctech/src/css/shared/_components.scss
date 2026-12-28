@@ -363,3 +363,24 @@ $page: ':is(.wp-block-post-content, .zoctech-page-content, .is-root-container)';
 
 .wp-block-query-pagination :is(.wp-block-query-pagination-previous, .wp-block-query-pagination-next):is(:hover, :focus-visible) { text-decoration: underline; }
 
+
+// ---- CAPTCHA (Cloudflare Turnstile) in Contact Form 7 forms ----------------------------------------------------
+// The widget is never narrower than 300px, so it is drawn smaller in narrow forms (the blog sidebar, small phones).
+.wpcf7-turnstile {
+	container-type: inline-size;
+	margin-block: var(--wp--preset--spacing--4);
+
+	@container (max-width: 299px) {
+
+		> div {
+			zoom: 0.9;
+		}
+	}
+
+	@container (max-width: 269px) {
+
+		> div {
+			zoom: 0.75;
+		}
+	}
+}
