@@ -87,10 +87,11 @@ class EnquiryForm implements Registrable {
 	 *
 	 * @param string $chosen  Form id, or a [contact-form-7 …] shortcode, from the course's fields.
 	 * @param string $current The page's course, selected in the dropdown.
+	 * @param string $css     Class for the form element.
 	 *
 	 * @return string The form's markup; empty when Contact Form 7 is off or there is no such form.
 	 */
-	public static function render( string $chosen, string $current ): string {
+	public static function render( string $chosen, string $current, string $css = 'zoc-enquire__form' ): string {
 		if ( ! function_exists( 'wpcf7_contact_form' ) ) {
 			return '';
 		}
@@ -118,10 +119,32 @@ class EnquiryForm implements Registrable {
 		}
 
 		self::$current = $current;
-		$html          = do_shortcode( '[contact-form-7 id="' . $id . '" html_class="zoc-enquire__form"]' );
+		$html          = do_shortcode( '[contact-form-7 id="' . $id . '" html_class="' . esc_attr( $css ) . '"]' );
 		self::$current = '';
 
 		return $html;
+	}
+
+	/**
+	 * The same form for the advisor popup: its own field ids (the page has the form twice) and the popup's button.
+	 *
+	 * @param string $chosen  Form id or shortcode, from the course's fields.
+	 * @param string $current The page's course, selected in the dropdown.
+	 * @param string $button  Button label.
+	 *
+	 * @return string The form's markup; empty when Contact Form 7 is off or there is no such form.
+	 */
+	public static function render_popup( string $chosen, string $current, string $button ): string {
+		$html = self::render( $chosen, $current, 'zoc-pop__form' );
+		$html = (string) preg_replace( '/\b(id|for)="zoc-(?!pop)/', '$1="zoc-pop-', $html );
+		// Contact Form 7 leaves out an id the page already has, so the labels' fields get theirs back.
+		$html = (string) preg_replace( '/<(input|select)\b(?![^>]*\sid=)(?=[^>]*\sname="(your-[\w-]+)")/', '<$1 id="zoc-pop-$2"', $html );
+
+		return (string) preg_replace_callback(
+			'/<button class="[^"]*\bwpcf7-submit\b[^"]*" type="submit">.*?<\/button>/s',
+			static fn (): string => '<button class="zoc-pop__submit wpcf7-submit" type="submit">' . esc_html( $button ) . '</button>',
+			$html
+		);
 	}
 
 	/**

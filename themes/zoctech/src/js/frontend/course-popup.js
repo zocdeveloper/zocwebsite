@@ -42,7 +42,9 @@ const open = () => {
 	// With a mouse, the cursor goes to the name field (as a form invites); on touch screens the box itself takes
 	// focus, so the keyboard does not jump up before the visitor has read it.
 	if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-		dialog.querySelector('input:not([type="checkbox"])')?.focus();
+		dialog
+			.querySelector('input:not([type="checkbox"], [type="hidden"])')
+			?.focus();
 	} else {
 		dialog.focus();
 	}
@@ -74,6 +76,14 @@ if (dialog && typeof dialog.showModal === 'function') {
 	dialog.addEventListener('click', (event) => {
 		if (event.target === dialog) {
 			dialog.close();
+		}
+	});
+
+	// Contact Form 7 renews only the first CAPTCHA on the page after a submission; the popup's form is the second.
+	dialog.addEventListener('wpcf7submit', () => {
+		const captcha = dialog.querySelector('.cf-turnstile');
+		if (captcha) {
+			window.turnstile?.reset(captcha);
 		}
 	});
 

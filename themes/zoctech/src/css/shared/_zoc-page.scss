@@ -4299,13 +4299,15 @@ html:has(.zoc-pop[open]) {
 	}
 
 	// An icon inside the field, on the left.
-	.zoc-pop__field {
+	.zoc-pop__field,
+	.wpcf7-form-control-wrap:is([data-name="your-name"], [data-name="your-email"], [data-name="your-phone"]) {
+		display: block;
 		position: relative;
 
 		&::before {
 			content: "";
 			position: absolute;
-			top: 50%;
+			top: var(--wp--custom--size--22); // the middle of the field, also with an error message under it
 			left: var(--wp--preset--spacing--14);
 			z-index: 1;
 			width: var(--wp--preset--spacing--16);
@@ -4320,33 +4322,37 @@ html:has(.zoc-pop[open]) {
 		}
 	}
 
-	.zoc-pop__field--name::before {
+	.zoc-pop__field--name::before,
+	[data-name="your-name"]::before {
 		mask: $zoc-pop-user center / contain no-repeat;
 	}
 
-	.zoc-pop__field--mail::before {
+	.zoc-pop__field--mail::before,
+	[data-name="your-email"]::before {
 		mask: $zoc-pop-mail center / contain no-repeat;
 	}
 
-	.zoc-pop__field--phone::before {
+	.zoc-pop__field--phone::before,
+	[data-name="your-phone"]::before {
 		mask: $zoc-pop-phone center / contain no-repeat;
 	}
 
 	// Phone: the country-code picker (flag and dial code; country names while open) beside the number.
-	.zoc-pop__tel {
+	.zoc-pop__tel,
+	.zoc-enquire__phone {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: var(--wp--preset--spacing--8);
 	}
 
-	.zoc-pop__form .zoc-pop__code {
+	.zoc-pop__form :is(.zoc-pop__code, [name="your-code"]) {
 		width: auto;
 		min-width: var(--wp--custom--size--85);
 		font-weight: 600;
 		cursor: pointer;
 	}
 
-	.zoc-pop__form .zoc-pop__select {
+	.zoc-pop__form select {
 		padding-right: var(--wp--preset--spacing--36);
 		background-image: $zoc-pop-chevron;
 		background-repeat: no-repeat;
@@ -4356,7 +4362,8 @@ html:has(.zoc-pop[open]) {
 		cursor: pointer;
 	}
 
-	.zoc-pop__consent {
+	.zoc-pop__consent,
+	.wpcf7-acceptance label {
 		display: flex;
 		gap: var(--wp--preset--spacing--8);
 		align-items: flex-start;
@@ -4418,6 +4425,71 @@ html:has(.zoc-pop[open]) {
 	// Faded until the terms are ticked (still clickable, so the browser can say what is missing).
 	.zoc-pop__form:has([name="consent"]:not(:checked)) .zoc-pop__submit {
 		opacity: 0.55;
+	}
+
+	// Contact Form 7's wrappers and messages.
+	.wpcf7 {
+		margin: 0;
+	}
+
+	.zoc-cf7 {
+		display: grid;
+		gap: var(--wp--preset--spacing--12);
+	}
+
+	.hidden-fields-container,
+	.wpcf7-spinner,
+	.wpcf7-response-output:empty {
+		display: none;
+	}
+
+	.wpcf7-acceptance .wpcf7-list-item {
+		display: block;
+		margin: 0;
+	}
+
+	.wpcf7-turnstile {
+		margin-block: 0;
+	}
+
+	.zoc-pop__form .wpcf7-form-control.wpcf7-not-valid {
+		border-color: var(--wp--preset--color--danger);
+	}
+
+	.wpcf7-not-valid-tip {
+		display: block;
+		margin: var(--wp--preset--spacing--4) var(--wp--preset--spacing--12) 0;
+		color: var(--wp--preset--color--danger);
+		font-size: var(--wp--custom--zp--fs-12);
+		line-height: 1.33;
+	}
+
+	.zoc-pop__submit:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+
+	.submitting .zoc-pop__submit {
+		opacity: 0.7;
+		cursor: progress;
+	}
+
+	.zoc-pop__form.wpcf7-form .wpcf7-response-output {
+		margin: 0;
+		padding: var(--wp--preset--spacing--10) var(--wp--preset--spacing--12);
+		border: 1px solid color-mix(in srgb, var(--wp--preset--color--danger) 35%, transparent);
+		border-radius: var(--wp--preset--spacing--12);
+		background: var(--wp--preset--color--zoc-rose);
+		color: var(--wp--preset--color--danger);
+		font-size: var(--wp--custom--zp--fs-13);
+		line-height: 1.4;
+		text-align: center;
+	}
+
+	.zoc-pop__form.sent .wpcf7-response-output {
+		border-color: var(--wp--preset--color--zoc-mint-border);
+		background: var(--wp--preset--color--zoc-mint);
+		color: var(--wp--preset--color--zoc-navy);
 	}
 
 	.zoc-pop__call {
