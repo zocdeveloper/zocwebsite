@@ -93,6 +93,20 @@ class PageStyles implements Registrable {
 	private array $needed = [];
 
 	/**
+	 * Names of the Zoctech blocks rendered on the current page.
+	 *
+	 * @var array<string, true>
+	 */
+	private array $rendered = [];
+
+	/**
+	 * Whether the page has the blog templates' own stylesheet (parts/blog-styles.html).
+	 *
+	 * @var bool
+	 */
+	private bool $has_blog_styles = false;
+
+	/**
 	 * Register hooks.
 	 *
 	 * @since 1.1.94
@@ -100,21 +114,8 @@ class PageStyles implements Registrable {
 	public function register_hooks(): void {
 		add_action( 'init', [ $this, 'register_styles' ] );
 		add_filter( 'render_block', [ $this, 'collect' ], 10, 2 );
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_base' ], 15 );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_needed' ], 20 );
 		add_action( 'enqueue_block_assets', [ $this, 'enqueue_in_editor' ] );
-	}
-
-	/**
-	 * Load the shared section styles on every front-end page, not only where an Zoctech block asks for them: the footer
-	 * (on every page) takes its newsletter form's fields from them (_contact-form-7.scss). Without them the blog
-	 * archives, search and 404 showed an unstyled field that ran out of its column at tablet width. Everything else in
-	 * them is scoped to Zoctech sections, so those pages are otherwise unchanged.
-	 *
-	 * @since 1.1.102
-	 */
-	public function enqueue_base(): void {
-		wp_enqueue_style( 'zoctech-base' );
 	}
 
 	/**
@@ -181,9 +182,17 @@ class PageStyles implements Registrable {
 	 * @return string The HTML, unchanged.
 	 */
 	public function collect( string $content, array $block ): string {
-		if ( str_starts_with( (string) ( $block['blockName'] ?? '' ), 'zoctech/' ) ) {
-			foreach ( $this->matches( $content ) as $name ) {
-				$this->needed[ $name ] = true;
+		$name = (string) ( $block['blockName'] ?? '' );
+
+		if ( 'core/html' === $name && str_contains( $content, 'id="zoc-blog-styles"' ) ) {
+			$this->has_blog_styles = true;
+		}
+
+		if ( str_starts_with( $name, 'zoctech/' ) ) {
+			$this->rendered[ $name ] = true;
+
+			foreach ( $this->matches( $content ) as $style ) {
+				$this->needed[ $style ] = true;
 			}
 		}
 
@@ -232,6 +241,17 @@ class PageStyles implements Registrable {
 	 * @since 1.1.94
 	 */
 	public function enqueue_needed(): void {
+		// The blog templates are Section blocks with a complete stylesheet of their own; the shared section styles
+		// would change their spacing and text. Any other Zoctech block on the page still needs them.
+		if ( $this->has_blog_styles && [] === array_diff( array_keys( $this->rendered ), [ 'zoctech/section' ] ) ) {
+			foreach ( wp_styles()->queue as $handle ) {
+				if ( preg_match( '/^zoctech-(base|page-|section-style)/', $handle ) ) {
+					wp_dequeue_style( $handle );
+				}
+			}
+			return;
+		}
+
 		if ( wp_style_is( 'zoctech-base', 'enqueued' ) ) {
 			$this->apply( $this->needed() );
 		}

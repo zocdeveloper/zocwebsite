@@ -273,8 +273,28 @@ $zoc-ann-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 		img {
 			display: block;
-			width: var(--wp--custom--size--230);
+			width: var(--wp--custom--size--176);
 			height: auto;
+		}
+	}
+
+	// "18+ Years": its own badge beside the logo, not part of it.
+	.zoc-header__years {
+		flex: none;
+		margin: 0 auto 0 0;
+		padding: var(--wp--preset--spacing--4) var(--wp--preset--spacing--12);
+		border-radius: var(--wp--custom--size--999);
+		background: var(--wp--preset--color--zoc-ice);
+		color: var(--wp--preset--color--zoc-navy);
+		font-family: var(--wp--preset--font-family--manrope);
+		font-size: var(--wp--custom--zp--fs-14);
+		font-weight: 600;
+		line-height: 1.43;
+		white-space: nowrap;
+
+		strong {
+			color: var(--wp--preset--color--zoc-blue);
+			font-weight: 800;
 		}
 	}
 
@@ -287,8 +307,17 @@ $zoc-ann-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 	@media (max-width: #{$bp-narrow - 1}) {
 
+		.zoc-header__inner {
+			gap: var(--wp--preset--spacing--12);
+		}
+
 		.zoc-header__logo img {
-			width: var(--wp--custom--size--190);
+			width: var(--wp--custom--size--144);
+		}
+
+		.zoc-header__years {
+			padding-inline: var(--wp--preset--spacing--10);
+			font-size: var(--wp--custom--zp--fs-12);
 		}
 	}
 }
@@ -538,7 +567,7 @@ $zoc-ann-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 		img {
 			display: block;
-			width: var(--wp--custom--size--190);
+			width: var(--wp--custom--size--144);
 			height: auto;
 		}
 	}
@@ -723,18 +752,49 @@ $zoc-foot-linkedin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 		gap: var(--wp--preset--spacing--40);
 	}
 
-	.zoc-footer__logo {
-		display: inline-block;
-		padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--16);
-		border: 1px solid var(--wp--custom--zp--line-soft);
-		border-radius: var(--wp--preset--spacing--16);
-		background: var(--wp--preset--color--white);
-		box-shadow: var(--wp--custom--zp--shadow-soft);
+	// The logo and "18+ Years" side by side, as in the header.
+	.zoc-footer__brand {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--12) var(--wp--preset--spacing--24);
+		align-items: center;
+	}
 
-		img {
+	.zoc-footer__logo img {
+		display: block;
+		width: var(--wp--custom--size--176);
+		height: auto;
+		mix-blend-mode: multiply; // the logo's white background takes the footer's colour
+	}
+
+	.zoc-footer__years {
+		padding: var(--wp--preset--spacing--4) var(--wp--preset--spacing--12);
+		border: 1px solid var(--wp--preset--color--zoc-ice-border);
+		border-radius: var(--wp--custom--size--999);
+		background: var(--wp--preset--color--white);
+		color: var(--wp--preset--color--zoc-navy);
+		font-size: var(--wp--custom--zp--fs-14);
+		font-weight: 600;
+		line-height: 1.43;
+		white-space: nowrap;
+
+		strong {
+			color: var(--wp--preset--color--zoc-blue);
+			font-weight: 800;
+		}
+	}
+
+	.zoc-footer__linkedin {
+		display: inline-block;
+		padding-block: var(--wp--preset--spacing--10); // a comfortable tap height around the small logo
+		transition: opacity 0.3s ease;
+
+		&:hover {
+			opacity: 0.8;
+		}
+
+		svg {
 			display: block;
-			width: auto;
-			height: var(--wp--custom--size--40);
 		}
 	}
 
