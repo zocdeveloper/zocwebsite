@@ -65,5 +65,7 @@
 .zoctech-section .bp-content .bp-cta-img{display:none}
 @media(max-width:640px){.zoctech-section .bp-content .wp-block-table:not(.is-style-table-compare) table:has(tr>:nth-child(3)){min-width:540px}.zoctech-section .bp-content .bp-strip{border-radius:20px;padding:24px 20px}.zoctech-section .bp-content .bp-strip:before{right:-20px;top:-40px}}
 @media(prefers-reduced-motion:reduce){.zoctech-section .bp-content .bp-strip:after{animation:none}.zoctech-section :is(.bp-reading,.bp-rel-card){transition:none}}
+/* Short windows: the form scrolls away and only the article menu stays, so it never runs over the banner below. */
+@media(max-height:820px){.zoctech-section .bp-aside{align-self:stretch;max-height:none;position:static}.zoctech-section .bp-sticky{max-height:calc(100vh - var(--bp-sticky-top) - 60px);position:sticky;top:var(--bp-sticky-top)}}
 </style>
 <!-- /wp:html -->
