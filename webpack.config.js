@@ -307,7 +307,8 @@ class CleanBuildPlugin {
 	static cleaned = false;
 
 	/**
-	 * Clean the full build directory once when webpack starts.
+	 * Clean this build's output once when webpack starts. The blocks are left alone: `build:blocks` makes them, and
+	 * without them the pages built from Zoctech blocks lose their styles.
 	 *
 	 * Multiple compilers share this plugin through `sharedConfig`; the static
 	 * flag prevents watch rebuilds or sibling compilers from deleting each
@@ -322,10 +323,17 @@ class CleanBuildPlugin {
 			}
 
 			CleanBuildPlugin.cleaned = true;
-			fs.rmSync(ASSETS_BUILD_DIR, {
-				force: true,
-				recursive: true,
-			});
+			if (!fs.existsSync(ASSETS_BUILD_DIR)) {
+				return;
+			}
+			fs.readdirSync(ASSETS_BUILD_DIR)
+				.filter((name) => name !== 'blocks')
+				.forEach((name) =>
+					fs.rmSync(path.join(ASSETS_BUILD_DIR, name), {
+						force: true,
+						recursive: true,
+					})
+				);
 		};
 
 		compiler.hooks.beforeRun.tap('CleanBuildPlugin', clean);

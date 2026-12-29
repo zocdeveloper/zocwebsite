@@ -51,24 +51,40 @@ class PageStylesTest extends TestCase {
 		$this->assertGreaterThan( 0, has_filter( 'render_block', [ $this->instance, 'collect' ] ) );
 		$this->assertGreaterThan( 0, has_action( 'wp_enqueue_scripts', [ $this->instance, 'enqueue_needed' ] ) );
 		$this->assertGreaterThan( 0, has_action( 'enqueue_block_assets', [ $this->instance, 'enqueue_in_editor' ] ) );
-		$this->assertLessThan( has_action( 'wp_enqueue_scripts', [ $this->instance, 'enqueue_needed' ] ), has_action( 'wp_enqueue_scripts', [ $this->instance, 'enqueue_base' ] ), 'The shared styles are enqueued before the page styles are ordered.' );
 	}
 
 	/**
-	 * The footer (on every page) uses the shared form styles: the shared styles load on pages without Zoctech blocks too
-	 * (the blog archives, search, 404), where the footer's newsletter form was unstyled and overflowed at 1024px.
+	 * The shared styles stay off pages without Zoctech blocks (course pages, custom HTML pages), whose own design they
+	 * would override.
 	 */
-	public function test_shared_styles_load_on_every_front_end_page(): void {
+	public function test_shared_styles_stay_off_pages_without_blocks(): void {
 		wp_register_style( 'zoctech-base', 'https://example.test/base-end.css', PageStyles::base_handles(), '1' );
 		$this->instance->register_styles();
 		wp_dequeue_style( 'zoctech-base' );
-		$this->assertFalse( wp_style_is( 'zoctech-base', 'enqueued' ) );
 
-		$this->instance->enqueue_base();
 		$this->instance->enqueue_needed();
 
+		$this->assertFalse( wp_style_is( 'zoctech-base', 'enqueued' ) );
+	}
+
+	/**
+	 * The blog templates (Section blocks with their own stylesheet) go without the shared styles; with any other
+	 * Zoctech block on the page the shared styles stay.
+	 */
+	public function test_blog_templates_use_only_their_own_styles(): void {
+		wp_register_style( 'zoctech-base', 'https://example.test/base-end.css', PageStyles::base_handles(), '1' );
+		$this->instance->register_styles();
+
+		$this->instance->collect( '<style id="zoc-blog-styles"></style>', [ 'blockName' => 'core/html' ] );
+		$this->instance->collect( '<section class="zoctech-section bp-hero"></section>', [ 'blockName' => 'zoctech/section' ] );
+		wp_enqueue_style( 'zoctech-base' );
+		$this->instance->enqueue_needed();
+		$this->assertFalse( wp_style_is( 'zoctech-base', 'enqueued' ) );
+
+		$this->instance->collect( '<section class="zoctech-section"></section>', [ 'blockName' => 'zoctech/cta' ] );
+		wp_enqueue_style( 'zoctech-base' );
+		$this->instance->enqueue_needed();
 		$this->assertTrue( wp_style_is( 'zoctech-base', 'enqueued' ) );
-		$this->assertSame( PageStyles::base_handles(), wp_styles()->query( 'zoctech-base' )->deps, 'No page styles on a page without Zoctech blocks.' );
 
 		wp_dequeue_style( 'zoctech-base' );
 	}
