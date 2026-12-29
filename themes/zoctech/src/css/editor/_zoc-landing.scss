@@ -1,0 +1,31 @@
+/* stylelint-disable selector-class-pattern -- BEM names, and WordPress core's own block classes. */
+
+// The editor wraps a list item's text and an image in boxes of its own: these keep the Home and category pages'
+// small layouts as on the site.
+.zoc-lp {
+
+	.zoc-cat__facts li > .block-editor-rich-text__editable {
+		display: grid;
+		grid-column: 2 / -1;
+		grid-template-columns: var(--wp--custom--size--72) minmax(0, 1fr);
+		gap: var(--wp--preset--spacing--9);
+	}
+
+	.zoc-snap__legend li > .block-editor-rich-text__editable {
+		display: flex;
+		flex: 1;
+	}
+
+	// The editor sets "height: auto" on the image itself, so only a maximum holds.
+	.zoc-home__better img {
+		max-height: var(--wp--preset--spacing--30);
+	}
+
+	.zoc-cat__faces img {
+		max-height: var(--wp--custom--size--42);
+	}
+
+	.zoc-home__better-btns {
+		flex-wrap: nowrap;
+	}
+}
