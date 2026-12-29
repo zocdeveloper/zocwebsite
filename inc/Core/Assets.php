@@ -158,6 +158,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$this->register_script( $this->handle( 'course-tabs' ), 'js/frontend/course-tabs' );
 		$this->register_script( $this->handle( 'country-code' ), 'js/frontend/country-code' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
+		$this->register_script( $this->handle( 'zoc-home' ), 'js/frontend/zoc-home' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
 		if ( $this->is_tailwind_enabled() ) {
@@ -218,6 +219,11 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		// Course pages: the advisor popup (the course block, or the pattern's Group).
 		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-pop' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
 			wp_enqueue_script( $this->handle( 'course-popup' ) );
+		}
+
+		// The ZOC Home page: course tabs, moving rows and the office map (the pattern's outer Group).
+		if ( 'core/group' === ( $block['blockName'] ?? '' ) && in_array( 'zoc-home', explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) ), true ) ) {
+			wp_enqueue_script( $this->handle( 'zoc-home' ) );
 		}
 
 		// About Us, "Study from anywhere": the interactive partner-centre map (an Zoctech Section with the ab-map class).
