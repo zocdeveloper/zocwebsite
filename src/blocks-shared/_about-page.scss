@@ -3,6 +3,52 @@
 
 $navy: var(--wp--preset--color--navy);
 
+/* ---------- ZOC Learnings colours: the palette's IMET names point to the ZOC ones on this page (its blocks' sections too) ---------- */
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section {
+	--wp--preset--color--navy: var(--wp--preset--color--zoc-navy);
+	--wp--preset--color--navy-deep: var(--wp--preset--color--zoc-navy);
+	--wp--preset--color--blue: var(--wp--preset--color--zoc-blue);
+	--wp--preset--color--gold: var(--wp--preset--color--zoc-blue);
+	--wp--preset--color--gold-dark: var(--wp--preset--color--zoc-blue-dark);
+	--wp--preset--color--gold-soft: var(--wp--preset--color--zoc-ice-border);
+	--wp--preset--color--lavender: var(--wp--preset--color--zoc-ice);
+	--wp--preset--color--cream: var(--wp--preset--color--zoc-frost);
+	--wp--preset--color--peach: var(--wp--preset--color--zoc-ice);
+	--wp--preset--color--sky: var(--wp--preset--color--zoc-ice-border);
+	--wp--preset--color--line: var(--wp--preset--color--zoc-ice-border);
+	--wp--preset--color--card: var(--wp--preset--color--zoc-frost);
+}
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section .wp-block-button.btn-navy .wp-block-button__link {
+	border-color: var(--wp--preset--color--zoc-blue);
+	border-radius: var(--wp--custom--size--999);
+	background: var(--wp--preset--color--zoc-blue);
+}
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section .wp-block-button.btn-navy .wp-block-button__link:hover {
+	border-color: var(--wp--preset--color--zoc-blue-dark);
+	background: var(--wp--preset--color--zoc-blue-dark);
+}
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section .eyebrow-line { color: var(--wp--preset--color--zoc-blue); }
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section.faq {
+	--faq-gold: var(--wp--preset--color--zoc-blue);
+	--faq-gold-soft: var(--wp--preset--color--zoc-ice);
+}
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section.faq .faq-links a:not(:hover, :focus-visible) { color: var(--wp--preset--color--zoc-blue-dark); }
+
+/* Headings: the weight and card sizes of the other ZOC pages. */
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section :is(h1, h2, h3, h4) { font-weight: 700; }
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section :is(.ab-usp-card, .ab-gc) h3 { font-size: var(--wp--preset--font-size--large); }
+
+:is(.wp-block-post-content, .zoctech-page-content):has(> .zoctech-section.ab-hero) > .zoctech-section :is(.ab-gain-panel, .ab-gallery-head) h3 { font-size: var(--wp--preset--font-size--card-title); }
+
+/* Light blue on the navy cards, where the brand blue is too dark to read. */
+.zoctech-section :is(.ab-mentor-lead, .ab-orbit-node.is-active, .ab-usp-card.is-navy) { --wp--preset--color--gold: var(--wp--preset--color--zoc-sky); }
+
 /* ---------- Shared bits ---------- */
 .zoctech-section[class*=" ab-"] .sec-head.is-left { text-align: left; }
 
