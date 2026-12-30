@@ -3,4 +3,9 @@
 @use "../shared/design-system";
 @use "../shared/components";
 @use "../shared/zoc-page";
+@use "../shared/zoc-contact";
+@use "../shared/zoc-landing";
+@use "../shared/zoc-category";
+@use "../shared/zoc-home";
 @use "blog-layout";
+@use "zoc-landing" as editor-zoc-landing;

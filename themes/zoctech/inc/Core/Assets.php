@@ -151,8 +151,14 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		wp_style_add_data( $this->handle( 'core-navigation' ), 'path', ZOCTECH_PATH . '/assets/build/css/frontend/core-navigation.css' );
 		$this->register_script( $this->handle( 'footer-accordion' ), 'js/frontend/footer-accordion' );
 		$this->register_script( $this->handle( 'header-scroll' ), 'js/frontend/header-scroll' );
+		$this->register_script( $this->handle( 'announcement-strip' ), 'js/frontend/announcement-strip' );
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
+		$this->register_script( $this->handle( 'course-framework' ), 'js/frontend/course-framework' );
+		$this->register_script( $this->handle( 'course-popup' ), 'js/frontend/course-popup' );
+		$this->register_script( $this->handle( 'course-tabs' ), 'js/frontend/course-tabs' );
+		$this->register_script( $this->handle( 'country-code' ), 'js/frontend/country-code' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
+		$this->register_script( $this->handle( 'zoc-home' ), 'js/frontend/zoc-home' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
 		if ( $this->is_tailwind_enabled() ) {
@@ -180,13 +186,44 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		}
 
 		// The footer's link groups are Details blocks that collapse on phones.
-		if ( ! empty( $block['blockName'] ) && 'core/details' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'zoctech-footer-acc' ) ) {
+		$is_footer_acc = 'core/details' === ( $block['blockName'] ?? '' ) && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'zoctech-footer-acc' );
+		if ( $is_footer_acc || ( 'core/html' === ( $block['blockName'] ?? '' ) && str_contains( $markup, 'zoctech-footer-acc' ) ) ) {
 			wp_enqueue_script( $this->handle( 'footer-accordion' ) );
+		}
+
+		// The announcement strip above the header (parts/promo-bar.html): rotating messages, pause and close.
+		if ( 'core/html' === ( $block['blockName'] ?? '' ) && str_contains( $markup, 'zoc-ann__list' ) ) {
+			wp_enqueue_script( $this->handle( 'announcement-strip' ) );
 		}
 
 		// About Us, "What you gain with Zoctech": the interactive orbit (an Zoctech Section with the ab-gain-intro class).
 		if ( ! empty( $block['blockName'] ) && 'zoctech/section' === $block['blockName'] && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'ab-gain-intro' ) ) {
 			wp_enqueue_script( $this->handle( 'gain-orbit' ) );
+		}
+
+		// Course pages, "What is the … Framework?": the ring of icons (the course block, or the pattern's Group).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-fw' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'course-framework' ) );
+		}
+
+		// Course pages: the sticky tab bar marks the section being read (the course block, or the pattern's Group).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'zoc-tabs__list' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'course-tabs' ) );
+		}
+
+		// Phone fields with a country-code dropdown (the course block's enquiry form).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'tel-country-code' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'country-code' ) );
+		}
+
+		// Course pages: the advisor popup (the course block, or the pattern's Group).
+		if ( ! empty( $block['blockName'] ) && str_contains( $markup, 'data-zoc-pop' ) && in_array( $block['blockName'], [ 'zoctech/course-page', 'core/group' ], true ) ) {
+			wp_enqueue_script( $this->handle( 'course-popup' ) );
+		}
+
+		// The ZOC Home page: course tabs, moving rows and the office map (the pattern's outer Group).
+		if ( 'core/group' === ( $block['blockName'] ?? '' ) && in_array( 'zoc-home', explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) ), true ) ) {
+			wp_enqueue_script( $this->handle( 'zoc-home' ) );
 		}
 
 		// About Us, "Study from anywhere": the interactive partner-centre map (an Zoctech Section with the ab-map class).

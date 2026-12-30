@@ -2,6 +2,114 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.132 - 2026-12-24
+
+### Added
+
+- Course pages: an advisor popup like the reference, in ZOC colours. A ZOC-blue panel with the grid pattern (badge, headline, yellow ticks, a tilted "On your advisor call" card with a floating grant sticker, three figures) beside a short form (name, email, +1 phone, course, consent, Speak to Advisor, a call link); phones show the form alone. Opens after 9 seconds, once per browser session, not while the visitor is typing in a form; closes with ×, Escape or a click outside (course-popup.js, a native dialog). New "Advisor popup" fields in zoctech-core 1.2.2; empty fields use wording built from the course's short name.
+
+### Changed
+
+- Course pages, advisor popup: the fixed "🇨🇦 +1" chip is now the same 245-country picker as the Overview form (flag and dial code; country names while open), styled as a pill. Focused dropdowns in the popup keep their arrow.
+- Course enquiry form: the phone number is a `[phone_number* …]` tag (text field with the phone keypad, 6 to 15 digits checked on the server), not Contact Form 7's `[tel]`. Scripts that add their own country picker to every tel field (staging's intl-tel-input snippet) leave it alone, so only the theme's picker shows.
+- Course pages, hero: the intro is capped at 672px wide, so long text stays left of the photo.
+- Course pages, Overview enquiry form now runs on Contact Form 7. The course uses the form chosen in its new "Contact Form 7 form" field, else the form titled "Course Enquiry"; the static form shows only while the plugin is off. New `EnquiryForm` module (`inc/Modules/Course/EnquiryForm.php`):
+  - a `[country_code* name default:CA]` form tag that draws the 245-country picker and checks the submitted code;
+  - the `your-course` dropdown lists the published courses, with the page's course selected;
+  - theme-laid-out forms (markup starting with `<div class="zoc-cf7">`) skip Contact Form 7's automatic paragraphs.
+  Errors, the sending state and the sent/failed messages are styled in ZOC colours.
+- Course pages, Overview enquiry form: the fixed Canada flag is now a country-code dropdown of 245 countries (flag and dial code, Canada first selected). It shares one bordered box with the phone number. While open, it lists each country by name ("🇨🇦 Canada (+1)"); closed, it stays short ("🇨🇦 +1"). New `Countries` class (`inc/Modules/Course/Countries.php`) and `country-code.js`, loaded only where such a field is on the page. The phone number now accepts 6 to 15 digits.
+- Colours, course pages and every page's top strip and footer: no more yellow or orange. Buttons on blue or navy panels are white with ZOC-blue text (Benefits, Training fee). Figures, eyebrows and ticks on blue panels are white or ice, and links on the dark hero are ZOC sky. Accent bars, icon tiles and dots use a ZOC blue-to-sky gradient. The fifth donut colour is ZOC aqua, and the popup's grant badge is white with blue text.
+- Course pages, hero: after the Speak to Advisor button, a text line "Training a team? Request a corporate training quote", with the second part as a yellow underlined link (not a button), as in the reference. It sits beside the button on desktop and under it on phones. Three new editor fields set the text, the link text and the link (empty: the enquiry form).
+- Course pages, hero photo: replaced with a sharp, unfiltered photo (`assets/images/zoc/v2/hero-photo-clean.webp`). The old `hero-bg.webp` had a frosted panel and a blurred band baked into the image where the logo box used to sit. On desktop the photo sits on the right, its left edge fading into the dark background behind the text, and the dark shade no longer covers it.
+- Course pages, hero: the PMP page and the sample data no longer show the "Enrolled" pill, the Google rating, the Download Brochure button or the "Training Aligned with Global Certification Bodies" logo box. The editor fields stay, empty, so any course can still use them.
+- Course pages, Related programs rebuilt after the reference as "Explore other … Courses": the heading with a small "Related Courses" label on the right, then a row of white course cards (name, one line, "View course" with an arrow). Five per row, three on tablets, two on phones. The editor now asks only for the heading, label, link text and each course's name, line and link; the photos, badges and Apply/Know More buttons are gone.
+- Every page: the earlier call-to-action band is back as its own section, half over the page and half over the top of the footer ("Not sure which certification fits your career?", Book Free Session and the phone number on a navy-to-blue strip), in place of the "Next batch enrolling" card.
+- Course pages, Training fee and grant rebuilt after the reference (was a background image): the fee on ZOC blue (a small currency before the large amount, a note pill), a white ribbon with the grant percentage notched at the bottom, and the grant panel on navy with the grid pattern, an orange button and three yellow-ticked lines; stacked on phones. Editor: new currency, button link and ticked-lines fields; the background image field is gone. An amount saved as "USD $ 350" is split into currency and amount by itself.
+- Course pages, Course benefits rebuilt after the reference (was two scrolling rows of cards): a ZOC-blue panel with the grid pattern (yellow eyebrow, heading, text, three figure chips, an orange "Speak to Advisor" button) beside a grid of numbered benefits (01-08), two per row, each with a line icon on an ice tile and an orange bar on hover. Editor: icons are picked from a list (no image to upload; cards saved with an image get the reference's icon for their place); new panel figures (empty: the snapshot's stat tiles) and button link fields. Five icons added to the shared set (wrench, handshake, dollar badge, repeat, clipboard).
+- Course editor matches the page (needs zoctech-core 1.2.2). Snapshot: the chart image fields and the stat icon and colour fields are gone (the charts and icons are drawn in code); the industry names and shares are one table (Industry | Share), and saved content moves to it by itself; new "text under the %" field; fields in page order with "Industry chart / Salary chart / Stat tiles / Career chart / Job roles" labels. New label fields: tab bar (each tab), related programs (Apply Now, Know More), testimonials (View More), blog cards (Read More), FAQ (Other FAQs), popup (Prefer to talk?). Every one of the 175 fields was checked to change the page.
+- Course pages, Latest blogs: the editor's "Blog tag" is now a dropdown of the site's tags and categories (with post counts). The cards show only the newest posts with that tag, so each course shows its own posts (needs zoctech-core 1.2.2); with none yet, posts mentioning the tag's name, then the latest posts, fill in. Each card's thumbnail is the post's featured image, else the first image in the post, else the blue panel with the course name.
+- Course pages, career impact snapshot ("Market insights") rebuilt after the reference in ZOC colours: one white card; the industry donut drawn in code (the first share in the middle) with its legend and shares; average-salary bars (the certified bar in ZOC blue); three ZOC-blue stat tiles with drawn icons; the career-progression line drawn from the steps, with the 25% figure and tags; the top job roles fading to yellow. New fields: salary heading, trend subheading, career steps, figure, figure text, tags. The eyebrow now reads "Market Insights" (it said "Related Programs").
+- Fonts (whole site) follow the reference: Sora for headings and figures, Manrope for body text, both self-hosted (assets/fonts). They replace Montserrat, Inter and Figtree everywhere; the old families stay registered so nothing saved in the editor breaks.
+- Footer (every page) redesigned after the reference, light: a pale ZOC-blue to white ground, navy text, blue accents; about (logo on a white tile, text, three figures with orange dots), Company links with a LinkedIn tile, Courses by Category and Top Category; a "Best-selling courses" strip of pills; the five offices (navy names, blue pins); a white copyright band; a "Courses by location" dropdown in a bordered panel; the disclaimer shown in full; the copyright bar. The pinned contact strip is unchanged.
+- Course pages, Latest blogs: three white cards with a rounded photo (or a ZOC-blue panel with the course's tag), the title, a short excerpt and "Read More »"; the heading's last word in blue. Automatic posts bring their featured image and excerpt; typed-in posts get Photo and Excerpt fields (their old card colour is no longer used). A centred "Read More Blogs ↗" pill under the cards links to the blog page (label and link editable).
+
+## 1.1.131 - 2026-12-23
+
+### Changed
+
+- Course pages, Course framework: matched to the reference design in ZOC colours. A white card (gradient icon, heading, a pill badge such as "42% of Exam", text, a blue-ticked list and a "Download Full Syllabus" button) beside a 336px ring: a pale circle, a slowly turning dashed one, a white centre ("18+ / Years of Excellence" and a blue pill with the course's tag: the new Centre tag field, or the first word of the course name, e.g. PMP; it replaces the Centre logo field) and six labelled icons; the chosen icon fills blue with a halo. Phones get a scrolling row of pills instead of the ring. New card fields (needs zoctech-core 1.2.1): ring label, badge, button label and link; new ring icons: layers, cog, globe, rocket.
+- Course pages on phones: the enrolled pill and Google rating share one line; hero ticks sit beside the first line of a wrapped point; the on-page tab bar is white with a blue underline under the active tab; the career snapshot loses its card-in-a-card; bigger tap targets for the footer's location and disclaimer toggles and the strip's close button.
+
+## 1.1.130 - 2026-12-23
+
+### Changed
+
+- Course pages, Course insights (the Learn more tabs): matched to the reference design measure for measure, in ZOC colours. An ice-to-white band; an uppercase eyebrow with a short orange line; the title 672px wide; a 1120px bar of equal pill tabs (the active one navy to blue with a glow); one white card per tab (26px corners, 32px padding) with a two-column checklist of outlined green ticks and an orange "Outcome:" footer; rows lift on hover. A Skills line starting with "Outcome:" now becomes the card's footer too.
+
+## 1.1.129 - 2026-12-23
+
+### Changed
+
+- Layout: one page grid like the reference design. Content is 1248px wide and 16px from the screen edge at every size (header, hero, sections, fee banner and footer line up); Course insights and the framework 1120px; the About card and the card above the footer 1280px. Sections have 64px of space above and below (48px on phones).
+- Announcement strip: a slim ZOC navy-to-blue strip whose messages take turns (pause and close buttons; the first message stays without JavaScript or with reduced motion). New `js/frontend/announcement-strip.js`.
+- Header: a 64px frosted white bar with a hairline border, the menu centred with pill items, dropdown cards with a blue gradient bar (descriptions hidden), Contact Us as a blue gradient button.
+- Course pages, FAQ: white cards in two columns with a chevron; one answer open at a time (the first to start with); compact pills.
+- Course pages, Learn more: equal tabs in one bar (the active one a navy-to-blue pill, a 2 × 2 grid on phones); every tab the same card with a two-column checklist; a line starting with "Outcome:" becomes the card's footer.
+- Course pages, About: a ZOC-blue card with a faint grid; the text on the left, the two lists on white panels on the right.
+- Footer: the call-to-action band is replaced by a "Next batch enrolling" card above the footer (ZOC blue with a faint grid, a white box with the buttons, phone and email), on every page.
+
+## 1.1.128 - 2026-12-20
+
+### Added
+
+- Course pages, Related programs: scrolling program cards (photo, badge, title, Apply Now and Know More), with free fallback photos in `assets/images/zoc/programs/`. Testimonials scroll too.
+- Course pages, Career snapshot: the industry pie chart and the salary chart are drawn in code from the course fields (zoctech-core 1.2.0 adds `shares` and `salary_bars`); the uploaded images stay as the fallback.
+- Footer: rebuilt as a light footer: advisor call-to-action band, about with stats, link columns, offices, "Certification Courses by Location" and Disclaimer dropdowns, navy bottom bar. The contact strip (Call, Email, Chat, Enquire) is pinned to the bottom of the screen, one compact row below 1200px.
+- Offer bar: "Unlock Exclusive Learning Offers" with a cap icon and an Enroll Now button, in the brand colours.
+
+### Changed
+
+- Header menu: redesigned; dropdowns open on hover on desktop as cards with a line of description per course, a pill Contact Us; below 1200px a panel (a drawer from 640px) with the logo, accordion groups and a full-width Contact Us.
+- Course pages: one layout grid. Every section uses the same 1180px width (FAQ 980px), 80px section padding (60px below 1200px, 48px on phones), alternating white and frost bands instead of rule lines, one button size.
+- Course hero: on screens wider than 1440px (or zoomed out) the photo keeps its size in the centred frame with faded edges, instead of being stretched (which cut off the head). The "Enrolled" avatars are three round photos and the Google icon a transparent "G".
+
+## 1.1.127 - 2026-12-19
+
+### Fixed
+
+- Course sample: the About section has its eyebrow, "About Us" (it was empty, so new courses had none).
+
+### Added
+
+- Course Page block: a `course` attribute (a course ID), so a page such as the home page can show a course from its fields, `<!-- wp:zoctech/course-page {"course":12702} /-->`, and follows every edit to it instead of holding a pasted copy.
+
+## 1.1.126 - 2026-12-17
+
+### Fixed
+
+- Course pages: Blogs on "auto" fell back to nothing on a site with no published posts, so the section disappeared; it now shows the posts typed in the box.
+- Course pages: the enquiry form's course list skips untitled courses (they showed as blank options).
+
+## 1.1.125 - 2026-12-17
+
+### Added
+
+- Course pages: two new sections before the blogs, from the IMET design. **About us**: heading and text, then a blue box with a ticked list beside "Our key highlights are:" (on a blue line) and a button. **Course framework** ("What is the PMP Framework ?"): a card beside a slowly turning dashed ring with an icon per card around "18+ Years" and the ZOC Learnings logo; pointing at, focusing or tapping an icon shows its card (fade in), the cards step every 4 seconds until someone interacts (not with reduced motion), and the icons are a keyboard tab list (`src/js/frontend/course-framework.js`, loaded only on pages with the section). New zoctech-core fields for both, sample content for new courses, eight ring icons to pick from.
+- Course pages, Latest blogs: posts are picked automatically by default ("Posts shown: Related posts"): the newest posts tagged or filed under the topic field (empty: the first word of the course name, so "PMP" on the PMP course), then posts that mention it, then the latest posts. "The posts listed below" keeps the hand-picked rows.
+- Course pages: rich text in the course fields. The larger text boxes (intro, subheadings, feature, benefit and term texts, quotes, FAQ answers, Learn-more tab headings…) have a small editor in the Course page box (zoctech-core): Bold, Italic, Link, Remove link, Line break (Enter also adds one) and an HTML view; pasted text loses its formatting, and rows added later get the editor too. The plugin saves only `<strong>`, `<em>`, `<a href>` and `<br>` (new field type `rich`, `Fields::clean_rich()`; links that open a new tab get `rel="noopener"`), and `CourseSections` prints those fields through the same list instead of escaping them, turning plain line breaks in older values and the sample into `<br>`. Image descriptions (alt text) stay plain.
+- Course pages, Learn-more tabs: Who should do, Exam Info and Student Take Away are cards in the "Who Should Join" design: heading centred on top, items in two columns (one on tablets and phones) with green round checks. A line written "Title – text" or "Title: text" prints the title in bold.
+
+### Changed
+
+- Course pages: one spacing rhythm for every section (the "Spacing" block at the end of `_zoc-page.scss`). Each section has 60px above and below (40px on phones; it was anything from 13 to 53px above and 0 to 70px below, with two extra 70px margins), the eyebrow sits 8px over the heading, the subheading 10px under it, and the content starts 30px below the heading block (24px on phones; it was 0–38px). The hero, the tab bar and the fee banner keep their own layout (the banner has 30px above and below). The Testimonials' bottom rule is gone, so no double line before About us.
+- Course pages: type matched to zoctech.com. Every section heading is Montserrat 33px/700 (26px on phones; it was anything from 22 to 48px at weights 500–700, some in Figtree), every section description Figtree 18px/500 with 30px lines, body text Figtree 16px/500 with 24px lines, card headings (eligibility items, benefit cards, snapshot panels, trends and job roles) Figtree 20px/700, FAQ answers Figtree 20px/500 (were 22px), eyebrows 18px (were 22px), and the hero title Figtree 40px/700 with a Figtree 18px/500 lead. The scale is four mixins at the top of `_zoc-page.scss` (`zoc-type-h2`, `zoc-type-sub`, `zoc-type-body`, `zoc-type-card-head`), so a section added later picks it up with one line. The fee banner keeps its larger display type.
+
+### Fixed
+
+- Course pages, responsive audit (320 to 1920px): no sideways scroll at any width. At 1280–1365px the Eligibility row's 31px nudge pushed its photo off screen (now from 1366px up only); on small phones the framework ring scales with its column (container units instead of a fixed 288px), the "5000+ Leaders Supported" pill wraps onto two lines instead of being cut, the fee banner's "Check Your Eligibility" button takes the full width and grows instead of clipping, and skill pills wrap. FAQ questions no longer run 10px past their box (the plus icon's negative margin). Site footer: the email address may break on phones (it pushed every page 16px sideways at 320px).
+- Course pages, touch and loading: the enquiry consent box is 20px (was 14px), the testimonials' LinkedIn link and "View More" have a 44px tap area (were 12px and 22px), and the eligibility, statistic, skill and LinkedIn images load lazily (they are below the fold).
+
 ## 1.1.124 - 2026-12-12
 
 ### Added

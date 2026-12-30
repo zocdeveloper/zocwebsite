@@ -32,6 +32,7 @@
 
 .zoc-cf__body > .description,
 .zoc-cf__body > .zoc-cf__field--textarea,
+.zoc-cf__body > .zoc-cf__field--rich,
 .zoc-cf__body > .zoc-cf__field--list,
 .zoc-cf__body > .zoc-cf__field--image,
 .zoc-cf__body > .zoc-cf__repeater {
@@ -131,4 +132,65 @@
 	.zoc-cf__body {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Rich text fields: toolbar over a small visual editor (the textarea underneath is the HTML view). */
+.zoc-rich {
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.zoc-rich:focus-within {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.zoc-rich__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	border-bottom: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+.zoc-rich__bar .button-small {
+	min-width: 30px;
+	text-align: center;
+}
+
+.zoc-rich__bar [data-zoc-rich-cmd="html"] {
+	margin-left: auto;
+}
+
+.zoc-rich__bar [aria-pressed="true"] {
+	background: #dcdcde;
+}
+
+.zoc-rich__editor {
+	min-height: 4.5em;
+	max-height: 320px;
+	overflow-y: auto;
+	padding: 6px 8px;
+	line-height: 1.6;
+	outline: 0;
+}
+
+.zoc-rich__editor a {
+	color: #2271b1;
+	text-decoration: underline;
+}
+
+.zoc-rich textarea {
+	display: block;
+	border: 0;
+	border-radius: 0 0 4px 4px;
+	box-shadow: none;
+	min-height: 6em;
+}
+
+.zoc-rich textarea[hidden],
+.zoc-rich__editor[hidden] {
+	display: none;
 }

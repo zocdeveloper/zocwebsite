@@ -26,8 +26,8 @@ html:has(.zoctech-section) { scroll-behavior: smooth; }
 	--lavender: #eaebff;
 	--peach: #fef3e1;
 	--radius: 14px;
-	--head: var(--wp--preset--font-family--montserrat, "Montserrat", "Montserrat Fallback", system-ui, sans-serif);
-	--ui: var(--wp--preset--font-family--inter, "Inter", "Inter Fallback", system-ui, sans-serif);
+	--head: var(--wp--preset--font-family--sora, "Montserrat", "Montserrat Fallback", system-ui, sans-serif);
+	--ui: var(--wp--preset--font-family--manrope, "Inter", "Inter Fallback", system-ui, sans-serif);
 	font-family: var(--ui); /* body copy in Inter (UI review); headings and display figures stay Montserrat, below */
 	font-weight: 400;
 	color: var(--text);
