@@ -1,5 +1,5 @@
 /**
- * ZOC Home page (patterns/zoc-home-page.php): course tabs with arrows, the moving logo and review rows, and the office
+ * ZOC Home page (patterns/zoc-home-page.php) and its shared sections on any page: course tabs with arrows, the moving logo and review rows, and the office
  * tabs with their map.
  *
  * Everything is read from the page's own blocks, so editors only change text: a tab is named by its row's heading, an
@@ -282,15 +282,13 @@ const setUpOffices = (globe) => {
 	}, OFFICE_MS);
 };
 
-document.querySelectorAll('.zoc-home').forEach((page) => {
-	page.querySelectorAll('.zoc-home__fields').forEach(setUpCourses);
-	page.querySelectorAll('.zoc-home__view').forEach(setUpRow);
-	page.querySelectorAll('.zoc-home__globe').forEach(setUpOffices);
+document.querySelectorAll('.zoc-home .zoc-home__fields').forEach(setUpCourses);
+document.querySelectorAll('.zoc-home .zoc-home__view').forEach(setUpRow);
+document.querySelectorAll('.zoc-home .zoc-home__globe').forEach(setUpOffices);
 
-	// The "Enquire with us" bar points to a form only course pages have: here it goes to Contact Us.
-	if (!document.getElementById('enquire')) {
-		document.querySelectorAll('a[href="#enquire"]').forEach((link) => {
-			link.href = '/contact-us/';
-		});
-	}
-});
+// The "Enquire with us" bar points to a form only course pages have: here it goes to Contact Us.
+if (!document.getElementById('enquire')) {
+	document.querySelectorAll('a[href="#enquire"]').forEach((link) => {
+		link.href = '/contact-us/';
+	});
+}
