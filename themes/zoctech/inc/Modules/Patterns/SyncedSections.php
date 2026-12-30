@@ -48,12 +48,12 @@ class SyncedSections implements Registrable {
 
 	/**
 	 * Setup version: 2 files every section under the shared category; 3 adds the photo sections; 4 adds the MBA and DBA
-	 * testimonials and prefixes the testimonials' titles; 5 adds the offices map.
+	 * testimonials and prefixes the testimonials' titles; 5 adds the offices map; 6 adds the ZOC sections (FAQs, calls to action, client logos, offices, reviews).
 	 *
 	 * @since 1.1.6
 	 * @var string
 	 */
-	public const VERSION = '5';
+	public const VERSION = '6';
 
 	/**
 	 * Pattern category (wp_pattern_category term) the shared sections are filed under in the inserter and Patterns.
@@ -181,6 +181,34 @@ class SyncedSections implements Registrable {
 			'title'   => 'Photo: Why Choose 4 (Mentoring)',
 			'pattern' => 'zoctech/photo-why-4',
 		],
+		'zoc-faq-project-management' => [
+			'title'   => 'ZOC FAQs – Project Management',
+			'pattern' => 'zoctech/zoc-faq-project-management',
+		],
+		'zoc-faq-cybersecurity' => [
+			'title'   => 'ZOC FAQs – Cybersecurity',
+			'pattern' => 'zoctech/zoc-faq-cybersecurity',
+		],
+		'zoc-cta-advisor' => [
+			'title'   => 'ZOC CTA – Talk to an Advisor',
+			'pattern' => 'zoctech/zoc-cta-advisor',
+		],
+		'zoc-cta-corporate' => [
+			'title'   => 'ZOC CTA – Corporate Training',
+			'pattern' => 'zoctech/zoc-cta-corporate',
+		],
+		'zoc-client-logos' => [
+			'title'   => 'ZOC Client Logos',
+			'pattern' => 'zoctech/zoc-client-logos',
+		],
+		'zoc-offices-map' => [
+			'title'   => 'ZOC Offices Map',
+			'pattern' => 'zoctech/zoc-offices-map',
+		],
+		'zoc-learner-reviews' => [
+			'title'   => 'ZOC Learner Reviews',
+			'pattern' => 'zoctech/zoc-learner-reviews',
+		],
 	];
 
 	/**
@@ -293,11 +321,15 @@ class SyncedSections implements Registrable {
 	 *
 	 * @since 1.1.5
 	 *
-	 * @param string $key Section key.
+	 * @since 1.1.133 The $content parameter.
+	 *
+	 * @param string                               $key     Section key.
+	 * @param array<string, array<string, string>> $content This page's own text for the blocks that allow it (pattern
+	 *                                                      overrides): block name => attributes.
 	 *
 	 * @return string Block markup, or an empty string for an unknown section.
 	 */
-	public static function block( string $key ): string {
+	public static function block( string $key, array $content = [] ): string {
 		if ( ! isset( self::SECTIONS[ $key ] ) ) {
 			return '';
 		}
@@ -305,7 +337,7 @@ class SyncedSections implements Registrable {
 		$id = self::id( $key );
 
 		if ( $id ) {
-			return '<!-- wp:block ' . wp_json_encode( [ 'ref' => $id ] ) . ' /-->';
+			return '<!-- wp:block ' . serialize_block_attributes( array_filter( [ 'ref' => $id, 'content' => $content ] ) ) . ' /-->';
 		}
 
 		return '<!-- wp:pattern ' . wp_json_encode( [ 'slug' => self::SECTIONS[ $key ]['pattern'] ], JSON_UNESCAPED_SLASHES ) . ' /-->';
