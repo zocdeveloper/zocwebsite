@@ -4,8 +4,8 @@
    - Blog Page (.bl-main): the Doctorate / MBA chips show their own panel of articles (.bl-panel-<slug>). Without
      JavaScript every panel shows.
    - Blog article (templates/single.html): the category bar underlines the article's categories (.bp-nav), and the
-     sidebar's table of contents lists the article's H2 headings, marking the one being read (.bp-main). Without
-     JavaScript the table of contents stays hidden.
+     sidebar's table of contents lists the article's H2 headings (H3 and H4 too when it has fewer than two), marking
+     the one being read (.bp-main). Without JavaScript the table of contents stays hidden.
    Other blank sections have none of these, so nothing runs for them. */
 import { __, sprintf } from '@wordpress/i18n';
 import {
@@ -164,14 +164,41 @@ const slug = (text) =>
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '') || 'section';
 
+// Parts the theme or the editor adds to an article; their headings aren't sections of it.
+const TOC_SKIP = '.bp-tldr, .bp-cta-card, .bp-banner, .bp-reading, .bp-strip';
+
+/**
+ * The headings for the table of contents: the H2s, or down to H3, then H4, until there are at least two.
+ * @param {Element} section The article's section.
+ * @return {HTMLElement[]} The headings in page order; empty when there is nothing to choose between.
+ */
+function tocHeadings(section) {
+	for (const levels of [['h2'], ['h2', 'h3'], ['h2', 'h3', 'h4']]) {
+		const heads = [
+			...section.querySelectorAll(
+				levels.map((level) => '.bp-content ' + level).join()
+			),
+		].filter((h) => h.textContent.trim() && !h.closest(TOC_SKIP));
+		if (heads.length > 1) {
+			return heads;
+		}
+	}
+	return [];
+}
+
 each('.zoctech-section.bp-main', (section) => {
 	const toc = section.querySelector('.bp-toc');
-	const heads = [...section.querySelectorAll('.bp-content h2')].filter((h) =>
-		h.textContent.trim()
-	);
-	if (!toc || !heads.length) {
+	if (!toc) {
 		return;
 	}
+	// Older copies of the article template (saved in the Site Editor) build a list of their own.
+	toc.querySelectorAll('.bp-toc-list').forEach((old) => old.remove());
+	toc.classList.remove('is-ready');
+	const heads = tocHeadings(section);
+	if (!heads.length) {
+		return;
+	}
+	const topLevel = Math.min(...heads.map((h) => Number(h.tagName[1])));
 
 	const list = document.createElement('ol');
 	list.className = 'bp-toc-list';
@@ -184,6 +211,7 @@ each('.zoctech-section.bp-main', (section) => {
 			head.id = id;
 		}
 		const item = document.createElement('li');
+		item.classList.toggle('is-sub', Number(head.tagName[1]) > topLevel);
 		const link = document.createElement('a');
 		link.href = '#' + head.id;
 		link.textContent = head.textContent.trim();
@@ -204,10 +232,14 @@ each('.zoctech-section.bp-main', (section) => {
 	window.addEventListener('resize', fade, { passive: true });
 	fade();
 
-	// The heading being read is the last one that has passed the top fifth of the screen.
+	// The heading being read is the last one that has passed the top fifth of the screen, or the spot where a click on
+	// the list puts it (its scroll margin) when that is lower, as on short screens.
 	let active = null;
 	const mark = () => {
-		const line = window.innerHeight / 5;
+		const landing = parseFloat(
+			window.getComputedStyle(heads[0]).scrollMarginTop
+		);
+		const line = Math.max(window.innerHeight / 5, (landing || 0) + 2);
 		let index = 0;
 		heads.forEach((head, i) => {
 			if (head.getBoundingClientRect().top <= line) {

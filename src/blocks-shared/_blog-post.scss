@@ -298,6 +298,9 @@ body:has(.wp-site-blocks > header.is-hidden) .zoctech-section .bp-aside {
 	text-decoration: none;
 }
 
+/* Sub-headings, listed when the article has fewer than two H2s; view.js sets .is-sub. */
+.zoctech-section .bp-toc-list .is-sub a { padding-left: var(--wp--preset--spacing--32); }
+
 .zoctech-section .bp-toc-list a:hover { color: var(--wp--preset--color--ink); }
 
 .zoctech-section .bp-toc-list a.is-active { border-left-color: var(--wp--preset--color--danger); color: var(--wp--preset--color--ink); }
