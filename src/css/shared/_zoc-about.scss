@@ -1,0 +1,317 @@
+@use "breakpoints" as *;
+@use "zoc-landing" as *;
+
+/* stylelint-disable selector-class-pattern, no-descending-specificity -- BEM names, and WordPress core's own block classes. */
+
+// The ZOC About Us page (patterns/zoc-about-page.php): front end and block editor. Tokens only. The hero, eyebrow and
+// FAQs are the category pages' (_zoc-category.scss); this file holds what only About Us has.
+
+$zoc-about-deep: color-mix(in srgb, var(--wp--preset--color--zoc-navy) 60%, var(--wp--preset--color--zoc-blue-dark));
+
+.zoc-about.zoc-about {
+
+	// Hero: the photo sits on the right, behind a fade from the solid blue text side.
+	.zoc-cat__hero {
+		min-height: var(--wp--custom--size--507);
+		padding-block: var(--wp--custom--size--44) var(--wp--custom--size--64);
+		background: $zoc-about-deep;
+
+		&::before {
+			background: linear-gradient(90deg, $zoc-about-deep 36%, color-mix(in srgb, $zoc-about-deep 90%, transparent) 46%, color-mix(in srgb, var(--wp--preset--color--zoc-blue-dark) 35%, transparent) 66%, color-mix(in srgb, var(--wp--preset--color--zoc-blue) 8%, transparent) 100%);
+		}
+	}
+
+	.zoc-cat__bg {
+		left: auto;
+		width: 64%;
+
+		img {
+			object-position: 50% 40%;
+		}
+	}
+
+	// Who we are, with the numbers card pulled up over the hero.
+	.zoc-about__who,
+	.zoc-about__drive {
+		padding-block: var(--wp--preset--spacing--48);
+	}
+
+	.zoc-about__who-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--wp--custom--size--380);
+		gap: var(--wp--custom--size--72);
+		align-items: start;
+	}
+
+	.zoc-about__who-text p:not(.zoc-lp__eyebrow) {
+		max-width: 70ch;
+		margin-top: var(--wp--preset--spacing--14);
+	}
+
+	.zoc-about__nums {
+		position: relative;
+		margin-top: calc(-1 * var(--wp--custom--size--103));
+		padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--32);
+		border: 1px solid var(--wp--preset--color--zoc-ice-border);
+		border-radius: var(--wp--preset--border-radius--22);
+		background: var(--wp--preset--color--white);
+		box-shadow: var(--wp--custom--zp--shadow-lift);
+
+		li {
+			display: flex;
+			gap: var(--wp--preset--spacing--16);
+			align-items: center;
+			justify-content: space-between;
+			padding-block: var(--wp--preset--spacing--14);
+			color: var(--wp--preset--color--zoc-navy);
+			font-size: var(--wp--custom--zp--fs-15);
+			font-weight: 600;
+			line-height: 1.35;
+			text-align: right;
+
+			+ li {
+				border-top: 1px solid var(--wp--custom--zp--line-soft);
+			}
+		}
+
+		strong {
+			color: var(--wp--preset--color--zoc-blue);
+			font-family: var(--wp--preset--font-family--sora);
+			font-size: var(--wp--custom--zp--fs-30);
+			font-weight: 700;
+			line-height: 1.2;
+			white-space: nowrap;
+		}
+	}
+
+	// Vision and mission.
+	.zoc-about__drive {
+		background: linear-gradient(180deg, var(--wp--preset--color--zoc-ice), var(--wp--preset--color--zoc-frost));
+
+		.zoc-lp__sub {
+			max-width: 100ch;
+		}
+	}
+
+	.zoc-about__vm {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--wp--preset--spacing--20);
+		margin-top: var(--wp--preset--spacing--26);
+	}
+
+	.zoc-about__vm-card {
+		position: relative;
+		min-height: var(--wp--custom--size--103);
+		padding: var(--wp--preset--spacing--26) var(--wp--custom--size--28) var(--wp--preset--spacing--26) var(--wp--custom--size--101);
+		border-radius: var(--wp--preset--spacing--20);
+		background: var(--wp--preset--color--white);
+		box-shadow: var(--wp--custom--zp--shadow-soft);
+
+		h3 {
+			margin-bottom: var(--wp--preset--spacing--4);
+			font-size: var(--wp--custom--zp--fs-21);
+		}
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: var(--wp--preset--spacing--26);
+			left: var(--wp--custom--size--28);
+			width: var(--wp--custom--size--52);
+			height: var(--wp--custom--size--52);
+			border-radius: var(--wp--preset--spacing--14);
+			background: linear-gradient(135deg, var(--wp--preset--color--zoc-blue), var(--wp--preset--color--zoc-blue-dark));
+		}
+
+		&::after {
+			position: absolute;
+			top: calc(var(--wp--preset--spacing--26) + var(--wp--custom--size--13));
+			left: calc(var(--wp--custom--size--28) + var(--wp--custom--size--13));
+			width: var(--wp--preset--spacing--26);
+			height: var(--wp--preset--spacing--26);
+			color: var(--wp--preset--color--white);
+		}
+
+		@each $name in ("eye", "target") {
+
+			&.is-icon-#{$name}::after {
+
+				@include zoc-lp-icon($name);
+			}
+		}
+	}
+
+	// What we offer: text beside four cards; each heading's link covers its card.
+	.zoc-about__offer {
+		padding-block: var(--wp--custom--size--56);
+		scroll-margin-top: var(--wp--custom--size--64);
+	}
+
+	.zoc-about__offer-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+		gap: var(--wp--custom--size--64);
+		align-items: center;
+	}
+
+	.zoc-about__offer-text h2 + p {
+		margin: var(--wp--preset--spacing--14) 0 var(--wp--preset--spacing--24);
+	}
+
+	.zoc-about__cards {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--wp--preset--spacing--16);
+	}
+
+	.zoc-about__card {
+		display: flex;
+		position: relative;
+		flex-direction: column;
+		padding: var(--wp--preset--spacing--22);
+		border: 1px solid var(--wp--preset--color--zoc-ice-border);
+		border-radius: var(--wp--preset--spacing--18);
+		background: linear-gradient(180deg, var(--wp--preset--color--zoc-frost), var(--wp--preset--color--white) 45%);
+		transition: translate 0.3s, box-shadow 0.3s;
+
+		&::before {
+			width: var(--wp--preset--spacing--34);
+			height: var(--wp--preset--spacing--34);
+			color: var(--wp--preset--color--zoc-blue);
+		}
+
+		@each $name in ("panels", "shield", "users", "chat") {
+
+			&.is-icon-#{$name}::before {
+
+				@include zoc-lp-icon($name, 1.7);
+			}
+		}
+
+		h3 {
+			margin: var(--wp--preset--spacing--12) 0 var(--wp--preset--spacing--6);
+		}
+
+		h3 a::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: var(--wp--preset--spacing--18);
+		}
+	}
+
+	.zoc-about__card-text {
+		flex: 1;
+		font-size: var(--wp--custom--zp--fs-15);
+		line-height: 1.5;
+	}
+
+	.zoc-about__card-more {
+		display: flex;
+		gap: var(--wp--preset--spacing--7);
+		align-items: center;
+		margin-top: var(--wp--preset--spacing--14);
+		color: var(--wp--preset--color--zoc-blue-dark);
+		font-size: var(--wp--custom--zp--fs-15);
+		font-weight: 700;
+
+		&::after {
+
+			@include zoc-lp-icon("arrow");
+
+			width: var(--wp--preset--spacing--17);
+			height: var(--wp--preset--spacing--17);
+		}
+	}
+
+	.zoc-cat__faq {
+		background: var(--wp--preset--color--zoc-ice);
+	}
+
+	@media (hover: hover) {
+
+		.zoc-about__card:hover {
+			border-color: transparent;
+			background: linear-gradient(135deg, var(--wp--preset--color--zoc-blue), var(--wp--preset--color--zoc-blue-dark));
+			box-shadow: var(--wp--custom--zp--shadow-lift);
+			translate: 0 calc(-1 * var(--wp--preset--spacing--6));
+
+			&::before,
+			h3,
+			p {
+				color: var(--wp--preset--color--white);
+			}
+		}
+	}
+
+	@media (max-width: $bp-footer) {
+
+		.zoc-cat__hero {
+			min-height: 0;
+			padding: 0 0 var(--wp--preset--spacing--36);
+
+			&::before {
+				background: linear-gradient(180deg, transparent 55%, $zoc-about-deep);
+			}
+		}
+
+		.zoc-cat__bg {
+			width: 100%;
+
+			img {
+				object-position: 50% 30%;
+			}
+		}
+
+		.zoc-about__who-grid,
+		.zoc-about__offer-grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--wp--custom--size--28);
+		}
+
+		.zoc-about__nums {
+			margin-top: 0;
+		}
+	}
+
+	@media (max-width: 800px) {
+
+		.zoc-about__who,
+		.zoc-about__drive,
+		.zoc-about__offer {
+			padding-block: var(--wp--preset--spacing--40);
+		}
+
+		.zoc-about__vm {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--wp--preset--spacing--14);
+		}
+	}
+
+	@media (max-width: 600px) {
+
+		.zoc-about__cards {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--wp--preset--spacing--12);
+		}
+
+		.zoc-about__nums {
+			padding: var(--wp--preset--spacing--8) var(--wp--preset--spacing--20);
+		}
+
+		.zoc-about__vm-card {
+			padding: var(--wp--preset--spacing--22) var(--wp--preset--spacing--20) var(--wp--preset--spacing--22) var(--wp--custom--size--84);
+
+			&::before {
+				top: var(--wp--preset--spacing--22);
+				left: var(--wp--preset--spacing--20);
+			}
+
+			&::after {
+				top: calc(var(--wp--preset--spacing--22) + var(--wp--custom--size--13));
+				left: calc(var(--wp--preset--spacing--20) + var(--wp--custom--size--13));
+			}
+		}
+	}
+}
